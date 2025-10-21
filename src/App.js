@@ -15,10 +15,16 @@ class App {
     );
 
     let cnt = parseInt(inputCnt);
+    const carCount = cars.length;
+    let carsDistances = Array.from({length: carCount}, () => 0);
 
     for (let i = 0; i < cnt; i++) {
-      for (let j = 0; j < cnt; j++) {
+      for (let j = 0; j < carCount; j++) {
         const randomNumber = MissionUtils.Random.pickNumberInRange(0, 9);
+
+        if(randomNumber >= 4) {
+          carsDistances[j] += 1;
+        }
       }
     }
 
