@@ -8,10 +8,10 @@ class GameController {
     // this.gameRecord = new GameRecord(cars.length, gameNumber);
   }
 
-  run() {
+  async run() {
     const inputReader = new InputReader();
-    const carsNameString = inputReader.readCarsName();
-    const gameNumber = inputReader.readTrialCount();
+    const carsNameString = await inputReader.readCarsName();
+    const gameNumber = await inputReader.readTrialCount();
   }
 }
 
