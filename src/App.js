@@ -16,6 +16,12 @@ class App {
 
     let cnt = parseInt(inputCnt);
 
+    for (let i = 0; i < cnt; i++) {
+      for (let j = 0; j < cnt; j++) {
+        const randomNumber = MissionUtils.Random.pickNumberInRange(0, 9);
+      }
+    }
+
     if (cars.some((name) => name.length > 5 || name.length === 0)) {
       throw new Error("[ERROR] 자동차 이름은 1자 이상, 5자 이하여야 합니다.");
     }
@@ -23,7 +29,6 @@ class App {
     if (!Number.isInteger(cnt) || cnt < 1) {
       throw new Error("[ERROR] 시도할 횟수는 양의 정수여야 합니다.");
     }
-    
   }
 }
 
