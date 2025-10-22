@@ -9,8 +9,12 @@ export const createCars = (carNames) => {
 };
 
 export const runOneStep = (cars) => {
+  const MOVE_THRESHOLD = 4;
+  const MIN_RANDOM_VALUE = 0;
+  const MAX_RANDOM_VALUE = 9;
+
   cars.forEach((car) => {
-    if (Random.pickNumberInRange(0, 9) >= 4) {
+    if (Random.pickNumberInRange(MIN_RANDOM_VALUE, MAX_RANDOM_VALUE) >= MOVE_THRESHOLD) {
       car.move();
     }
   });
