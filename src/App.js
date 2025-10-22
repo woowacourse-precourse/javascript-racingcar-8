@@ -46,9 +46,9 @@ class App {
   moveCars(cars, carsDistances) {
     return cars.map((car, idx) => {
       const randomNumber = MissionUtils.Random.pickNumberInRange(0, 9);
-      if (randomNumber >= 4) carsDistances[j] += 1;
-      const distance = "-".repeat(carsDistances[j]);
-      MissionUtils.Console.print(`${cars[j]} : ${distance}`);
+      if (randomNumber >= 4) carsDistances[idx] += 1;
+      const distance = "-".repeat(carsDistances[idx]);
+      MissionUtils.Console.print(`${car} : ${distance}`);
     });
   }
 
