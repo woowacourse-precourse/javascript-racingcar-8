@@ -14,6 +14,8 @@ class App {
       "시도할 횟수는 몇 회인가요? \n"
     );
 
+    MissionUtils.Console.print(`실행 결과`);
+
     let cnt = parseInt(inputCnt);
     const carCount = cars.length;
     let carsDistances = Array.from({length: carCount}, () => 0);
@@ -25,7 +27,12 @@ class App {
         if(randomNumber >= 4) {
           carsDistances[j] += 1;
         }
+
+        let distance = '-'.repeat(carsDistances[j]);
+
+        MissionUtils.Console.print(`${cars[j]} : ${distance}`);
       }
+      MissionUtils.Console.print('');
     }
 
     if (cars.some((name) => name.length > 5 || name.length === 0)) {
