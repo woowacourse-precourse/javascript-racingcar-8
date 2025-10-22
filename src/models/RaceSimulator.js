@@ -1,4 +1,5 @@
 import { createCars, runOneStep } from './utils/raceUtils.js';
+import { validatePositiveNumber } from '../utils/validators.js';
 
 class RaceSimulator {
   #cars;
@@ -6,6 +7,7 @@ class RaceSimulator {
 
   constructor(carNames, attemptCount) {
     this.#cars = createCars(carNames);
+    validatePositiveNumber(attemptCount);
     this.#remainingAttempts = attemptCount;
   }
 
