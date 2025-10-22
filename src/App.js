@@ -21,17 +21,7 @@ class App {
     MissionUtils.Console.print(`실행 결과`);
 
     for (let i = 0; i < cnt; i++) {
-      for (let j = 0; j < carCount; j++) {
-        const randomNumber = MissionUtils.Random.pickNumberInRange(0, 9);
-
-        if (randomNumber >= 4) {
-          carsDistances[j] += 1;
-        }
-
-        let distance = "-".repeat(carsDistances[j]);
-
-        MissionUtils.Console.print(`${cars[j]} : ${distance}`);
-      }
+      this.moveCars(cars, carsDistances);
       MissionUtils.Console.print("");
     }
 
@@ -47,9 +37,18 @@ class App {
     }
   }
 
-  getWinners(cars, carsDinstances) {
-    const maxDistance = Math.max(...carsDinstances);
-    return cars.filter((_, idx) => carsDinstances[idx] === maxDistance);
+  moveCars(cars, carsDistances) {
+    return cars.map((car, idx) => {
+      const randomNumber = MissionUtils.Random.pickNumberInRange(0, 9);
+      if (randomNumber >= 4) carsDistances[j] += 1;
+      const distance = "-".repeat(carsDistances[j]);
+      MissionUtils.Console.print(`${cars[j]} : ${distance}`);
+    })
+  }
+
+  getWinners(cars, carsDistances) {
+    const maxDistance = Math.max(...carsDistances);
+    return cars.filter((_, idx) => carsDistances[idx] === maxDistance);
   }
 }
 
