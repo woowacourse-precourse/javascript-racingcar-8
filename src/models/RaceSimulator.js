@@ -1,12 +1,11 @@
-import RaceCarFactory from './RaceCarFactory.js';
-import RaceStepProcessor from './RaceStepProcessor.js';
+import { createCars, runOneStep } from './utils/raceUtils.js';
 
 class RaceSimulator {
   #cars;
   #remainingAttempts;
 
   constructor(carNames, attemptCount) {
-    this.#cars = RaceCarFactory.createCars(carNames);
+    this.#cars = createCars(carNames);
     this.#remainingAttempts = attemptCount;
   }
 
@@ -16,7 +15,7 @@ class RaceSimulator {
 
   executeStep() {
     this.#remainingAttempts -= 1;
-    RaceStepProcessor.runOneStep(this.#cars);
+    runOneStep(this.#cars);
     return this.#getCurrentPositions();
   }
 
