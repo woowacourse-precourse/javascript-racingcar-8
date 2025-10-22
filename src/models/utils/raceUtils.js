@@ -1,8 +1,10 @@
 import { Random } from '@woowacourse/mission-utils';
 import Car from '../../domains/Car.js';
+import { validateNameDuplication } from '../../utils/validators.js';
 
 export const createCars = (carNames) => {
   const splitNames = carNames.split(',');
+  validateNameDuplication(splitNames);
   return splitNames.map((name) => new Car(name.trim()));
 };
 
