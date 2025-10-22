@@ -1,7 +1,9 @@
 import ERROR_MESSAGES from '../constants/errorMessages.js';
 
 export function validateNameLength(carName) {
-  if (carName.length > 5) {
+  const MAX_CAR_NAME_LENGTH = 5;
+
+  if (carName.length > MAX_CAR_NAME_LENGTH) {
     throw new Error(ERROR_MESSAGES.NAME_TOO_LONG);
   }
   if (carName.length === 0) {
