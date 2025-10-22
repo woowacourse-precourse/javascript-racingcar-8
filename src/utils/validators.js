@@ -1,0 +1,36 @@
+import ERROR_MESSAGES from '../constants/errorMessages.js';
+
+export function validateNameLength(carName) {
+  if (carName.length > 5) {
+    throw new Error(ERROR_MESSAGES.NAME_TOO_LONG);
+  }
+  if (carName.length === 0) {
+    throw new Error(ERROR_MESSAGES.NAME_EMPTY);
+  }
+}
+
+export function validateNameListFormat(rawNames) {
+  const VALID_NAME_LIST_PATTERN = /^[^,]+(,[^,]+)*$/;
+
+  if (!VALID_NAME_LIST_PATTERN.test(rawNames)) {
+    throw new Error(ERROR_MESSAGES.NAME_LIST_FORMAT_INVALID);
+  }
+}
+
+export function validateNameDuplication(carNames) {
+  if (new Set(carNames).size !== carNames.length) {
+    throw new Error(ERROR_MESSAGES.NAME_DUPLICATED);
+  }
+}
+
+export function validateNumericValue(attemptInput) {
+  if (isNaN(attemptInput)) {
+    throw new Error(ERROR_MESSAGES.ATTEMPT_COUNT_NON_NUMERIC);
+  }
+}
+
+export function validatePositiveNumber(number) {
+  if (number <= 0) {
+    throw new Error(ERROR_MESSAGES.ATTEMPT_COUNT_NOT_POSITIVE);
+  }
+}
