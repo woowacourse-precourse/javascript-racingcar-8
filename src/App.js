@@ -9,14 +9,9 @@ class App {
       "시도할 횟수는 몇 회인가요? \n"
     );
 
-    let cars = inputName
-      .split(",")
-      .map((name) => name.trim())
-      .filter((name) => name);
-
-    let cnt = parseInt(inputCnt);
-    const carCount = cars.length;
-    let carsDistances = Array.from({ length: carCount }, () => 0);
+    const cars = this.parseCarNames(inputName);
+    const cnt = this.parseAttemptCount(inputCnt);
+    const carsDistances = Array(cars.length).fill(0);
 
     MissionUtils.Console.print(`실행 결과`);
 
@@ -27,14 +22,25 @@ class App {
 
     const winners = this.getWinners(cars, carsDistances);
     MissionUtils.Console.print(`최종 우승자 : ${winners.join(", ")}`);
+  }
 
-    if (cars.some((name) => name.length > 5 || name.length === 0)) {
+  parseCarNames(inputName) {
+    const cars = inputName
+      .split(",")
+      .map((name) => name.trim())
+      .filter((name) => name);
+    if (cars.some((name) => name.length === 0 || name.length > 5)) {
       throw new Error("[ERROR] 자동차 이름은 1자 이상, 5자 이하여야 합니다.");
     }
+    return cars;
+  }
 
+  parseAttemptCount(inputCnt) {
+    const cnt = parseInt(inputCnt);
     if (!Number.isInteger(cnt) || cnt < 1) {
       throw new Error("[ERROR] 시도할 횟수는 양의 정수여야 합니다.");
     }
+    return cnt;
   }
 
   moveCars(cars, carsDistances) {
@@ -43,7 +49,7 @@ class App {
       if (randomNumber >= 4) carsDistances[j] += 1;
       const distance = "-".repeat(carsDistances[j]);
       MissionUtils.Console.print(`${cars[j]} : ${distance}`);
-    })
+    });
   }
 
   getWinners(cars, carsDistances) {
