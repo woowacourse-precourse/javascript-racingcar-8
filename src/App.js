@@ -17,23 +17,31 @@ class App {
     MissionUtils.Console.print(`실행 결과`);
 
     let cnt = parseInt(inputCnt);
+    let winner = [];
     const carCount = cars.length;
-    let carsDistances = Array.from({length: carCount}, () => 0);
+    let carsDistances = Array.from({ length: carCount }, () => 0);
 
     for (let i = 0; i < cnt; i++) {
       for (let j = 0; j < carCount; j++) {
         const randomNumber = MissionUtils.Random.pickNumberInRange(0, 9);
 
-        if(randomNumber >= 4) {
+        if (randomNumber >= 4) {
           carsDistances[j] += 1;
         }
 
-        let distance = '-'.repeat(carsDistances[j]);
+        let distance = "-".repeat(carsDistances[j]);
 
         MissionUtils.Console.print(`${cars[j]} : ${distance}`);
       }
-      MissionUtils.Console.print('');
+      MissionUtils.Console.print("");
     }
+
+      let maxDistance = Math.max(...carsDistances);
+      const winners = cars.filter(
+        (_, idx) => carsDistances[idx] === maxDistance
+      );
+
+      MissionUtils.Console.print(`최종 우승자 : ${winners.join(", ")}`);
 
     if (cars.some((name) => name.length > 5 || name.length === 0)) {
       throw new Error("[ERROR] 자동차 이름은 1자 이상, 5자 이하여야 합니다.");
