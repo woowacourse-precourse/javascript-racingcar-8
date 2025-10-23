@@ -1,5 +1,5 @@
 import { ERROR_MESSAGES } from '../constants/messages.js';
-import parseCarNames from '../utils/parser.js';
+import { parseCarNames } from '../utils/parser.js';
 
 class CarNameValidator {
   static isEmpty(name) {
@@ -16,6 +16,11 @@ class CarNameValidator {
 
   static hasDuplicateNames(names) {
     return new Set(names).size !== names.length;
+  }
+
+  static getCarCount(input) {
+    const carNames = parseCarNames(input);
+    return carNames.length;
   }
 
   static validateCarNames(input) {
