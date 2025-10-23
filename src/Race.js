@@ -1,0 +1,29 @@
+import { MissionUtils } from '@woowacourse/mission-utils';
+
+class Race {
+  constructor(cars, tryCount) {
+    this.tryCount = tryCount;
+    this.cars = cars;
+    this.races = {};
+  }
+
+  // 시도 횟수만큼 자동차 경주
+  runRound() {
+    for (let i = 0; i < this.tryCount; i++) {
+      this.cars.map((car) => {
+        const randomNumber = this.#makeRandomNumber();
+        car.move(randomNumber);
+      });
+    }
+  }
+
+  // 랜덤 번호 생성
+  #makeRandomNumber() {
+    return MissionUtils.Random.pickNumberInRange(0, 9);
+  }
+
+  // 우승자 판별
+  getWinners() {}
+}
+
+export default Race;

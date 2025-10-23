@@ -1,0 +1,33 @@
+import { MissionUtils } from '@woowacourse/mission-utils';
+import Car from '../src/Car.js';
+import Race from '../src/Race.js';
+
+describe('Race 클래스 테스트', () => {
+  test('Race 클래스는 초기 상태를 올바르게 설정해야 한다.', () => {
+    const cars = [new Car('pobi'), new Car('woni')];
+    const race = new Race(cars, 1);
+
+    expect(race.cars).toEqual(cars);
+    expect(race.races).toEqual({});
+    expect(race.tryCount).toEqual(1);
+  });
+
+  test('runRound() 실행 시 각 자동차가 이동 한다.', () => {
+    const cars = [new Car('pobi'), new Car('woni')];
+    const race = new Race(cars, 1);
+
+    const mockFn = jest.spyOn(MissionUtils.Random, 'pickNumberInRange');
+    mockFn.mockReturnValueOnce(5).mockReturnValueOnce(2);
+
+    race.runRound();
+
+    expect(cars[0].position).toBe(1);
+    expect(cars[1].position).toBe(0);
+
+    mockFn.mockRestore();
+  });
+
+  test('getWinners()는 최종 우승자를 반환한다.', () => {});
+
+  test('getWinners()는 동점이 여러 명인 경우 우승자를 모두 반환한다.', () => {});
+});
