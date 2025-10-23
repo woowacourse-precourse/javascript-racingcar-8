@@ -28,7 +28,7 @@ const Input = {
     const tryCount = Number(input);
 
     if (!Number.isInteger(tryCount) || tryCount < 1) {
-      throw new Error('[ERROR] 시도 횟수는 1이상의 양의 정수만 가능합니다. (예: 5)');
+      throw new Error(ERROR_MESSAGE.INVALID_TRY_COUNT_INPUT);
     }
 
     return tryCount;
