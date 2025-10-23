@@ -13,6 +13,7 @@ export const validateMaxLength = (value, maxLength = 100) => {
     throw new Error("[ERROR] 지정된 길이를 초과했습니다.");
 };
 
+// 삭제 예정
 export const validateEmptyArray = (array) => {
   if (array.length < 1) throw new Error("[ERROR] 배열이 비어있습니다.");
 };
@@ -49,9 +50,19 @@ export const getTryCount = async () => {
 
 export const extractUniqueCarNames = (carNames) => {
   const splitCarNames = carNames.split(",");
-  const trimmedCarNamesArray = splitCarNames.map((name) => name.trim());
+  const maxLength = 4;
+
+  const trimmedCarNamesArray = splitCarNames.map((name) => {
+    const trimmedName = name.trim();
+    validateEmptyValue(trimmedName);
+    validateMaxLength(trimmedName, maxLength);
+    return trimmedName;
+  });
+
   const carNamesSet = new Set(trimmedCarNamesArray);
-  return Array.from(carNamesSet);
+  const uniqueCarNamesArray = Array.from(carNamesSet);
+
+  return uniqueCarNamesArray;
 };
 
 class App {
