@@ -1,6 +1,13 @@
 import { ERROR, RULE } from '../constants/index.js';
 
 class InputValidator {
+  validateCarNamesInput(carNames) {
+    const splittedCarNames = carNames.trim().split(',');
+    splittedCarNames.forEach((carName) => {
+      this.validateEachCarName(carName);
+    });
+  }
+
   validateEachCarName(carName) {
     const trimmedCarName = carName.trim();
 
