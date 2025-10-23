@@ -13,6 +13,10 @@ export default class Car {
       this.distance += Car.MOVE_DISTANCE;
   }
 
+  getName() {
+    return this.name;
+  }
+
   getDistance() {
     return this.distance;
   }

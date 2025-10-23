@@ -1,5 +1,5 @@
 import Car from "../src/Car.js";
-import { getWinners } from "../src/App.js";
+import { getWinners, outputWinners } from "../src/App.js";
 import { MissionUtils } from "@woowacourse/mission-utils";
 
 const mockQuestions = (inputs) => {
@@ -32,5 +32,23 @@ describe("경주 테스트", () => {
 
     // then
     expect(winners.map((car) => car.getStatus())).toEqual(["pobi : --"]);
+  });
+
+  test("최종 우승자를 출력한다.", () => {
+    // given
+    const cars = [new Car("pobi"), new Car("jun")];
+    const logSpy = getLogSpy();
+
+    // pobi는 2번 전진, jun은 1번 전진
+    cars[0].move(4);
+    cars[0].move(4);
+    cars[1].move(4);
+
+    // when
+    const winners = getWinners(cars);
+    outputWinners(winners);
+
+    // then
+    expect(logSpy).toHaveBeenCalledWith("최종 우승자 : pobi");
   });
 });

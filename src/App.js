@@ -90,6 +90,11 @@ export const getWinners = (cars) => {
   return winners;
 };
 
+export const outputWinners = (winners) => {
+  const winnerNames = winners.map((winner) => winner.getName());
+  output(`최종 우승자 : ${winnerNames.join(", ")}`);
+};
+
 class App {
   async run() {
     try {
