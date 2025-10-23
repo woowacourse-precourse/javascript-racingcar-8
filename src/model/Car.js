@@ -9,3 +9,5 @@ class Car {
     this.value = number;
   }
 }
+
+export default Car;
