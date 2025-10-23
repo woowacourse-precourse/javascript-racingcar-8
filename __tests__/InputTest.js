@@ -22,13 +22,12 @@ describe('입력값 받기 Input 테스트', () => {
 
   describe('자동차 이름 정상 입력 테스트', () => {
     test.each([
-      ['pobi,woni', ['pobi', 'woni']],
-      ['pobi,woni,jun', ['pobi', 'woni', 'jun']],
-      ['pobi , woni', ['pobi', 'woni']],
-      ['pobi,woni,jun', ['pobi', 'woni', 'jun']],
-      ['pobi,woni,pobi', ['pobi', 'woni']],
-    ])('입력 "%s" -> %j', async (inputs, expected) => {
-      mockQuestions([inputs]);
+      { input: 'pobi,woni', expected: ['pobi', 'woni'], desc: '쉼표로 구분된 두 개의 이름' },
+      { input: 'pobi,woni,jun', expected: ['pobi', 'woni', 'jun'], desc: '세 개의 이름 입력' },
+      { input: 'pobi , woni', expected: ['pobi', 'woni'], desc: '쉼표 양옆에 공백이 포함된 경우' },
+      { input: 'pobi,woni,pobi', expected: ['pobi', 'woni'], desc: '중복 이름 제거' },
+    ])('$desc : "$input" -> $expected', async ({ input, expected }) => {
+      mockQuestions([input]);
       const names = await Input.readCarNames();
       expect(names).toEqual(expected);
     });
@@ -36,16 +35,16 @@ describe('입력값 받기 Input 테스트', () => {
 
   describe('자동차 이름 입력 예외 테스트', () => {
     test.each([
-      ['pobi', '[ERROR]'],
-      ['pobi,javaji', '[ERROR]'],
-      ['pobi,,woni', '[ERROR]'],
-      [',pobi,woni', '[ERROR]'],
-      ['pobi,woni,', '[ERROR]'],
-      ['pobi,pobi,', '[ERROR]'],
-      ['  ', '[ERROR]'],
-    ])('입력 "%s" -> 예외 발생', async (inputs, errorMessage) => {
-      mockQuestions([inputs]);
-      await expect(Input.readCarNames()).rejects.toThrow(errorMessage);
+      { input: 'pobi', msg: '[ERROR]', desc: '자동차 이름이 2개 미만인 경우' },
+      { input: 'pobi,javaji', msg: '[ERROR]', desc: '자동차 이름이 5자를 초과한 경우' },
+      { input: 'pobi,,woni', msg: '[ERROR]', desc: '쉼표가 연속된 경우 (빈 이름 존재)' },
+      { input: ',pobi,woni', msg: '[ERROR]', desc: '첫 번째 값이 비어 있는 경우' },
+      { input: 'pobi,woni,', msg: '[ERROR]', desc: '마지막 값이 비어 있는 경우' },
+      { input: 'pobi,pobi,', msg: '[ERROR]', desc: '중복된 이름이 포함된 경우' },
+      { input: '  ', msg: '[ERROR]', desc: '공백만 입력된 경우' },
+    ])('$desc : "$input"', async ({ input, msg }) => {
+      mockQuestions([input]);
+      await expect(Input.readCarNames()).rejects.toThrow(msg);
     });
   });
 
@@ -59,14 +58,16 @@ describe('입력값 받기 Input 테스트', () => {
   });
 
   describe('시도 횟수 입력 예외 테스트', () => {
-    test.each([
-      [-2, '[ERROR]'],
-      ['car', '[ERROR]'],
-      [0, '[ERROR]'],
-      [1.3, '[ERROR]'],
-    ])('입력 "%s" -> 예외 발생', async (input, errorMessage) => {
+    const testCase = [
+      { input: -2, message: '[ERROR]', description: '음수 입력' },
+      { input: 'car', message: '[ERROR]', description: '숫자가 아닌 문자열 입력' },
+      { input: 0, message: '[ERROR]', description: '0 입력 (1 이상이어야 함)' },
+      { input: 1.3, message: '[ERROR]', description: '소수 입력 (정수가 아님)' },
+    ];
+
+    test.each(testCase)('$description : $input', async ({ input, message }) => {
       mockQuestions([input]);
-      await expect(Input.readTryCount()).rejects.toThrow(errorMessage);
+      await expect(Input.readTryCount()).rejects.toThrow(message);
     });
   });
 });
