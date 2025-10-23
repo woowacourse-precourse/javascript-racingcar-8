@@ -76,16 +76,16 @@
 
 #### ParsingService
 
-- [ ] 자동차 이름 문자열을 Car[] 형태로 변환한다. → `parseCarNamesToCars(input: string): Car[]`  
-       예) 'pobi,woni,jun' → [Car('pobi'), Car('woni'), Car('jun')]
-- [ ] 시도 횟수 문자열을 숫자 형태로 변환한다. → `parseAttemptCount(input: string): number`  
-       예) '5' → 5
+- [ ] 자동차 이름 문자열을 쉼표(,)를 기준으로 분할하고 각 토큰을 trim하여 배열로 반환한다. → `parseCarNames(input: string): string[]`  
+       예) ' pobi , woni , jun ' → ['pobi', 'woni', 'jun']
+- [ ] 시도 횟수 문자열을 trim 후 정수로 반환한다. → `parseAttemptCount(input: string): number`  
+       예) ' 5 ' → 5
 
 #### InputValidator
 
-- [ ] 자동차 이름 입력의 형식을 검증한다. → `validateCarNamesInput(input: string): void`
-- [ ] 단일 자동차 이름의 규칙을 검증한다(길이 ≤ 5, 빈 문자열 금지). → `validateEachCarName(name: string): void`
-- [ ] 시도 횟수 입력값을 검증한다(숫자인지 문자열인지).
+- [ ] 자동차 이름(문자열)로 된 배열의 형식을 검증한다. → `validateCarNames(carNames: string[]): void`
+- [ ] 단일 자동차 이름의 규칙을 검증한다(길이 ≤ 5, 빈 문자열 금지). → `validateEachCarName(carName: string): void`
+- [ ] 시도 횟수 입력값을 검증한다(1 이상의 정수).
       → `validateAttemptCount(raw: string): void`
 
 ---
