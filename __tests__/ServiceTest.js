@@ -1,4 +1,4 @@
-import App, { extractUniqueCarNames } from "../src/App.js";
+import App, { extractUniqueCarNames, getRandomValue } from "../src/App.js";
 import { MissionUtils } from "@woowacourse/mission-utils";
 
 const mockQuestions = (inputs) => {
@@ -56,5 +56,22 @@ describe("자동차 이름 문자열 파싱", () => {
 
     // when & then
     expect(() => extractUniqueCarNames(carNames)).toThrow("[ERROR]");
+  });
+});
+
+/**
+ * 랜덤 값 생성 테스트
+ */
+describe("랜덤 값 생성", () => {
+  test("0~9 사이의 랜덤 값을 1개 반환한다.", async () => {
+    // given
+
+    // when
+    const result = getRandomValue();
+
+    // then
+    expect(result).toBeGreaterThanOrEqual(0); // 0 이상
+    expect(result).toBeLessThanOrEqual(9); // 9 이하
+    expect(Number.isInteger(result)).toBe(true); // 정수인지 확인
   });
 });
