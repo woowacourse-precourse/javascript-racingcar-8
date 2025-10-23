@@ -74,6 +74,15 @@ export const createCars = (carNamesArray) => {
   return carNamesArray.map((name) => new Car(name));
 };
 
+export const raceCars = (tryCount, cars) => {
+  for (let i = 0; i < tryCount; i++) {
+    cars.forEach((car) => {
+      const randomValue = getRandomValue();
+      car.move(randomValue);
+    });
+  }
+};
+
 class App {
   async run() {
     try {
