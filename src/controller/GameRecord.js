@@ -1,11 +1,12 @@
 import { ACTION } from "./constants/movement.constants.js";
+import WinnerCalculator from "./WinnerCalculator.js";
 
 class GameRecord {
   #record;
   constructor(cars) {
-    this.#record = new Array(cars.length).map((value, index) => {
+    this.#record = cars.map((car) => {
       return {
-        name: value.getName(),
+        name: car.getName(),
         value: 0,
       };
     });
@@ -20,8 +21,13 @@ class GameRecord {
     });
   }
 
-  getWinner() {
+  getRecord() {
+    return this.#record;
+  }
+
+  getWinners() {
     const winnerCalculator = new WinnerCalculator();
+    return winnerCalculator.calculate(this.#record);
   }
 }
 

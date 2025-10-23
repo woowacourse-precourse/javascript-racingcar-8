@@ -3,6 +3,7 @@ import GameRecord from "./GameRecord.js";
 import CarsNameParser from "./parser/CarsNameParser.js";
 import Car from "../model/Car.js";
 import GameExecutor from "./GameExecutor.js";
+import OutputViewer from "../view/OutputViewer.js";
 
 class GameController {
   #cars = [];
@@ -18,18 +19,22 @@ class GameController {
 
     // parse user input
     const carsNameParser = new CarsNameParser();
-    const cars = carsNameParser.parse(carsNameString);
-    cars.forEach((value, index) => {
+    const carsNameArray = carsNameParser.parse(carsNameString);
+    carsNameArray.forEach((value, index) => {
       this.#cars[index] = new Car(index, value, null);
     });
 
     // execute game process
     const gameExecutor = new GameExecutor();
-    this.#gameRecord = new GameRecord(cars);
+    this.#gameRecord = new GameRecord(this.#cars);
+    const outputViewer = new OutputViewer(this.#gameRecord);
+    outputViewer.printOutcomeLabel();
     Array.from({ length: this.#gameNumber }).forEach(() => {
       gameExecutor.execute(this.#cars);
       this.#gameRecord.record(this.#cars);
+      outputViewer.printRoundResult();
     });
+    outputViewer.printWinner();
   }
 }
 
