@@ -22,11 +22,11 @@ class RaceController {
   }
 
   async #readCarNames() {
-    return await this.#inputView.readString(PROMPT_MESSAGES.CAR_NAMES_INPUT);
+    return this.#inputView.readString(PROMPT_MESSAGES.CAR_NAMES_INPUT);
   }
 
   async #readAttemptCount() {
-    return await this.#inputView.readString(PROMPT_MESSAGES.ATTEMPT_COUNT_INPUT);
+    return this.#inputView.readString(PROMPT_MESSAGES.ATTEMPT_COUNT_INPUT);
   }
 
   #runRace(carNames, attemptCount) {
