@@ -7,7 +7,7 @@ const Input = {
       '경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n'
     );
 
-    const isValid = /^(\w{1,5})(\s*,\s*\w{1,5})+$/.test(inputs);
+    const isValid = /^([가-힣a-zA-Z0-9]{1,5})(\s*,\s*[가-힣a-zA-Z0-9]{1,5})+$/.test(inputs);
 
     if (!isValid) {
       throw new Error(ERROR_MESSAGE.INVALID_CAR_NAMES_INPUT);

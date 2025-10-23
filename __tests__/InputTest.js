@@ -26,6 +26,7 @@ describe('입력값 받기 Input 테스트', () => {
       { input: 'pobi,woni,jun', expected: ['pobi', 'woni', 'jun'], desc: '세 개의 이름 입력' },
       { input: 'pobi , woni', expected: ['pobi', 'woni'], desc: '쉼표 양옆에 공백이 포함된 경우' },
       { input: 'pobi,woni,pobi', expected: ['pobi', 'woni'], desc: '중복 이름 제거' },
+      { input: '가,나,다', expected: ['가', '나', '다'], desc: '자동차 이름이 한글인 경우' },
     ])('$desc : "$input" -> $expected', async ({ input, expected }) => {
       mockQuestions([input]);
       const names = await Input.readCarNames();
