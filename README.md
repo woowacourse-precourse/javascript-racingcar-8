@@ -53,11 +53,11 @@
 
 #### 🚗 Car
 
-- [ ] 자동차의 이름과 현재 위치를 보관한다. `Car.name: string, Car.position: number`
-- [ ] 자동차는 항상 위치 0에서 시작한다. `constructor(name: string)`
-- [ ] 자동차를 정확히 1칸 전진시킨다. `advance(): void`
-- [ ] 자동차의 이름을 읽어온다. `Car.getName(): string`
-- [ ] 자동차의 현재 위치를 읽어온다. `getPosition(): number`
+- [x] 자동차의 이름과 현재 위치를 보관한다. `Car.name: string, Car.position: number`
+- [x] 자동차는 항상 위치 0에서 시작한다. `constructor(name: string)`
+- [x] 자동차를 정확히 1칸 전진시킨다. `advance(): void`
+- [x] 자동차의 이름을 읽어온다. `Car.getName(): string`
+- [x] 자동차의 현재 위치를 읽어온다. `getPosition(): number`
 
 ---
 
@@ -74,17 +74,19 @@
 - [ ] N회 라운드를 순차 진행하고 스냅샷들을 반환한다. `playAll(cars: Car[], attempts: number): RoundSnapshot[]`
 - [ ] 최종 우승자(동점 포함)를 계산한다. `findWinners(cars: Car[]): string[]`
 
-#### NameParser / CarFactory
+#### ParsingService
 
-- [ ] 사용자 입력 문자열을 이름 목록으로 분리한다. `parseNames(input: string): string[]`
-- [ ] 이름 목록으로 자동차 배열을 생성한다. `toCars(names: string[]): Car[]`
+- [ ] 자동차 이름 문자열을 Car[] 형태로 변환한다. → `parseCarNamesToCars(input: string): Car[]`  
+       예) 'pobi,woni,jun' → [Car('pobi'), Car('woni'), Car('jun')]
+- [ ] 시도 횟수 문자열을 숫자 형태로 변환한다. → `parseAttemptCount(input: string): number`  
+       예) '5' → 5
 
 #### InputValidator
 
-- [ ] 자동차 이름 입력의 형식을 검증한다(비어있음/구분자 등). `validateCarNamesInput(raw: string): void`
-- [ ] 단일 자동차 이름의 규칙을 검증한다(길이 ≤ 5, 빈 문자열 금지). `validateEachCarName(name: string): void`
-- [ ] 시도 횟수 입력의 형식을 검증한다(숫자 문자열). `validateAttemptsInput(raw: string): void`
-- [ ] 시도 횟수의 값을 검증한다(정수, 1 이상). `validateAttemptsValue(n: number): void`
+- [ ] 자동차 이름 입력의 형식을 검증한다. → `validateCarNamesInput(input: string): void`
+- [ ] 단일 자동차 이름의 규칙을 검증한다(길이 ≤ 5, 빈 문자열 금지). → `validateEachCarName(name: string): void`
+- [ ] 시도 횟수 입력값을 검증한다(숫자인지 문자열인지).
+      → `validateAttemptCount(raw: string): void`
 
 ---
 
