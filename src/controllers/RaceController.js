@@ -18,7 +18,7 @@ class RaceController {
     validateNameListFormat(carNames);
     const attemptCount = await this.#readAttemptCount();
     validateNumericValue(attemptCount);
-    this.#runRace(carNames, attemptCount);
+    this.#runRace(carNames, Number(attemptCount));
   }
 
   async #readCarNames() {
