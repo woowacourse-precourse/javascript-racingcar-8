@@ -1,0 +1,16 @@
+import RandomNumberPicker from "./RandomNumberPicker.js";
+import { ACTION } from "./constants/movement.constants.js";
+
+class GameExecutor {
+  execute(participants) {
+    const randomNumberPicker = new RandomNumberPicker();
+    Array.from({ length: participants.length }).forEach((_, index) => {
+      const roundValue = randomNumberPicker.execute();
+      if (roundValue >= 4) {
+        participants[index].setValue(ACTION.FORWARD);
+      }
+    });
+  }
+}
+
+export default GameExecutor;

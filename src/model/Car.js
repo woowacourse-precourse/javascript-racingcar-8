@@ -1,12 +1,15 @@
+import { ACTION } from "../controller/constants/movement.constants";
+
 class Car {
-  constructor(index, name, value) {
+  #value = ACTION.STAY;
+
+  constructor(index, name) {
     this.index = index;
     this.name = name;
-    this.value = value;
   }
 
-  setValue(number) {
-    this.value = number;
+  setValue(action) {
+    this.#value = action;
   }
 }
 
