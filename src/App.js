@@ -1,6 +1,7 @@
-import MESSAGES from './constants/messages.js';
+import { MESSAGES } from './constants/messages.js';
 import Input from './IO/Input.js';
 import Output from './IO/Output.js';
+import CarNameValidator from './validators/CarNameValidator.js';
 
 class App {
   constructor() {
@@ -11,7 +12,8 @@ class App {
   async run() {
     try {
       const carNameInput = await this.input.getInput(MESSAGES.CAR_INPUT);
-      this.output.printMessage(carNameInput);
+
+      CarNameValidator.validateCarNames(carNameInput);
     } catch (error) {
       this.output.printMessage(error.message);
       throw error;

@@ -16,7 +16,7 @@ describe('자동차 이름 예외 처리', () => {
 
     const app = new App();
     await expect(app.run()).rejects.toThrow(
-      '[ERROR] 이름이 입력되지 않았습니다.',
+      '이름에 빈 값이 포함될 수 없습니다.',
     );
   });
 
@@ -26,7 +26,7 @@ describe('자동차 이름 예외 처리', () => {
 
     const app = new App();
     await expect(app.run()).rejects.toThrow(
-      '[ERROR] 이름이 입력되지 않았습니다.',
+      '이름에 빈 값이 포함될 수 없습니다.',
     );
   });
 
@@ -37,7 +37,7 @@ describe('자동차 이름 예외 처리', () => {
 
     const app = new App();
     await expect(app.run()).rejects.toThrow(
-      '[ERROR] 입력 길이가 500이 넘을 수 없습니다',
+      '[ERROR] 입력 길이가 500이 넘을 수 없습니다.',
     );
   });
 
@@ -47,7 +47,17 @@ describe('자동차 이름 예외 처리', () => {
 
     const app = new App();
     await expect(app.run()).rejects.toThrow(
-      '[ERROR] 이름이 5자가 넘을 수 없습니다',
+      '[ERROR] 이름이 5자가 넘을 수 없습니다.',
+    );
+  });
+
+  test('중복된 이름이 포함된 경우', async () => {
+    const inputs = ['pobi,a,pobi'];
+    mockQuestions(inputs);
+
+    const app = new App();
+    await expect(app.run()).rejects.toThrow(
+      '[ERROR] 중복된 이름이 포함되어 있습니다.',
     );
   });
 });
