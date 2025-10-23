@@ -1,17 +1,19 @@
 import InputReader from "../view/InputReader.js";
 import GameRecord from "./GameRecord.js";
+import CarsNameParser from "./parser/CarsNameParser.js";
 
 class GameController {
-  constructor(cars, gameNumber) {
-    this.cars = cars;
-    this.gameNumber = gameNumber;
-    // this.gameRecord = new GameRecord(cars.length, gameNumber);
-  }
-
   async run() {
     const inputReader = new InputReader();
     const carsNameString = await inputReader.readCarsName();
     const gameNumber = await inputReader.readTrialCount();
+    this.gameNumber = gameNumber;
+
+    const carsNameParser = new CarsNameParser();
+    const cars = carsNameParser.parse(carsNameString);
+    cars.forEach((value, index) => {
+      this.cars[index] = new Car(index, value, null);
+    });
   }
 }
 
