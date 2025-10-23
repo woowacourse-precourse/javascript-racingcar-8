@@ -1,9 +1,9 @@
 # javascript-racingcar-precourse
-- [ ] 이름 받기
+- [x] 이름 받기
   - `경주할 자동차 이름을 입력하세요.` 출력
   - `Console.readLineAsync()`로 입력받기
 
-- [ ] 시도할 횟수 입력 받기
+- [x] 시도할 횟수 입력 받기
   - `시도할 횟수는 몇 회인가요?` 출력
   - `Console.readLineAsync()`로 입력받기
   - 값이 양의 정수가 아닌 경우 `ERROR` throw
