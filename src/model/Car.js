@@ -8,6 +8,10 @@ class Car {
     this.name = name;
   }
 
+  getName() {
+    return this.name;
+  }
+
   getValue() {
     return this.#value;
   }

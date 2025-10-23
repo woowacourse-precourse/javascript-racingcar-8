@@ -1,0 +1,3 @@
+class OutputViewer {
+  viewOutput(record) {}
+}

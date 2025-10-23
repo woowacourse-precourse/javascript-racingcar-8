@@ -25,7 +25,7 @@ class GameController {
 
     // execute game process
     const gameExecutor = new GameExecutor();
-    this.#gameRecord = new GameRecord(cars.length);
+    this.#gameRecord = new GameRecord(cars);
     Array.from({ length: this.#gameNumber }).forEach(() => {
       gameExecutor.execute(this.#cars);
       this.#gameRecord.record(this.#cars);
