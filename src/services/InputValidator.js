@@ -1,17 +1,15 @@
-const MAX_NAME_LEGTH = 5;
+import { ERROR, RULE } from '../constants/index.js';
 
 class InputValidator {
   validateEachCarName(carName) {
     const trimmedCarName = carName.trim();
 
     if (trimmedCarName === '') {
-      throw new Error('[ERROR] 자동차 이름은 공백일 수 없습니다.');
+      throw new Error(ERROR.EMPTY_NAME);
     }
 
-    if (trimmedCarName.length > MAX_NAME_LEGTH) {
-      throw new Error(
-        `[ERROR] 자동차 이름은 ${MAX_NAME_LEGTH}글자 초과할 수 없습니다.`
-      );
+    if (trimmedCarName.length > RULE.MAX_NAME_LENGTH) {
+      throw new Error(ERROR.LONG_NAME());
     }
   }
 }

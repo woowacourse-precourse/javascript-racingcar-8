@@ -1,0 +1,8 @@
+export const ERROR = {
+  PREFIX: '[ERROR] ',
+  EMPTY_NAME: '[ERROR] 자동차 이름은 공백일 수 없습니다.',
+  LONG_NAME: (max = RULE.MAX_NAME_LENGTH) =>
+    `[ERROR] 자동차 이름은 ${max}글자 초과할 수 없습니다.`,
+  DUP_NAME: '[ERROR] 자동차 이름이 중복됩니다.',
+  BAD_ATTEMPTS: '[ERROR] 시도할 횟수는 1 이상의 정수여야 합니다.',
+};
