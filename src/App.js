@@ -47,6 +47,13 @@ export const getTryCount = async () => {
   return numberCountInput;
 };
 
+export const extractUniqueCarNames = (carNames) => {
+  const splitCarNames = carNames.split(",");
+  const trimmedCarNamesArray = splitCarNames.map((name) => name.trim());
+  const carNamesSet = new Set(trimmedCarNamesArray);
+  return Array.from(carNamesSet);
+};
+
 class App {
   async run() {
     try {
