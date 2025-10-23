@@ -12,6 +12,7 @@ class App {
   async run() {
     try {
       const carNameInput = await this.input.getInput(MESSAGES.CAR_INPUT);
+      const tryCountInput = await this.input.getInput(MESSAGES.TRY_INPUT);
 
       CarNameValidator.validateCarNames(carNameInput);
     } catch (error) {
