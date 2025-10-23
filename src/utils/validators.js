@@ -26,13 +26,19 @@ export function validateNameDuplication(carNames) {
 }
 
 export function validateNumericValue(attemptInput) {
+  if (attemptInput === '') {
+    throw new Error(ERROR_MESSAGES.ATTEMPT_COUNT_EMPTY);
+  }
   if (isNaN(attemptInput)) {
     throw new Error(ERROR_MESSAGES.ATTEMPT_COUNT_NON_NUMERIC);
   }
 }
 
-export function validatePositiveNumber(number) {
+export function validatePositiveInteger(number) {
   if (number <= 0) {
     throw new Error(ERROR_MESSAGES.ATTEMPT_COUNT_NOT_POSITIVE);
+  }
+  if (!Number.isInteger(number)) {
+    throw new Error(ERROR_MESSAGES.ATTEMPT_COUNT_NOT_INTEGER);
   }
 }
