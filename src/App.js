@@ -10,7 +10,7 @@ class App {
     const cars = carNames.map((name) => new Car(name));
     const race = new Race(cars, tryCount);
 
-    race.runRound();
+    race.startRace();
   }
 }
 

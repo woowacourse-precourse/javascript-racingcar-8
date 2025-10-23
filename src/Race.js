@@ -5,23 +5,31 @@ class Race {
   constructor(cars, tryCount) {
     this.tryCount = tryCount;
     this.cars = cars;
-    // this.races = [];
   }
 
-  // 시도 횟수만큼 자동차 경주
-  runRound() {
+  startRace() {
     Output.printStartMessage();
 
     for (let i = 0; i < this.tryCount; i++) {
-      const race = [];
-      this.cars.map((car) => {
-        const randomNumber = this.#makeRandomNumber();
-        car.move(randomNumber);
-        race.push({ name: car.name, number: randomNumber });
-      });
-
+      const race = this.runRound();
       Output.printRaceResult(race);
     }
+
+    this.#printWinners();
+  }
+
+  runRound() {
+    return this.cars.map((car) => {
+      const randomNumber = this.#makeRandomNumber();
+      car.move(randomNumber);
+
+      return { name: car.name, number: randomNumber };
+    });
+  }
+
+  #printWinners() {
+    const winners = this.getWinners();
+    Output.printWinners(winners);
   }
 
   // 랜덤 번호 생성

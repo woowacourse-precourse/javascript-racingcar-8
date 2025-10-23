@@ -8,8 +8,9 @@ const Output = {
     MissionUtils.Console.print(raceResult + '\n');
   },
 
-  printWinners() {
+  printWinners(winners) {
     // 최종 결과 출력
+    MissionUtils.Console.print(`최종 우승자 : ${winners.join(', ')}`);
   },
 
   printStartMessage() {
