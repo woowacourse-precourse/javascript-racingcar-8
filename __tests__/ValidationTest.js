@@ -1,5 +1,6 @@
 import App from '../src/App.js';
 import { MissionUtils } from '@woowacourse/mission-utils';
+import { ERROR_MESSAGES } from '../src/constants/messages.js';
 
 const mockQuestions = (inputs) => {
   MissionUtils.Console.readLineAsync = jest.fn();
@@ -15,9 +16,7 @@ describe('자동차 이름 예외 처리', () => {
     mockQuestions(inputs);
 
     const app = new App();
-    await expect(app.run()).rejects.toThrow(
-      '이름에 빈 값이 포함될 수 없습니다.',
-    );
+    await expect(app.run()).rejects.toThrow(ERROR_MESSAGES.EMPTY_NAME);
   });
 
   test('전부 공백인 경우', async () => {
@@ -25,9 +24,7 @@ describe('자동차 이름 예외 처리', () => {
     mockQuestions(inputs);
 
     const app = new App();
-    await expect(app.run()).rejects.toThrow(
-      '이름에 빈 값이 포함될 수 없습니다.',
-    );
+    await expect(app.run()).rejects.toThrow(ERROR_MESSAGES.EMPTY_NAME);
   });
 
   test('입력 길이가 500이 넘는 경우', async () => {
@@ -36,9 +33,7 @@ describe('자동차 이름 예외 처리', () => {
     mockQuestions(inputs);
 
     const app = new App();
-    await expect(app.run()).rejects.toThrow(
-      '[ERROR] 입력 길이가 500이 넘을 수 없습니다.',
-    );
+    await expect(app.run()).rejects.toThrow(ERROR_MESSAGES.LONG_INPUT);
   });
 
   test('5자 넘는 경우 (앞뒤 공백 제거 후 검사)', async () => {
@@ -46,9 +41,7 @@ describe('자동차 이름 예외 처리', () => {
     mockQuestions(inputs);
 
     const app = new App();
-    await expect(app.run()).rejects.toThrow(
-      '[ERROR] 이름이 5자가 넘을 수 없습니다.',
-    );
+    await expect(app.run()).rejects.toThrow(ERROR_MESSAGES.NAME_TOO_LONG);
   });
 
   test('중복된 이름이 포함된 경우', async () => {
@@ -56,9 +49,7 @@ describe('자동차 이름 예외 처리', () => {
     mockQuestions(inputs);
 
     const app = new App();
-    await expect(app.run()).rejects.toThrow(
-      '[ERROR] 중복된 이름이 포함되어 있습니다.',
-    );
+    await expect(app.run()).rejects.toThrow(ERROR_MESSAGES.DUPLICATE_NAME);
   });
 });
 
@@ -68,7 +59,7 @@ describe('시도 횟수 예외 처리', () => {
     mockQuestions(inputs);
 
     const app = new App();
-    await expect(app.run()).rejects.toThrow('[ERROR] 입력값이 없습니다');
+    await expect(app.run()).rejects.toThrow(ERROR_MESSAGES.NO_TRY_COUNT);
   });
 
   test('공백이 포함된 경우', async () => {
@@ -76,19 +67,39 @@ describe('시도 횟수 예외 처리', () => {
     mockQuestions(inputs);
 
     const app = new App();
-    await expect(app.run()).rejects.toThrow(
-      '[ERROR] 공백이 포함될 수 없습니다',
-    );
+    await expect(app.run()).rejects.toThrow(ERROR_MESSAGES.CONTAINS_SPACE);
   });
 
-  test('양의 정수가 아닌 경우(0, 음수, 소수)', async () => {
-    const cases = ['0', '-1', '1.5'];
+  test('양의 정수가 아닌 경우(음수)', async () => {
+    const cases = ['pobi', '-1'];
     for (const attempt of cases) {
       const inputs = ['pobi', attempt];
       mockQuestions(inputs);
 
       const app = new App();
-      await expect(app.run()).rejects.toThrow('[ERROR] 유효하지 않은 값입니다');
+      await expect(app.run()).rejects.toThrow(ERROR_MESSAGES.INVALID_NUMBER);
+    }
+  });
+
+  test('양의 정수가 아닌 경우(0)', async () => {
+    const cases = ['pobi', '0'];
+    for (const attempt of cases) {
+      const inputs = ['pobi', attempt];
+      mockQuestions(inputs);
+
+      const app = new App();
+      await expect(app.run()).rejects.toThrow(ERROR_MESSAGES.INVALID_NUMBER);
+    }
+  });
+
+  test('양의 정수가 아닌 경우(소수)', async () => {
+    const cases = ['pobi', '1.5'];
+    for (const attempt of cases) {
+      const inputs = ['pobi', attempt];
+      mockQuestions(inputs);
+
+      const app = new App();
+      await expect(app.run()).rejects.toThrow(ERROR_MESSAGES.INVALID_NUMBER);
     }
   });
 
@@ -97,8 +108,6 @@ describe('시도 횟수 예외 처리', () => {
     mockQuestions(inputs);
 
     const app = new App();
-    await expect(app.run()).rejects.toThrow(
-      '[ERROR] 횟수가 1000을 넘을 수 없습니다',
-    );
+    await expect(app.run()).rejects.toThrow(ERROR_MESSAGES.NUMBER_TOO_HIGH);
   });
 });
