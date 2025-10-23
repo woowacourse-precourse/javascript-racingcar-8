@@ -1,6 +1,9 @@
+import { MissionUtils } from "@woowacourse/mission-utils"
+
 class RacingStore {
-    constructor(carNames) {
-        this.carNames = carNames 
+    constructor(carNames, time) {
+        this.carNames = carNames
+        this.time = time 
     }
 
     splitString() {
@@ -19,9 +22,32 @@ class RacingStore {
         return board
     }
 
+    forwardCar() {
+        const number = MissionUtils.Random.pickNumberInRange(0, 9)
+        if (number >= 4) return true
+    }
+
+    startRacing(board) {
+        for (const car of board) {
+            if (this.forwardCar() === true) {
+                console.log(car[1])
+                car[1] += 1
+            } 
+        } 
+    }
+
+    repeatRacing(board, time) {
+        while(time > 0) {
+            console.log(time)
+            this.startRacing(board)
+            time -= 1
+        }    
+    }
+
     start() {
         const carNames = this.splitString()
-        const board = this.appendScores(carNames)
+        let board = this.appendScores(carNames)
+        this.repeatRacing(board, this.time)
         console.log(board)
     }    
 }
