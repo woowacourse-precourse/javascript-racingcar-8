@@ -32,12 +32,10 @@ class Race {
     Output.printWinners(winners);
   }
 
-  // 랜덤 번호 생성
   #makeRandomNumber() {
     return MissionUtils.Random.pickNumberInRange(0, 9);
   }
 
-  // 우승자 판별
   getWinners() {
     const max = Math.max(...this.cars.map((car) => car.position));
 
