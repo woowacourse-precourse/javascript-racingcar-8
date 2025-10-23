@@ -27,7 +27,35 @@ describe('Race 클래스 테스트', () => {
     mockFn.mockRestore();
   });
 
-  test('getWinners()는 최종 우승자를 반환한다.', () => {});
+  test('getWinners()는 최종 우승자를 반환한다.', () => {
+    const pobi = new Car('pobi');
+    const woni = new Car('woni');
+    const jun = new Car('jun');
 
-  test('getWinners()는 동점이 여러 명인 경우 우승자를 모두 반환한다.', () => {});
+    pobi.position = 1;
+    woni.position = 2;
+    jun.position = 3;
+
+    const race = new Race([pobi, woni, jun], 1);
+
+    const winners = race.getWinners();
+
+    expect(winners).toEqual(['jun']);
+  });
+
+  test('getWinners()는 동점이 여러 명인 경우 우승자를 모두 반환한다.', () => {
+    const pobi = new Car('pobi');
+    const woni = new Car('woni');
+    const jun = new Car('jun');
+
+    pobi.position = 1;
+    woni.position = 3;
+    jun.position = 3;
+
+    const race = new Race([pobi, woni, jun], 1);
+
+    const winners = race.getWinners();
+
+    expect(winners).toEqual(['woni', 'jun']);
+  });
 });

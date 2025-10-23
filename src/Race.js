@@ -27,7 +27,11 @@ class Race {
   }
 
   // 우승자 판별
-  getWinners() {}
+  getWinners() {
+    const max = Math.max(...this.cars.map((car) => car.position));
+
+    return this.cars.filter((car) => car.position === max).map((car) => car.name);
+  }
 }
 
 export default Race;
