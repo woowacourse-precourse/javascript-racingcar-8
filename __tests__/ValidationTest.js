@@ -15,7 +15,9 @@ describe('자동차 이름 예외 처리', () => {
     mockQuestions(inputs);
 
     const app = new App();
-    await expect(app.run()).rejects.toThrow('[ERROR] 입력값이 없습니다');
+    await expect(app.run()).rejects.toThrow(
+      '[ERROR] 이름이 입력되지 않았습니다.',
+    );
   });
 
   test('전부 공백인 경우', async () => {
@@ -23,7 +25,9 @@ describe('자동차 이름 예외 처리', () => {
     mockQuestions(inputs);
 
     const app = new App();
-    await expect(app.run()).rejects.toThrow('[ERROR] 전부 공백일 수 없습니다');
+    await expect(app.run()).rejects.toThrow(
+      '[ERROR] 이름이 입력되지 않았습니다.',
+    );
   });
 
   test('입력 길이가 500이 넘는 경우', async () => {
