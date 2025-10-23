@@ -1,4 +1,4 @@
-import { ACTION } from "../controller/constants/movement.constants";
+import { ACTION } from "../controller/constants/movement.constants.js";
 
 class Car {
   #value = ACTION.STAY;
@@ -6,6 +6,10 @@ class Car {
   constructor(index, name) {
     this.index = index;
     this.name = name;
+  }
+
+  getValue() {
+    return this.#value;
   }
 
   setValue(action) {
