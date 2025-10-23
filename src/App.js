@@ -35,6 +35,18 @@ export const getCarNames = async () => {
   return namesInput;
 };
 
+export const getTryCount = async () => {
+  const INPUT_COUNT_MESSAGE = "시도할 횟수는 몇 회인가요?\n";
+  const countInput = await input(INPUT_COUNT_MESSAGE);
+  validateEmptyValue(countInput);
+
+  const numberCountInput = Number(countInput);
+  validateNumber(numberCountInput);
+  validatePositiveInteger(numberCountInput);
+
+  return numberCountInput;
+};
+
 class App {
   async run() {
     try {

@@ -177,3 +177,40 @@ describe("자동차 이름 입력", () => {
     await expect(getCarNames()).rejects.toThrow("[ERROR]");
   });
 });
+
+/**
+ * 시도할 횟수 입력 테스트
+ */
+describe("시도할 횟수 입력", () => {
+  test("정상 입력이면 그대로 반환한다.", async () => {
+    // given
+    const inputs = ["3"];
+    const prompt = "시도할 횟수는 몇 회인가요?\n";
+    mockQuestions(inputs);
+
+    // when
+    const result = await getTryCount();
+
+    // then
+    expect(result).toBe(3);
+    expect(MissionUtils.Console.readLineAsync).toHaveBeenCalledWith(prompt);
+  });
+
+  test("숫자가 아니라면 [ERROR]를 던진다.", async () => {
+    // given
+    const inputs = ["a"];
+    mockQuestions(inputs);
+
+    // when & then
+    await expect(getTryCount()).rejects.toThrow("[ERROR]");
+  });
+
+  test("1 미만이면 [ERROR]를 던진다.", async () => {
+    // given
+    const inputs = ["0"];
+    mockQuestions(inputs);
+
+    // when & then
+    await expect(getTryCount()).rejects.toThrow("[ERROR]");
+  });
+});
