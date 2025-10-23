@@ -13,6 +13,10 @@ export default class Car {
       this.distance += Car.MOVE_DISTANCE;
   }
 
+  getDistance() {
+    return this.distance;
+  }
+
   getStatus() {
     return `${this.name} : ${Car.DISTANCE_SYMBOL.repeat(this.distance)}`;
   }

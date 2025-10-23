@@ -83,6 +83,13 @@ export const raceCars = (tryCount, cars) => {
   }
 };
 
+export const getWinners = (cars) => {
+  const maxDistance = Math.max(...cars.map((car) => car.getDistance()));
+  const winners = cars.filter((car) => car.getDistance() === maxDistance);
+
+  return winners;
+};
+
 class App {
   async run() {
     try {
