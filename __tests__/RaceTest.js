@@ -8,7 +8,7 @@ describe('Race 클래스 테스트', () => {
     const race = new Race(cars, 1);
 
     expect(race.cars).toEqual(cars);
-    expect(race.races).toEqual({});
+    expect(race.races).toEqual([]);
     expect(race.tryCount).toEqual(1);
   });
 

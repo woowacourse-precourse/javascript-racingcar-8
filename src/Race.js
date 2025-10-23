@@ -4,16 +4,20 @@ class Race {
   constructor(cars, tryCount) {
     this.tryCount = tryCount;
     this.cars = cars;
-    this.races = {};
+    this.races = [];
   }
 
   // 시도 횟수만큼 자동차 경주
   runRound() {
     for (let i = 0; i < this.tryCount; i++) {
+      const race = {};
       this.cars.map((car) => {
         const randomNumber = this.#makeRandomNumber();
         car.move(randomNumber);
+        race[car.name] = randomNumber;
       });
+
+      this.races.push(race);
     }
   }
 
