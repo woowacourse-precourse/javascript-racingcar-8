@@ -148,3 +148,32 @@ describe("유효성 검사", () => {
     expect(() => validateNumber(raw)).not.toThrow();
   });
 });
+
+/**
+ * 자동차 이름 입력 테스트
+ */
+describe("자동차 이름 입력", () => {
+  test("정상 입력이면 그대로 반환한다.", async () => {
+    // given
+    const inputs = ["pobi,jun"];
+    const prompt =
+      "경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n";
+    mockQuestions(inputs);
+
+    // when
+    const result = await getCarNames();
+
+    // then
+    expect(result).toBe("pobi,jun");
+    expect(MissionUtils.Console.readLineAsync).toHaveBeenCalledWith(prompt);
+  });
+
+  test("빈 문자열(공백 포함)이면 [ERROR]를 던진다.", async () => {
+    // given
+    const inputs = ["   "];
+    mockQuestions(inputs);
+
+    // when & then
+    await expect(getCarNames()).rejects.toThrow("[ERROR]");
+  });
+});
