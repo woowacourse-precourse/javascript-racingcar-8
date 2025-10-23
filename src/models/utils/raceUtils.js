@@ -3,9 +3,9 @@ import Car from '../../domains/Car.js';
 import { validateNameDuplication } from '../../utils/validators.js';
 
 export const createCars = (carNames) => {
-  const carNameList = carNames.split(',');
+  const carNameList = carNames.split(',').map((name) => name.trim());
   validateNameDuplication(carNameList);
-  return carNameList.map((name) => new Car(name.trim()));
+  return carNameList.map((name) => new Car(name));
 };
 
 export const runOneStep = (cars) => {
