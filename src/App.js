@@ -1,4 +1,5 @@
 import { MissionUtils, Console } from "@woowacourse/mission-utils";
+import Car from "./Car.js";
 
 export const input = (message) => Console.readLineAsync(message);
 export const output = (message) => Console.print(message);
@@ -67,6 +68,10 @@ export const extractUniqueCarNames = (carNames) => {
 
 export const getRandomValue = () => {
   return MissionUtils.Random.pickNumberInRange(0, 9);
+};
+
+export const createCars = (carNamesArray) => {
+  return carNamesArray.map((name) => new Car(name));
 };
 
 class App {
