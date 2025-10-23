@@ -4,6 +4,10 @@ class Car {
     this.position = position;
   }
 
+  advance() {
+    this.position += 1;
+  }
+
   getName() {
     return this.name;
   }
