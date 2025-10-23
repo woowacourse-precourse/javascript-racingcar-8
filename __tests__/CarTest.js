@@ -25,4 +25,16 @@ describe("Car 클래스 테스트", () => {
     expect(car.name).toBe("pobi");
     expect(car.distance).toBe(0);
   });
+
+  test("현재 상태를 '이름: 거리'의 문자열로 반환한다.", () => {
+    // given
+    const car = new Car("pobi");
+    car.distance = 2;
+
+    // when
+    const status = car.getStatus();
+
+    // then
+    expect(status).toBe("pobi : --");
+  });
 });
