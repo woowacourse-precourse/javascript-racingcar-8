@@ -11,8 +11,6 @@ class App {
     const race = new Race(cars, tryCount);
 
     race.runRound();
-
-    Output.printRaceResult(race.races);
   }
 }
 
