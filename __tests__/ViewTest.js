@@ -1,6 +1,15 @@
-import App from "../src/App.js";
+import App, {
+  input,
+  output,
+  validateEmptyValue,
+  validateMaxLength,
+  validateEmptyArray,
+  validatePositiveInteger,
+  getCarNames,
+  getTryCount,
+  validateNumber,
+} from "../src/App.js";
 import { MissionUtils } from "@woowacourse/mission-utils";
-import { input, output } from "../src/App.js";
 
 const mockQuestions = (inputs) => {
   MissionUtils.Console.readLineAsync = jest.fn();
@@ -50,5 +59,92 @@ describe("출력 테스트", () => {
 
     // then
     expect(logSpy).toHaveBeenCalledWith(message);
+  });
+});
+
+/**
+ * 유효성 검사
+ */
+describe("유효성 검사", () => {
+  test("공백을 포함하여 빈 문자열을 검사", async () => {
+    // given
+    const raw = "  ";
+
+    // when & then
+    expect(() => validateEmptyValue(raw)).toThrow("[ERROR]");
+  });
+
+  test("비어있지 않은 문자열일 경우 에러가 발생하지 않는다.", () => {
+    // given
+    const raw = "car";
+
+    // when & then
+    expect(() => validateEmptyValue(raw)).not.toThrow();
+  });
+
+  test("최대 글자수 이내인지 검사", async () => {
+    // given
+    const raw = "abcdefg";
+    const maxLength = 5;
+
+    // when & then
+    expect(() => validateMaxLength(raw, maxLength)).toThrow("[ERROR]");
+  });
+
+  test("최대 글자수 이내일 경우 에러가 발생하지 않는다.", () => {
+    // given
+    const raw = "car";
+    const maxLength = 5;
+
+    // when & then
+    expect(() => validateMaxLength(raw, maxLength)).not.toThrow();
+  });
+
+  test("빈 배열인지 검사", async () => {
+    // given
+    const raw = [];
+
+    // when & then
+    expect(() => validateEmptyArray(raw)).toThrow("[ERROR]");
+  });
+
+  test("빈 배열이 아닐 경우 에러가 발생하지 않는다.", () => {
+    // given
+    const raw = ["car", "bus"];
+
+    // when & then
+    expect(() => validateEmptyArray(raw)).not.toThrow();
+  });
+
+  test("1 이상의 정수인지 검사", async () => {
+    // given
+    const raw = 0;
+
+    // when & then
+    expect(() => validatePositiveInteger(raw)).toThrow("[ERROR]");
+  });
+
+  test("1 이상의 정수일 경우 에러가 발생하지 않는다.", () => {
+    // given
+    const raw = 3;
+
+    // when & then
+    expect(() => validatePositiveInteger(raw)).not.toThrow();
+  });
+
+  test("숫자인지 검사", async () => {
+    // given
+    const raw = "abc";
+
+    // when & then
+    expect(() => validateNumber(raw)).toThrow("[ERROR]");
+  });
+
+  test("숫자라면 에러가 발생하지 않는다.", () => {
+    // given
+    const raw = 3;
+
+    // when & then
+    expect(() => validateNumber(raw)).not.toThrow();
   });
 });

@@ -65,3 +65,11 @@
 7. 우승자의 이름을 쉼표(,)로 구분하여 출력한다.
 
    7-1. 동점자일 경우 이름 입력 순서를 유지한다.
+
+### 유효성 검사 함수
+
+1. validateEmptyValue : 공백을 포함하여 빈 문자열을 검사
+2. validateMaxLength : 최대 글자수 이내인지 검사
+3. validateEmptyArray : 빈 배열인지 검사
+4. validatePositiveInteger : 1 이상의 정수인지 검사
+5. validateNumber : 숫자인지 검사
