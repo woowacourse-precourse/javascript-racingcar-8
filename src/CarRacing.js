@@ -22,6 +22,7 @@ class CarRacing {
       this.updateCarStatus(randomNums, carsStatus);
       this.printRaceStatus(carNames, carsStatus);
     }
+    this.printWinners(carNames, carsStatus);
 
     return carsStatus;
   }
@@ -38,6 +39,13 @@ class CarRacing {
       this.output.printMessage(`${name} : ${progress}`);
     });
     this.output.printMessage('');
+  }
+
+  printWinners(carNames, carsStatus) {
+    const maxNum = Math.max(...carsStatus);
+    const winners = carNames.filter((_, idx) => carsStatus[idx] === maxNum);
+    const winnersStr = winners.join(', ');
+    this.output.printMessage(MESSAGES.WINNER + ` ${winnersStr}`);
   }
 }
 
