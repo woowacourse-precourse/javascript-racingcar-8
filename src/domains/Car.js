@@ -2,24 +2,24 @@ import { validateNameLength } from '../utils/validators.js';
 
 class Car {
   #name;
-  #distance;
+  #position;
 
   constructor(name) {
     validateNameLength(name);
     this.#name = name;
-    this.#distance = 0;
+    this.#position = 0;
   }
 
   move() {
-    this.#distance += 1;
+    this.#position += 1;
   }
 
   getName() {
     return this.#name;
   }
 
-  getDistance() {
-    return this.#distance;
+  getPosition() {
+    return this.#position;
   }
 }
 

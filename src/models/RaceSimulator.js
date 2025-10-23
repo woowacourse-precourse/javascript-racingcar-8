@@ -12,7 +12,7 @@ class RaceSimulator {
   }
 
   #getCurrentPositions() {
-    return this.#cars.map((car) => [car.getName(), car.getDistance()]);
+    return this.#cars.map((car) => [car.getName(), car.getPosition()]);
   }
 
   executeStep() {
@@ -26,9 +26,9 @@ class RaceSimulator {
   }
 
   getRaceWinners() {
-    const maxDistance = Math.max(...this.#cars.map((car) => car.getDistance()));
+    const maxDistance = Math.max(...this.#cars.map((car) => car.getPosition()));
     return this.#cars
-      .filter((car) => car.getDistance() === maxDistance)
+      .filter((car) => car.getPosition() === maxDistance)
       .map((car) => car.getName());
   }
 }
