@@ -12,6 +12,8 @@ class App {
     }
 
     const cars = carNames.map((name) => new Car(name.trim()));
+
+    const tryCount = Number(await RacingView.readTryCount());
   }
 }
 

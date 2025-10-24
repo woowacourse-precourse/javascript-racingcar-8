@@ -6,7 +6,10 @@ class RacingView {
     return carNames;
   }
 
-  async readTryCount() {}
+  static async readTryCount() {
+    const tryCount = await Console.readLineAsync('시도할 횟수는 몇 회인가요?\n');
+    return tryCount;
+  }
 
   printRoundResult(cars) {}
 

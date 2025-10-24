@@ -12,4 +12,14 @@ describe('RacingViewTest', () => {
 
     expect(carNames).resolves.toBe(expected);
   });
+
+  it('시도 횟수 입력', () => {
+    const input = '10';
+    const expected = '10';
+    Console.readLineAsync.mockReturnValueOnce(input);
+
+    const carNames = RacingView.readCarNames();
+
+    expect(carNames).resolves.toBe(expected);
+  });
 });
