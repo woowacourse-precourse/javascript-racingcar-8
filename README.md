@@ -7,6 +7,7 @@
 - [기능 목록](#📝-기능-목록)
 - [주요 구현 내용](#🎨-주요-구현-내용)
 - [극단적 불변성(Radical Immutability) 적용 회고](#🔍-극단적-불변성radical-immutability-적용-회고)
+- [실행 방법 및 실행 예시](#🚀-실행-방법)
 
 ---
 
@@ -633,3 +634,43 @@ return new RacingGame(newCars);              // 또 할당
 - **더 나은 판단을 할 수 있는 개발자**가 되었습니다.
 
 때로는 **극단으로 가봐야 중심이 어디인지** 알 수 있습니다. 🎯
+
+***
+
+## 🚀 실행 방법
+
+```bash
+npm install
+npm start
+npm test
+```
+
+### 실행 예시
+
+#### ✅ 정상 실행
+![Image](https://github.com/user-attachments/assets/9df664af-2cd3-4239-8a57-ef795954b25f)
+
+
+#### ❌ 예외: 이름이 5자 초과
+![Image](https://github.com/user-attachments/assets/0adc3167-df53-4213-b359-2538101f3c56)
+
+
+#### ❌ 예외: 중복된 이름
+![Image](https://github.com/user-attachments/assets/cdb5a675-58fc-40e9-b1a9-999ea5f439b4)
+
+
+#### ❌ 예외: 빈 이름
+![Image](https://github.com/user-attachments/assets/bc6b0d35-db36-43aa-8d02-7db1718f689a)
+
+
+#### ❌ 예외: 시도 횟수가 숫자가 아님
+![Image](https://github.com/user-attachments/assets/69d6573a-0bd7-4d44-810a-32ba3d0e136c)
+
+
+#### ❌ 예외: 시도 횟수가 0 이하
+![Image](https://github.com/user-attachments/assets/36ef1632-7e2a-4b00-8719-5a668d0cef99)
+
+
+#### ✅ 공동 우승
+![Image](https://github.com/user-attachments/assets/0772a045-29b8-44b6-a771-241e13a0281f)
+
