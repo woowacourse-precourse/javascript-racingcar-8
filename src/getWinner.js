@@ -1,5 +1,5 @@
 export function getWinner(cars) {
-  return cars.reduce((long, b) =>
-    b.results.length > long.results.length ? b : long
-  );
+  const maxLength = Math.max(...cars.map((car) => car.results.length));
+
+  return cars.filter((car) => car.results.length === maxLength);
 }

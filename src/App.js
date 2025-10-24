@@ -19,7 +19,7 @@ class App {
       getRaceResult(cars);
     }
 
-    Console.print(`최종 우승자 : ${getWinner(cars).name}`);
+    Console.print(`최종 우승자 : ${getWinner(cars).map((car) => car.name)}`);
   }
 }
 
