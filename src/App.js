@@ -9,13 +9,6 @@ class App {
     );
     const tryCountInput =
       await Console.readLineAsync('시도할 횟수는 몇 회인가요? \n');
-
-    const carNames = this.splitCars(carNamesInput);
-    this.initCars(carNames);
-    this.moveCars(
-      this.calculateMoveFlags(this.generateRandomNumbersForCars(carNames))
-    );
-    this.printCars();
   }
 
   splitCars(carNamesInput) {
@@ -48,8 +41,19 @@ class App {
 
   printCars() {
     Object.entries(App.cars).forEach(([name, position]) => {
-      Console.print(`${name} : ${position}`);
+      Console.print(`${name} :${position}`);
     });
+  }
+
+  calculateWinner() {
+    const maxDistance = Math.max(
+      ...Object.values(App.cars).map((position) => position.length)
+    );
+    const winner = Object.entries(App.cars).filter(
+      ([_, position]) => position.length === maxDistance
+    );
+
+    return winner.map(([name]) => name);
   }
 }
 
