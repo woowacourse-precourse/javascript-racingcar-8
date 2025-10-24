@@ -1,5 +1,5 @@
 export const getCarList = (carNames) => {
-  const carListArray = carNames.split(","); // ex) [carName, carName2 ...]
+  const carListArray = carNames.split(",");
   const carListObject = {};
 
   carListArray.forEach((carName) => {
@@ -8,5 +8,5 @@ export const getCarList = (carNames) => {
     carListObject[carName] = 0;
   });
 
-  return carListObject; // ex) {'carName' = 0, 'carName2' = 0 ...}
+  return carListObject; // ex) { carName: 0, carName2: 0 }
 };
