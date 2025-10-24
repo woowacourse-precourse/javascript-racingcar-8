@@ -56,17 +56,29 @@ class App {
       }
       console.log("");
     }
+    // #5 우승자 판별 및 출력
+    const winner = [];
+
+    const max = Math.max(...carMap.values());
+
+    for (const [name, distance] of carMap) {
+      if (distance == max) {
+        winner.push(name)
+   
+       // const winner = input.split("\n");
+     
+      }
+    }
+       console.log(`최종 우승자 : ${winner.join(", ")}`);
+
+    // #6 예외 처리 및 프로그램 종료
+
+    // #7 리팩터링 및 함수 분리
+
+    // #8 테스트 코드 작성
   }
 
   // }}
-
-  // #5 우승자 판별 및 출력
-
-  // #6 예외 처리 및 프로그램 종료
-
-  // #7 리팩터링 및 함수 분리
-
-  // #8 테스트 코드 작성
 }
 
 export default App;
