@@ -14,6 +14,10 @@ class App {
     const cars = carNames.map((name) => new Car(name.trim()));
 
     const tryCount = Number(await RacingView.readTryCount());
+
+    if (!Number.isInteger(tryCount) || tryCount <= 0) {
+      throw Error(ERROR_MESSAGES.INVALID_NUMBER);
+    }
   }
 }
 
