@@ -34,4 +34,54 @@ describe('RacingGame 클래스 테스트', () => {
       expect(cars1).not.toBe(cars2);
     });
   });
+
+  describe('라운드 진행', () => {
+    test('한 라운드를 진행할 수 있다', () => {
+      const game = new RacingGame(['pobi', 'woni']);
+      const mockRandomGenerator = () => 5;  
+
+      const newGame = game.playRound(mockRandomGenerator);
+      const cars = newGame.getCars();
+
+      expect(cars[0].getPosition()).toBe(1);
+      expect(cars[1].getPosition()).toBe(1);
+    });
+
+    test('playRound는 원본 게임 상태를 변경하지 않는다 (불변성)', () => {
+      const game = new RacingGame(['pobi']);
+      const mockRandomGenerator = () => 5;
+
+      const newGame = game.playRound(mockRandomGenerator);
+
+      expect(game.getCars()[0].getPosition()).toBe(0);    
+      expect(newGame.getCars()[0].getPosition()).toBe(1); 
+    });
+
+    test('여러 라운드를 진행할 수 있다', () => {
+      let game = new RacingGame(['pobi']);
+      const mockRandomGenerator = () => 5;
+
+      game = game.playRound(mockRandomGenerator);
+      game = game.playRound(mockRandomGenerator);
+      game = game.playRound(mockRandomGenerator);
+
+      expect(game.getCars()[0].getPosition()).toBe(3);
+    });
+
+    test('각 자동차마다 다른 무작위 값을 적용할 수 있다', () => {
+      const game = new RacingGame(['pobi', 'woni', 'jun']);
+      let callCount = 0;
+      const mockRandomGenerator = () => {
+        const values = [5, 3, 4]; 
+        return values[callCount++];
+      };
+
+      const newGame = game.playRound(mockRandomGenerator);
+      const cars = newGame.getCars();
+
+      expect(cars[0].getPosition()).toBe(1);  
+      expect(cars[1].getPosition()).toBe(0);  
+      expect(cars[2].getPosition()).toBe(1);  
+    });
+  });
 });
