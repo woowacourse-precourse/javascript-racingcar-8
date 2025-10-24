@@ -11,4 +11,5 @@ export function getRaceResult(cars) {
     }
     Console.print(` ${car.name} : ${car.results.join("")}`);
   });
+  Console.print("");
 }

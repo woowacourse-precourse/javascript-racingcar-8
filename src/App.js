@@ -13,7 +13,10 @@ class App {
       name: name.trim(),
       results: [],
     }));
-    getRaceResult(cars);
+
+    for (let i = 0; i < tryN; i++) {
+      getRaceResult(cars);
+    }
 
     Console.print(`최종 우승자 : ${cars.map((car) => car.name)}`);
   }
