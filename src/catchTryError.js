@@ -1,5 +1,7 @@
 export function catchTryError(tryN) {
-  if (!Number.isInteger(tryN) || tryN <= 0) {
+  const TRYNUM = Number(tryN);
+
+  if (!Number.isInteger(TRYNUM) || TRYNUM <= 0) {
     throw new Error("[ERROR]");
   }
 }
