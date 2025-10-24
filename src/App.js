@@ -2,6 +2,7 @@ import { Console } from "@woowacourse/mission-utils";
 import { getRaceResult } from "./getRaceResult.js";
 import { getWinner } from "./getWinner.js";
 import { catchError } from "./catchError.js";
+import { catchTryError } from "./catchTryError.js";
 
 class App {
   async run() {
@@ -11,6 +12,7 @@ class App {
     catchError(input);
 
     const tryN = await Console.readLineAsync("시도할 횟수는 몇 회인가요?");
+    catchTryError(tryN);
 
     const cars = input.split(",").map((name) => ({
       name: name.trim(),
