@@ -1,7 +1,8 @@
-import { ERROR_MESSAGES } from './constants/error';
-import Car from './model/Car';
-import { isEmpty } from './utils/validator';
-import RacingView from './view/RacingView';
+import { ERROR_MESSAGES } from './constants/error.js';
+import Car from './model/Car.js';
+import RacingGame from './model/RacingGame.js';
+import { isEmpty } from './utils/validator.js';
+import RacingView from './view/RacingView.js';
 
 class App {
   async run() {

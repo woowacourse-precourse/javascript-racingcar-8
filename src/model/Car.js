@@ -1,4 +1,4 @@
-import { ERROR_MESSAGES } from '../constants/error';
+import { ERROR_MESSAGES } from '../constants/error.js';
 
 class Car {
   constructor(name) {
