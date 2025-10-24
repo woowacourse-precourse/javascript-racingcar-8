@@ -1,10 +1,6 @@
 import { Console } from "@woowacourse/mission-utils";
 
 class OutputViewer {
-  constructor(gameRecord) {
-    this.gameRecord = gameRecord;
-  }
-
   changeToDash(number) {
     return "-".repeat(number);
   }
@@ -13,8 +9,8 @@ class OutputViewer {
     Console.print("\n실행 결과");
   }
 
-  printRoundResult() {
-    const record = this.gameRecord.getRecord();
+  printRoundResult(gameRecord) {
+    const record = gameRecord.getRecord();
     record.forEach((item, _) => {
       const dashedValue = this.changeToDash(item.value);
       Console.print(item.name + " : " + dashedValue);
@@ -22,8 +18,8 @@ class OutputViewer {
     Console.print("\n");
   }
 
-  printWinner() {
-    const winners = this.gameRecord.getWinners();
+  printWinner(gameRecord) {
+    const winners = gameRecord.getWinners();
     const winnersName = winners.map((item) => item.name);
     Console.print("최종 우승자 : " + winnersName.join(", "));
   }

@@ -1,6 +1,8 @@
+import { MissionUtils } from "@woowacourse/mission-utils";
+
 class RandomNumberPicker {
   execute() {
-    return Math.floor(Math.random() * 10);
+    return MissionUtils.Random.pickNumberInRange(0, 9);
   }
 }
 
