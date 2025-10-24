@@ -8,6 +8,7 @@
 - [주요 구현 내용](#🎨-주요-구현-내용)
 - [극단적 불변성(Radical Immutability) 적용 회고](#🔍-극단적-불변성radical-immutability-적용-회고)
 - [실행 방법 및 실행 예시](#🚀-실행-방법)
+- [학습정리 및 회고](#💭-학습정리-및-회고)
 
 ---
 
@@ -674,3 +675,10 @@ npm test
 #### ✅ 공동 우승
 ![Image](https://github.com/user-attachments/assets/0772a045-29b8-44b6-a771-241e13a0281f)
 
+***
+## 💭 학습정리 및 회고
+### 불변성과 깊은 복사/얕은 복사 학습 정리
+[JavaScript 불변성과 깊은 복사/얕은 복사](https://www.notion.so/JavaScript-2961b5b80212802cb9e6f997f293f994)
+
+### 회고 (작성 예정)
+[2주차 회고](https://www.notion.so/2-2961b5b8021280e3b0eee6ceea558221)
