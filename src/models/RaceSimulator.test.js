@@ -1,5 +1,6 @@
 import { Random } from '@woowacourse/mission-utils';
 import RaceSimulator from './RaceSimulator.js';
+import TEST_CONFIG from '../constants/testConfig.js';
 import ERROR_MESSAGES from '../constants/errorMessages.js';
 
 Random.pickNumberInRange = jest.fn();
@@ -33,7 +34,7 @@ describe('RaceSimulator', () => {
   describe('executeStep 메서드', () => {
     test('한 스텝 실행 후 각 자동차의 이름과 위치를 반환한다', () => {
       // Arrange
-      Random.pickNumberInRange.mockReturnValue(4);
+      Random.pickNumberInRange.mockReturnValue(TEST_CONFIG.MOVING_FORWARD);
       const simulator = new RaceSimulator('pobi,woni', 5);
 
       // Act
@@ -48,7 +49,7 @@ describe('RaceSimulator', () => {
 
     test('스텝 실행 시 남은 시도 횟수가 감소한다', () => {
       // Arrange
-      Random.pickNumberInRange.mockReturnValue(4);
+      Random.pickNumberInRange.mockReturnValue(TEST_CONFIG.MOVING_FORWARD);
       const simulator = new RaceSimulator('pobi,woni', 2);
 
       // Assert: 초기 상태
@@ -78,7 +79,7 @@ describe('RaceSimulator', () => {
 
     test('남은 시도 횟수가 없으면 false를 반환한다', () => {
       // Arrange
-      Random.pickNumberInRange.mockReturnValue(4);
+      Random.pickNumberInRange.mockReturnValue(TEST_CONFIG.MOVING_FORWARD);
       const simulator = new RaceSimulator('pobi,woni', 1);
 
       // Act
@@ -94,10 +95,10 @@ describe('RaceSimulator', () => {
     test('가장 멀리 간 자동차의 이름을 반환한다', () => {
       // Arrange
       Random.pickNumberInRange
-        .mockReturnValueOnce(4)
-        .mockReturnValueOnce(3)
-        .mockReturnValueOnce(4)
-        .mockReturnValueOnce(4);
+        .mockReturnValueOnce(TEST_CONFIG.MOVING_FORWARD)
+        .mockReturnValueOnce(TEST_CONFIG.STOP)
+        .mockReturnValueOnce(TEST_CONFIG.MOVING_FORWARD)
+        .mockReturnValueOnce(TEST_CONFIG.MOVING_FORWARD);
       const simulator = new RaceSimulator('pobi,woni', 2);
 
       // Act
@@ -111,7 +112,7 @@ describe('RaceSimulator', () => {
 
     test('동률이면 모든 우승자를 반환한다', () => {
       // Arrange
-      Random.pickNumberInRange.mockReturnValue(4);
+      Random.pickNumberInRange.mockReturnValue(TEST_CONFIG.MOVING_FORWARD);
       const simulator = new RaceSimulator('pobi,woni', 2);
 
       // Act
