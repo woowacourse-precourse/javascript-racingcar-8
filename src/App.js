@@ -2,7 +2,9 @@ import { Random, Console } from "@woowacourse/mission-utils";
 class App {
   async run() {
     const game = new Game()
-    await game.getPlayers()
+    // 플레이어 초기화
+    await game.initPlayers()
+    console.log('hi');
   }
 }
 
@@ -14,15 +16,24 @@ class Game {
     this.score = {}
     this.turns = 0
   }
-  // 플레이어 입력 받기
-  async getPlayers() {
-    const input = await Console.readLineAsync("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n")
-    // console.log(input);
-    this.checkValid(input)
-    // console.log(players);
+  // 플레이어 초기화 서브 매니저
+  async initPlayers() {
+    // 입력받고
+    const input = await this.getInput()
+    // 유효성검사
+    this.checkInputValid(input)
+    // 파싱해서 배열초기화
+    this.players.push(...this.parseInput(input))
   }
+
+  // 플레이어 입력 받기
+  async getInput() {
+    const input = await Console.readLineAsync("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n")
+    return input
+  }
+
   // 문자열이 형식에 맞는 입력인지 검사
-  checkValid(input) {
+  checkInputValid(input) {
     const regex = /^[^,\s]{1,5}(\s*,\s*[^,\s]{1,5})*$/
     // [^,\s]{1,5}  ,랑 공백 제외한 문자들로 이루어진 1~5개 글자
     // (\s*,\s*[^,\s]{1, 5})*  ,기준 양옆 공백을 허용하고
@@ -33,8 +44,11 @@ class Game {
 
   // 문자열을 , 기준으로 분리
   parseInput(input) {
-
+    const regex = /\s*,\s*/
+    return input.split(regex)
   }
+
+
   // 플레이어별 위치 초기화
   initScore() {
     
