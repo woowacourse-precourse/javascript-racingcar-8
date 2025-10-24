@@ -24,6 +24,24 @@ class InputValidator {
 
     return names;
   }
+
+  static validateAttemptCount(input) {
+    if (!input || input.trim() === '') {
+      throw new Error(ERROR_MESSAGES.INVALID_ATTEMPT_COUNT_FORMAT);
+    }
+
+    const count = Number(input);
+
+    if (Number.isNaN(count) || !Number.isInteger(count)) {
+      throw new Error(ERROR_MESSAGES.INVALID_ATTEMPT_COUNT_FORMAT);
+    }
+
+    if (count < 1) {
+      throw new Error(ERROR_MESSAGES.INVALID_ATTEMPT_COUNT_RANGE);
+    }
+
+    return count;
+  }
 }
 
 export default InputValidator;
