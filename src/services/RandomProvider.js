@@ -1,8 +1,8 @@
 import { Random } from '@woowacourse/mission-utils';
 
 class RandomProvider {
-  pick0to9() {
-    return Random.pickNumberRange(0, 9);
+  static pick0to9() {
+    return Random.pickNumberInRange(0, 9);
   }
 }
 
