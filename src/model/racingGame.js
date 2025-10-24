@@ -1,0 +1,15 @@
+import Car from './car.js';
+
+class RacingGame {
+  #cars;
+
+  constructor(carNames) {
+    this.#cars = carNames.map(name => new Car(name));
+  }
+
+  getCars() {
+    return [...this.#cars];
+  }
+}
+
+export default RacingGame;
