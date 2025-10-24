@@ -30,6 +30,7 @@ class App {
     }
 
     const winners = game.getWinners();
+    RacingView.printWinners(winners.map((winner) => winner.name));
   }
 }
 

@@ -22,7 +22,9 @@ class RacingView {
     Console.print('');
   }
 
-  static printWinners(winners) {}
+  static printWinners(winners) {
+    Console.print(`최종 우승자 : ${winners.join(', ')}`);
+  }
 }
 
 export default RacingView;
