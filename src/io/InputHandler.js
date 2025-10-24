@@ -4,10 +4,10 @@ export async function readInput() {
   Console.print(
     "경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)"
   );
-  const cars = await Console.readLineAsync("");
+  const nameLine = await Console.readLineAsync("");
 
   Console.print("시도할 횟수는 몇 회인가요?");
-  const count = await Console.readLineAsync("");
+  const countLine = await Console.readLineAsync("");
 
-  return { cars, count };
+  return { nameLine, countLine };
 }
