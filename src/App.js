@@ -9,6 +9,13 @@ class App {
     );
     const tryCountInput =
       await Console.readLineAsync('시도할 횟수는 몇 회인가요? \n');
+
+    const carNames = this.splitCars(carNamesInput);
+    this.initCars(carNames);
+    this.moveCars(
+      this.calculateMoveFlags(this.generateRandomNumbersForCars(carNames))
+    );
+    Console.print(App.cars);
   }
 
   splitCars(carNamesInput) {
@@ -30,6 +37,12 @@ class App {
     return randomNumbers.map(({ name, random }) => {
       const canMove = random >= 4;
       return { name, canMove };
+    });
+  }
+
+  moveCars(calculatedCars) {
+    calculatedCars.map(({ name, canMove }) => {
+      if (canMove) App.cars[name] += '-';
     });
   }
 }
