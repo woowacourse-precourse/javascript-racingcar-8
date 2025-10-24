@@ -1,6 +1,6 @@
 import InputReader from "../view/InputReader.js";
 import GameRecord from "./GameRecord.js";
-import CarsNameParser from "./parser/CarsNameParser.js";
+import CarsNameParser from "./utils/CarsNameParser.js";
 import Car from "../model/Car.js";
 import GameExecutor from "./GameExecutor.js";
 import OutputViewer from "../view/OutputViewer.js";

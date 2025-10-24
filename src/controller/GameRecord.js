@@ -1,5 +1,5 @@
 import { ACTION } from "./constants/movement.constants.js";
-import WinnerCalculator from "./WinnerCalculator.js";
+import WinnerCalculator from "./utils/WinnerCalculator.js";
 
 class GameRecord {
   #record;

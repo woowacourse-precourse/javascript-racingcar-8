@@ -1,4 +1,4 @@
-import RandomNumberPicker from "./RandomNumberPicker.js";
+import RandomNumberPicker from "./utils/RandomNumberPicker.js";
 import { ACTION } from "./constants/movement.constants.js";
 
 class GameExecutor {
