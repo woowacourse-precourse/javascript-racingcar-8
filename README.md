@@ -76,10 +76,10 @@
 
 #### ParsingService
 
-- [] 자동차 이름 문자열을 쉼표(,)를 기준으로 분할하고 각 토큰을 trim하여 배열로 반환한다. → `parseCarNames(input: string): string[]`  
-   예) `' pobi , woni , jun '` → `['pobi', 'woni', 'jun']`
-- [] 사용자로 부터 받은 '시도할 횟수' 문자열의 앞뒤 공백을 제거한다. → `parseAttemptCount(input: string): string`  
-   예) `' 5 '` → `5`
+- [x] 자동차 이름 문자열을 쉼표(,)를 기준으로 분할하고 각 토큰을 trim하여 배열로 반환한다. → `parseCarNames(input: string): string[]`  
+       예) `' pobi , woni , jun '` → `['pobi', 'woni', 'jun']`
+- [x] 사용자로 부터 받은 '시도할 횟수' 문자열의 앞뒤 공백을 제거한다. → `parseAttemptCount(input: string): string`  
+       예) `' 5 '` → `5`
 
 #### InputValidator
 
@@ -88,7 +88,12 @@
 - [x] 시도 횟수 입력값을 검증한다(1 이상의 정수).
       → `validateAttemptCount(raw: string): void`
 
----
+#### CarFactory
+
+- [ ] 이름 목록으로 자동차 배열을 생성한다. → `toCars(names: string[]): Car[]`
+      예) `['pobi', 'woni', 'jun']` → `[Car('pobi'), Car('woni'), Car('jun')]`
+
+-
 
 ### 💬 View (I/O)
 
