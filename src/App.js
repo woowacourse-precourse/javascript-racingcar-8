@@ -28,6 +28,8 @@ class App {
       game.runRound();
       RacingView.printRoundResult(game.cars);
     }
+
+    const winners = game.getWinners();
   }
 }
 

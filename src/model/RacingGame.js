@@ -9,6 +9,11 @@ class RacingGame {
   runRound() {
     this.cars.forEach((car) => car.move(Random.pickNumberInRange(0, 9)));
   }
+
+  getWinners() {
+    const max = Math.max(...this.cars.map((car) => car.moveCount));
+    return this.cars.filter((car) => car.moveCount === max);
+  }
 }
 
 export default RacingGame;

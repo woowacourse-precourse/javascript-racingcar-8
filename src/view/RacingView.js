@@ -22,7 +22,7 @@ class RacingView {
     Console.print('');
   }
 
-  printWinners(winners) {}
+  static printWinners(winners) {}
 }
 
 export default RacingView;
