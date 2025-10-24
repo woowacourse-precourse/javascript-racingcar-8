@@ -15,7 +15,7 @@ class App {
     this.moveCars(
       this.calculateMoveFlags(this.generateRandomNumbersForCars(carNames))
     );
-    Console.print(App.cars);
+    this.printCars();
   }
 
   splitCars(carNamesInput) {
@@ -43,6 +43,12 @@ class App {
   moveCars(calculatedCars) {
     calculatedCars.map(({ name, canMove }) => {
       if (canMove) App.cars[name] += '-';
+    });
+  }
+
+  printCars() {
+    Object.entries(App.cars).forEach(([name, position]) => {
+      Console.print(`${name} : ${position}`);
     });
   }
 }
