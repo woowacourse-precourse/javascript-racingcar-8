@@ -1,6 +1,6 @@
 import { Console } from "@woowacourse/mission-utils";
 import InputReader from "../src/view/InputReader.js";
-import { carsNameInputValidator, trialCountInputValidator } from "../src/controller/validator/validator.js";
+import InputValidator from "../src/controller/validator/InputValidator.js";
 
 jest.mock("@woowacourse/mission-utils", () => ({
   Console: { readLineAsync: jest.fn() },
@@ -8,9 +8,11 @@ jest.mock("@woowacourse/mission-utils", () => ({
 
 describe("InputReader + InputValidation (통합 테스트)", () => {
   let inputReader;
+  let inputValidator;
 
   beforeEach(() => {
     inputReader = new InputReader();
+    inputValidator = new InputValidator();
     jest.clearAllMocks();
   });
 
@@ -21,7 +23,7 @@ describe("InputReader + InputValidation (통합 테스트)", () => {
       const result = await inputReader.readCarsName();
 
       expect(result).toBe("pobi,woni");
-      expect(carsNameInputValidator("pobi,woni")).toBe(true);
+      expect(inputValidator.carsNameInputValidator("pobi,woni")).toBe(true);
     });
 
     test("❌ 이름이 영문자로 구성되지 않은 경우 에러 발생", async () => {
@@ -46,7 +48,7 @@ describe("InputReader + InputValidation (통합 테스트)", () => {
       const result = await inputReader.readTrialCount();
 
       expect(result).toBe("3");
-      expect(trialCountInputValidator("3")).toBe(true);
+      expect(inputValidator.trialCountInputValidator("3")).toBe(true);
     });
 
     test("❌ 0 또는 음수 입력 시 에러 발생", async () => {
