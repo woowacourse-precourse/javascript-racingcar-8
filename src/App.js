@@ -1,4 +1,4 @@
-import { Console } from '@woowacourse/mission-utils';
+import { Console, Random } from '@woowacourse/mission-utils';
 
 class App {
   async run() {
@@ -11,6 +11,13 @@ class App {
 
   splitCars(carNamesInput) {
     return carNamesInput.split(',');
+  }
+
+  generateRandomNumbersForCars(carNames) {
+    return carNames.map((name) => {
+      const random = Random.pickNumberInRange(0, 9);
+      return { name, random };
+    });
   }
 }
 
