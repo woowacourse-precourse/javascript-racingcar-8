@@ -50,12 +50,12 @@ class App {
         if (randomNum >= 4) {
           carMap.set(name, carMap.get(name) + 1);
         }
-         // #4 차수별 실행 결과 출력
-      }
-      
-    }
 
-   
+        //#4 차수별 실행 결과 출력
+        console.log(name, ":", "-".repeat(carMap.get(name)));
+      }
+      console.log("");
+    }
   }
 
   // }}
