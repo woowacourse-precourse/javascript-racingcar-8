@@ -1,5 +1,6 @@
 import { Console } from "@woowacourse/mission-utils";
 import { getRaceResult } from "./getRaceResult.js";
+import { getWinner } from "./getWinner.js";
 
 class App {
   async run() {
@@ -18,7 +19,7 @@ class App {
       getRaceResult(cars);
     }
 
-    Console.print(`최종 우승자 : ${cars.map((car) => car.name)}`);
+    Console.print(`최종 우승자 : ${getWinner(cars).name}`);
   }
 }
 
