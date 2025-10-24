@@ -7,6 +7,12 @@ class App {
     );
     const tryCountInput =
       await Console.readLineAsync('시도할 횟수는 몇 회인가요? \n');
+
+    Console.print(
+      this.calculateMoveFlags(
+        this.generateRandomNumbersForCars(this.splitCars(carNamesInput))
+      )
+    );
   }
 
   splitCars(carNamesInput) {
@@ -17,6 +23,13 @@ class App {
     return carNames.map((name) => {
       const random = Random.pickNumberInRange(0, 9);
       return { name, random };
+    });
+  }
+
+  calculateMoveFlags(randomNumbers) {
+    return randomNumbers.map(({ name, random }) => {
+      const canMove = random >= 4;
+      return { name, canMove };
     });
   }
 }
