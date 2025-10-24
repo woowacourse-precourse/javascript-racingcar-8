@@ -3,7 +3,6 @@ class App {
   async run() {
     const game = new Game()
     await game.getPlayers()
-    console.log('hi');
   }
 }
 
@@ -18,8 +17,20 @@ class Game {
   // 플레이어 입력 받기
   async getPlayers() {
     const input = await Console.readLineAsync("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n")
-    console.log(input);
+    // console.log(input);
+    this.checkValid(input)
+    // console.log(players);
   }
+  // 문자열이 형식에 맞는 입력인지 검사
+  checkValid(input) {
+    const regex = /^[^,\s]{1,5}(\s*,\s*[^,\s]{1,5})*$/
+    // [^,\s]{1,5}  ,랑 공백 제외한 문자들로 이루어진 1~5개 글자
+    // (\s*,\s*[^,\s]{1, 5})*  ,기준 양옆 공백을 허용하고
+    const result = regex.test(input)
+    if(!result) throw new Error("[ERROR]")
+    return
+  }
+
   // 문자열을 , 기준으로 분리
   parseInput(input) {
 
