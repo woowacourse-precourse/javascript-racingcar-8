@@ -21,3 +21,6 @@ AngularJS Git Commit Message Conventions을 참고해 커밋 메시지를 작성
 프로그램 구현 설계(MVC패턴 이용):
 1. View - Model - Controller 설계
 -> 사용자로부터의 입출력을 담당하는 InputView.js와 OutputView.js, 레이싱 게임을 수행하는 모델 RacingGame.js, 이들을 모두 담당하는 Controller 역할의 App.js 파일을 각각 분리한다.
+
+2. View 핵심 기능: 사용자로부터의 입출력을 담당한다.
+2-1. 사용자에게 '경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)'을 출력하고, 사용자로부터 경주할 자동차들의 이름을 입력받는다.
