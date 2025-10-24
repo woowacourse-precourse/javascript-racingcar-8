@@ -15,6 +15,10 @@ class Car {
       throw Error(ERROR_MESSAGES.OVERFLOW_NAME);
     }
   }
+
+  move(number) {
+    if (number >= 4) this.moveCount += 1;
+  }
 }
 
 export default Car;
