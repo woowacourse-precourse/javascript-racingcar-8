@@ -1,17 +1,9 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
-import InputOutput from "./InputOutput.js";
 
+// Controller 역할을 수행합니다.
 class App {
   async run() {
-    try {
-
-    const carNames = await InputOutput.readCarNames();
-
     
-    }
-    catch (error) {
-      InputOutput.print(`[ERROR]: ${error.message}`);
-    }
   }
 }
 
