@@ -76,16 +76,16 @@
 
 #### ParsingService
 
-- [ ] 자동차 이름 문자열을 쉼표(,)를 기준으로 분할하고 각 토큰을 trim하여 배열로 반환한다. → `parseCarNames(input: string): string[]`  
-       예) ' pobi , woni , jun ' → ['pobi', 'woni', 'jun']
-- [ ] 시도 횟수 문자열을 trim 후 정수로 반환한다. → `parseAttemptCount(input: string): number`  
-       예) ' 5 ' → 5
+- [] 자동차 이름 문자열을 쉼표(,)를 기준으로 분할하고 각 토큰을 trim하여 배열로 반환한다. → `parseCarNames(input: string): string[]`  
+   예) `' pobi , woni , jun '` → `['pobi', 'woni', 'jun']`
+- [] 사용자로 부터 받은 '시도할 횟수' 문자열의 앞뒤 공백을 제거한다. → `parseAttemptCount(input: string): string`  
+   예) `' 5 '` → `5`
 
 #### InputValidator
 
-- [ ] 자동차 이름(문자열)로 된 배열의 형식을 검증한다. → `validateCarNames(carNames: string[]): void`
-- [ ] 단일 자동차 이름의 규칙을 검증한다(길이 ≤ 5, 빈 문자열 금지). → `validateEachCarName(carName: string): void`
-- [ ] 시도 횟수 입력값을 검증한다(1 이상의 정수).
+- [x] 자동차 이름(문자열)로 된 배열의 형식을 검증한다. → `validateCarNames(carNames: string[]): void`
+- [x] 단일 자동차 이름의 규칙을 검증한다(길이 ≤ 5, 빈 문자열 금지). → `validateEachCarName(carName: string): void`
+- [x] 시도 횟수 입력값을 검증한다(1 이상의 정수).
       → `validateAttemptCount(raw: string): void`
 
 ---
@@ -107,7 +107,7 @@
 ### 🎮 Controller
 
 - [ ] 사용자로부터 자동차 이름을 입력받아 검증 후 `Car[]`로 반환한다. `getCarsFromUserInput(): Promise<Car[]>`
-- [ ] 사용자로부터 시도 횟수를 입력받아 검증 후 숫자로 반환한다. `getAttemptCountFromUserInput(): Promise<number>`
+- [ ] 사용자로부터 시도할 횟수를 입력받아 파싱 → 검증 → 숫자로 반환한다. `getAttemptCountFromUserInput(): Promise<number>`
 - [ ] 지정된 횟수만큼 라운드를 진행하고 각 라운드 결과를 즉시 출력한다. `race(cars: Car[], attempts: number): Promise<void>`
 - [ ] 프로그램 전 과정을 오케스트레이션한다(입력→검증→도메인 호출→출력, 에러 처리 포함). `run(): Promise<void>`
 
