@@ -5,6 +5,7 @@ class App {
     // 플레이어 초기화
     await game.initPlayers()
     console.log('hi');
+    await game.initTurns()
   }
 }
 
@@ -19,16 +20,16 @@ class Game {
   // 플레이어 초기화 서브 매니저
   async initPlayers() {
     // 입력받고
-    const input = await this.getPlayersInput()
+    const input = await this.getInput("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n")
     // 유효성검사
     this.checkPlayerInputValid(input)
     // 파싱해서 배열초기화
     this.players.push(...this.parseInputToPlayers(input))
   }
 
-  // 플레이어 입력 받기
-  async getPlayersInput() {
-    const input = await Console.readLineAsync("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n")
+  // 입력 받기
+  async getInput(query) {
+    const input = await Console.readLineAsync(query)
     return input
   }
 
@@ -38,7 +39,7 @@ class Game {
     // [^,\s]{1,5}  ,랑 공백 제외한 문자들로 이루어진 1~5개 글자
     // (\s*,\s*[^,\s]{1, 5})*  ,기준 양옆 공백을 허용하고
     const result = regex.test(input)
-    if(!result) throw new Error("[ERROR]")
+    if(!result) throw new Error("[ERROR] 올바른 형식의 사용자 입력!")
     return
   }
 
@@ -49,10 +50,21 @@ class Game {
   }
 
 
-  // 플레이어별 위치 초기화
-  initScore() {
-    
+  // 턴수 받는 함수
+  async initTurns() {
+    const input = await this.getInput("시도할 횟수는 몇 회인가요?\n")
+    // 턴수 유효성 검사
+    this.checkTurnsInputValid(input)
   }
+
+  // 턴수 유효성 검사
+  checkTurnsInputValid (input) {
+    const regex = /^[1-9][0-9]*$/ // 0, 음수, 일반문자는 받지못함
+    const result = regex.test(input)
+    if(!result) throw new Error("[ERROR] 올바른 횟수를 입력!!")
+    return
+  }
+
   // 진행할 턴 수 받기
   getTurns() {
 
