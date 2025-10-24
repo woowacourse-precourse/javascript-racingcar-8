@@ -10,6 +10,7 @@ export const ERROR_MESSAGES = Object.freeze({
   INVALID_CAR_NAME_LENGTH: '[ERROR] 자동차 이름은 5자 이하만 가능합니다.',
   INVALID_ATTEMPT_COUNT_FORMAT: '[ERROR] 시도 횟수는 숫자여야 합니다.',
   INVALID_ATTEMPT_COUNT_RANGE: '[ERROR] 시도 횟수는 1 이상이어야 합니다.',
+  DUPLICATE_CAR_NAME: '[ERROR] 자동차 이름은 중복될 수 없습니다.',
 });
 
 export const INPUT_MESSAGES = Object.freeze({
