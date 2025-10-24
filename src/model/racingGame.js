@@ -21,6 +21,16 @@ class RacingGame {
     return new RacingGame(newCars);
   }
 
+  getWinners() {
+    const maxPosition = this.#getMaxPosition();
+    return this.#cars.filter(car => car.getPosition() === maxPosition)
+        .map(car => car.getName());
+  }
+
+  #getMaxPosition() {
+    return Math.max(...this.#cars.map(car => car.getPosition()));
+  }
+
   getCars() {
     return [...this.#cars];
   }

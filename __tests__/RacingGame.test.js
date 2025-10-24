@@ -38,7 +38,7 @@ describe('RacingGame 클래스 테스트', () => {
   describe('라운드 진행', () => {
     test('한 라운드를 진행할 수 있다', () => {
       const game = new RacingGame(['pobi', 'woni']);
-      const mockRandomGenerator = () => 5;  
+      const mockRandomGenerator = () => 5;
 
       const newGame = game.playRound(mockRandomGenerator);
       const cars = newGame.getCars();
@@ -53,8 +53,8 @@ describe('RacingGame 클래스 테스트', () => {
 
       const newGame = game.playRound(mockRandomGenerator);
 
-      expect(game.getCars()[0].getPosition()).toBe(0);    
-      expect(newGame.getCars()[0].getPosition()).toBe(1); 
+      expect(game.getCars()[0].getPosition()).toBe(0);
+      expect(newGame.getCars()[0].getPosition()).toBe(1);
     });
 
     test('여러 라운드를 진행할 수 있다', () => {
@@ -72,16 +72,74 @@ describe('RacingGame 클래스 테스트', () => {
       const game = new RacingGame(['pobi', 'woni', 'jun']);
       let callCount = 0;
       const mockRandomGenerator = () => {
-        const values = [5, 3, 4]; 
+        const values = [5, 3, 4];
         return values[callCount++];
       };
 
       const newGame = game.playRound(mockRandomGenerator);
       const cars = newGame.getCars();
 
-      expect(cars[0].getPosition()).toBe(1);  
-      expect(cars[1].getPosition()).toBe(0);  
-      expect(cars[2].getPosition()).toBe(1);  
+      expect(cars[0].getPosition()).toBe(1);
+      expect(cars[1].getPosition()).toBe(0);
+      expect(cars[2].getPosition()).toBe(1);
+    });
+  });
+
+
+  describe('우승자 결정', () => {
+    test('가장 멀리 간 자동차가 우승자다', () => {
+      let game = new RacingGame(['pobi', 'woni', 'jun']);
+
+      let callCount = 0;
+      const mockRandomGenerator = () => {
+        const values = [5, 3, 3];
+        return values[callCount++ % 3];
+      };
+
+      game = game.playRound(mockRandomGenerator);
+      game = game.playRound(mockRandomGenerator);
+      game = game.playRound(mockRandomGenerator);
+
+      const winners = game.getWinners();
+
+      expect(winners).toEqual(['pobi']);
+    });
+
+    test('공동 우승자가 있을 수 있다', () => {
+      let game = new RacingGame(['pobi', 'woni', 'jun']);
+
+      let callCount = 0;
+      const mockRandomGenerator = () => {
+        const values = [5, 3, 5];
+        return values[callCount++ % 3];
+      };
+
+      game = game.playRound(mockRandomGenerator);
+      game = game.playRound(mockRandomGenerator);
+
+      const winners = game.getWinners();
+
+      expect(winners).toEqual(['pobi', 'jun']);
+      expect(winners).toHaveLength(2);
+    });
+
+    test('모두 같은 위치면 모두가 우승자다', () => {
+      let game = new RacingGame(['pobi', 'woni']);
+      const mockRandomGenerator = () => 3;
+
+      game = game.playRound(mockRandomGenerator);
+      const winners = game.getWinners();
+
+      expect(winners).toEqual(['pobi', 'woni']);
+    });
+
+    test('우승자는 자동차 이름 배열로 반환된다', () => {
+      const game = new RacingGame(['pobi']);
+
+      const winners = game.getWinners();
+
+      expect(Array.isArray(winners)).toBe(true);
+      expect(winners[0]).toBe('pobi');
     });
   });
 });
