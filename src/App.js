@@ -19,6 +19,15 @@ class App {
     if (!Number.isInteger(tryCount) || tryCount <= 0) {
       throw Error(ERROR_MESSAGES.INVALID_NUMBER);
     }
+
+    const game = new RacingGame(cars, tryCount);
+
+    RacingView.printRunStartMessage();
+
+    for (let i = 0; i < game.rounds; i++) {
+      game.runRound();
+      RacingView.printRoundResult(game.cars);
+    }
   }
 }
 

@@ -11,7 +11,16 @@ class RacingView {
     return tryCount;
   }
 
-  printRoundResult(cars) {}
+  static printRunStartMessage() {
+    Console.print('\n실행 결과');
+  }
+
+  static printRoundResult(cars) {
+    cars.forEach((car) => {
+      Console.print(`${car.name} : ${'-'.repeat(car.moveCount)}`);
+    });
+    Console.print('');
+  }
 
   printWinners(winners) {}
 }
