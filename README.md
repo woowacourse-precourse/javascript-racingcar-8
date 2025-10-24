@@ -65,14 +65,13 @@
 
 #### RandomProvider
 
-- [ ] 0~9 범위의 정수를 하나 생성한다. `pick0to9(): number`
+- [x] 0~9 범위의 정수를 하나 생성한다. `pick0to9(): number`
 
 #### RaceEngine
 
-- [ ] 규칙(0~9 중 4 이상)으로 전진 여부를 판단한다. `shouldAdvance(): boolean`
-- [ ] 한 라운드를 진행하고 스냅샷을 반환한다. `playRound(cars: Car[]): RoundSnapshot`
-- [ ] N회 라운드를 순차 진행하고 스냅샷들을 반환한다. `playAll(cars: Car[], attempts: number): RoundSnapshot[]`
-- [ ] 최종 우승자(동점 포함)를 계산한다. `findWinners(cars: Car[]): string[]`
+- [x] 규칙(0~9 중 4 이상)으로 전진 여부를 판단한다. `shouldAdvance(): boolean`
+- [x] 한 라운드를 진행하고 스냅샷을 반환한다. `playRound(cars: Car[]): RoundSnapshot`
+- [x] 최종 우승자(동점 포함)를 계산한다. `findWinners(cars: Car[]): string[]`
 
 #### ParsingService
 
@@ -90,7 +89,7 @@
 
 #### CarFactory
 
-- [ ] 이름 목록으로 자동차 배열을 생성한다. → `toCars(names: string[]): Car[]`
+- [x] 이름 목록으로 자동차 배열을 생성한다. → `toCars(names: string[]): Car[]`
       예) `['pobi', 'woni', 'jun']` → `[Car('pobi'), Car('woni'), Car('jun')]`
 
 -
@@ -103,18 +102,20 @@
 
 #### OutputView
 
-- [ ] 한 라운드의 결과를 출력한다. `printRoundResult(snapshot: RoundSnapshot): void`
-- [ ] 최종 우승자 목록을 출력한다. `printWinners(names: string[]): void`
-- [ ] 에러 메시지를 출력한다(`[ERROR]`로 시작). `printError(message: string): void`
+- [ ] 입력 받은 문자열을 출력한다. → `print(text: string): void`
+- [ ] "실행 결과" 헤더를 출력한다. → `printExecutionHeader(): void`
+- [ ] 한 라운드의 결과를 출력한다. → `printRoundResult(snapshot: RoundSnapshot): void`
+- [ ] 최종 우승자 목록을 출력한다. → `printWinners(names: string[]): void`
+- [ ] 에러 메시지를 출력한다(`[ERROR]`로 시작). → `printError(message: string): void`
 
 ---
 
 ### 🎮 Controller
 
-- [ ] 사용자로부터 자동차 이름을 입력받아 검증 후 `Car[]`로 반환한다. `getCarsFromUserInput(): Promise<Car[]>`
-- [ ] 사용자로부터 시도할 횟수를 입력받아 파싱 → 검증 → 숫자로 반환한다. `getAttemptCountFromUserInput(): Promise<number>`
-- [ ] 지정된 횟수만큼 라운드를 진행하고 각 라운드 결과를 즉시 출력한다. `race(cars: Car[], attempts: number): Promise<void>`
-- [ ] 프로그램 전 과정을 오케스트레이션한다(입력→검증→도메인 호출→출력, 에러 처리 포함). `run(): Promise<void>`
+- [ ] 사용자로부터 자동차 이름을 입력받아 검증 후 `Car[]`로 반환한다. → `getCarsFromUserInput(): Promise<Car[]>`
+- [ ] 사용자로부터 시도할 횟수를 입력받아 파싱 → 검증 → 숫자로 반환한다. → `getAttemptCountFromUserInput(): Promise<number>`
+- [ ] 지정된 횟수만큼 라운드를 진행하고 각 라운드 결과를 즉시 출력한다. → `race(cars: Car[], attempts: number): Promise<void>`
+- [ ] 프로그램 전 과정을 오케스트레이션한다(입력→파싱→검증→생성→경주→우승자 발표). → `start(): Promise<void>`
 
 ---
 
