@@ -18,6 +18,18 @@ class InputValidator {
       throw new Error(ERROR.LONG_NAME());
     }
   }
+
+  validateAttemptCount(raw) {
+    if (!/^[+-]?\d+$/.test(raw)) {
+      throw new Error(ERROR.ATTEMPTS_NOT_POSITIVE_INTEGER);
+    }
+
+    const num = Number(raw);
+
+    if (num <= 0) {
+      throw new Error(ERROR.ATTEMPTS_NOT_POSITIVE_INTEGER);
+    }
+  }
 }
 
 export default InputValidator;
