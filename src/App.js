@@ -4,16 +4,29 @@ import { MissionUtils } from '@woowacourse/mission-utils';
 class App {
   async run() {
     const carInput = await Console.readLineAsync('경주할 자동차 이름을 입력하세요.\n');
+
     if(!carInput){
       throw new Error('[ERROR] 자동차 이름을 입력하지 않았습니다.')
     }
 
+    let carList = carInput.split(',').map(name => name.trim());
+
+    const uniqueNames = new Set(carList);
+    if(uniqueNames.size !== carList.length){
+      throw new Error('[ERROR] 자동차 이름은 중복될 수 없습니다.')
+    }
+
+    if(carList.some(name => name.length === 0)){
+      throw new Error('[ERROR] 자동차 이름은 비어있을 수 없습니다.')
+    }
+
     const tryAttempt = await Console.readLineAsync('시도할 횟수는 몇 회인가요? \n')
+
     if(!tryAttempt){
       throw new Error('[ERROR] 시도할 횟수를 입력하지 않았습니다.')
     }
 
-    let carList = carInput.split(',');
+   
     let carPositions = new Array(carList.length).fill(0);
 
     Console.print('실행 결과');
@@ -22,16 +35,15 @@ class App {
       for(let j = 0; j<carList.length; j++){
         let randomNumber = MissionUtils.Random.pickNumberInRange(0, 9);
        
-        if(randomNumber >= 4){
-          carPositions[j]++;
-        }
-
+        if(randomNumber >= 4) carPositions[j]++;
+        
         let moveDisplay = '-'.repeat(carPositions[j])
         Console.print(`${carList[j]} : ${moveDisplay}`)
       }
       Console.print('');
     }
 
+    // 최종 우승자 안내 문구 출력 로직
     const carScore = carList.map((name, index) => ({
       name: name,
       position: carPositions[index]
