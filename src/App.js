@@ -1,7 +1,7 @@
 import { readCarNames, readAttemptCount } from './views/Input.js';
 import { printResultTitle, printRoundResult, printWinners } from './views/Output.js';
 import { createCars, playOneRound } from './controllers/RacingGame.js';
-import { findWinners } from './utils/index.js';
+import { Winner } from './utils/index.js';
 
 class App {
   async run() {
@@ -16,7 +16,7 @@ class App {
       printRoundResult(cars);
     }
 
-    const winners = findWinners(cars);
+    const winners = Winner.findWinners(cars);
     printWinners(winners);
   }
 }

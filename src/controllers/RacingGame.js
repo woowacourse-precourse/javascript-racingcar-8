@@ -1,5 +1,5 @@
 import Car from '../models/Car.js';
-import { shouldMoveForward } from '../utils/index.js';
+import { Random } from '../utils/index.js';
 
 export const createCars = (carNames) => {
   return carNames.map((name) => new Car(name));
@@ -7,7 +7,7 @@ export const createCars = (carNames) => {
 
 export const playOneRound = (cars) => {
   cars.forEach((car) => {
-    if (shouldMoveForward()) {
+    if (Random.shouldMoveForward()) {
       car.move();
     }
   });

@@ -1,10 +1,4 @@
-export { parseCarNames } from './parser.js';
-export {
-  validateCarName,
-  validateCarNameLength,
-  validateDuplicateCarNames,
-  validateCarCount,
-  validateAttemptCount,
-} from './validator.js';
-export { generateRandomNumber, shouldMoveForward } from './random.js';
-export { findWinners } from './winner.js';
+export * as Parser from './parser.js';
+export * as Validator from './validator.js';
+export * as Random from './random.js';
+export * as Winner from './winner.js';

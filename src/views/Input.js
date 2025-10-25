@@ -1,7 +1,6 @@
 import { Console } from '@woowacourse/mission-utils';
 import { INPUT_MESSAGES } from '../constants/index.js';
-import * as Parser from '../utils/parser.js';
-import * as Validator from '../utils/validator.js';
+import { Parser, Validator } from '../utils/index.js';
 
 export const readCarNames = async () => {
   const input = await Console.readLineAsync(INPUT_MESSAGES.CAR_NAMES);
