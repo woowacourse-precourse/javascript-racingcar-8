@@ -22,12 +22,12 @@ describe('입력값 받기 Input 테스트', () => {
 
   describe('자동차 이름 정상 입력 테스트', () => {
     test.each([
-      { input: 'pobi,woni', expected: ['pobi', 'woni'], desc: '쉼표로 구분된 두 개의 이름' },
-      { input: 'pobi,woni,jun', expected: ['pobi', 'woni', 'jun'], desc: '세 개의 이름 입력' },
-      { input: 'pobi , woni', expected: ['pobi', 'woni'], desc: '쉼표 양옆에 공백이 포함된 경우' },
-      { input: 'pobi,woni,pobi', expected: ['pobi', 'woni'], desc: '중복 이름 제거' },
-      { input: '가,나,다', expected: ['가', '나', '다'], desc: '자동차 이름이 한글인 경우' },
-    ])('$desc : "$input" -> $expected', async ({ input, expected }) => {
+      { input: 'pobi,woni', expected: ['pobi', 'woni'], description: '쉼표로 구분된 두 개의 이름' },
+      { input: 'pobi,woni,jun', expected: ['pobi', 'woni', 'jun'], description: '세 개의 이름 입력' },
+      { input: 'pobi , woni', expected: ['pobi', 'woni'], description: '쉼표 양옆에 공백이 포함된 경우' },
+      { input: 'pobi,woni,pobi', expected: ['pobi', 'woni'], description: '중복 이름 제거' },
+      { input: '가,나,다', expected: ['가', '나', '다'], description: '자동차 이름이 한글인 경우' },
+    ])('$description : "$input" -> $expected', async ({ input, expected }) => {
       mockQuestions([input]);
       const names = await Input.readCarNames();
       expect(names).toEqual(expected);
@@ -36,16 +36,16 @@ describe('입력값 받기 Input 테스트', () => {
 
   describe('자동차 이름 입력 예외 테스트', () => {
     test.each([
-      { input: 'pobi', msg: '[ERROR]', desc: '자동차 이름이 2개 미만인 경우' },
-      { input: 'pobi,javaji', msg: '[ERROR]', desc: '자동차 이름이 5자를 초과한 경우' },
-      { input: 'pobi,,woni', msg: '[ERROR]', desc: '쉼표가 연속된 경우 (빈 이름 존재)' },
-      { input: ',pobi,woni', msg: '[ERROR]', desc: '첫 번째 값이 비어 있는 경우' },
-      { input: 'pobi,woni,', msg: '[ERROR]', desc: '마지막 값이 비어 있는 경우' },
-      { input: 'pobi,pobi,', msg: '[ERROR]', desc: '중복된 이름이 포함된 경우' },
-      { input: '  ', msg: '[ERROR]', desc: '공백만 입력된 경우' },
-    ])('$desc : "$input"', async ({ input, msg }) => {
+      { input: 'pobi', message: '[ERROR]', description: '자동차 이름이 2개 미만인 경우' },
+      { input: 'pobi,javaji', message: '[ERROR]', description: '자동차 이름이 5자를 초과한 경우' },
+      { input: 'pobi,,woni', message: '[ERROR]', description: '쉼표가 연속된 경우 (빈 이름 존재)' },
+      { input: ',pobi,woni', message: '[ERROR]', description: '첫 번째 값이 비어 있는 경우' },
+      { input: 'pobi,woni,', message: '[ERROR]', description: '마지막 값이 비어 있는 경우' },
+      { input: 'pobi,pobi,', message: '[ERROR]', description: '중복된 이름이 포함된 경우' },
+      { input: '  ', message: '[ERROR]', description: '공백만 입력된 경우' },
+    ])('$description : "$input"', async ({ input, message }) => {
       mockQuestions([input]);
-      await expect(Input.readCarNames()).rejects.toThrow(msg);
+      await expect(Input.readCarNames()).rejects.toThrow(message);
     });
   });
 
