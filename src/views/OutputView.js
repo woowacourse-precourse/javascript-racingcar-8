@@ -1,5 +1,5 @@
 import { MissionUtils } from '@woowacourse/mission-utils';
-import { SYMBOL, TITLE } from '../constants';
+import { ERROR, SYMBOL, TITLE } from '../constants';
 
 class OutputView {
   static printExecutionHeader() {
@@ -14,6 +14,12 @@ class OutputView {
 
       MissionUtils.Console.print(message);
     });
+  }
+
+  static printWinners(names) {
+    const message = `${TITLE.WINNER_PREFIX}${names.join(SYMBOL.WINNER_SEP)}`;
+
+    MissionUtils.Console.print(message);
   }
 }
 
