@@ -89,3 +89,17 @@ describe("parseInputToPlayers 메서드 테스트", () => {
     expect(result).toEqual(["pubi"])
   })
 })
+
+describe("parseInputToPlayers 메서드 테스트 with test.each()", () => {
+  const game = new Game()
+
+  test.each([
+    ["pobi,wuni,jun", ["pobi", "wuni", "jun"]],
+    ["pubi, wuni ,jun , hana", ["pubi", "wuni", "jun", "hana"]],
+    ["user1,user2", ["user1", "user2"]],
+    ["#kate, #amy", ["#kate", "#amy"]],
+    ["peter", ["peter"]],
+  ])("parseInputToPlayers(%s)", (str, array) => {
+    expect(game.parseInputToPlayers(str)).toEqual(array)
+  })
+})
