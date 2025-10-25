@@ -4,11 +4,16 @@ import { racingCarInputParser } from "./parser.js";
 class App {
   async run() {
     try {
-      let racingCarInput = await MissionUtils.Console.readLineAsync(
+      const racingCarInput = await MissionUtils.Console.readLineAsync(
         "경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n"
       );
 
+      const racingCountInput = await MissionUtils.Console.readLineAsync(
+        "시도할 횟수는 몇 회인가요?\n"
+      );
+
       MissionUtils.Console.print(racingCarInputParser(racingCarInput));
+      MissionUtils.Console.print(racingCarInputParser(racingCountInput));
     } catch (error) {
       MissionUtils.Console.print(`[ERROR] : ${error.message}`);
     }
