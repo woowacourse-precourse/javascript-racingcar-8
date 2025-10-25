@@ -20,3 +20,7 @@ export const printWinner = (winner) => {
   const winnerStr = winner.join(", ");
   Console.print(`최종 우승자 : ${winnerStr}`);
 };
+
+export const printRace = (name, score) => {
+  Console.print(`${name} : ${"-".repeat(score)}`);
+};

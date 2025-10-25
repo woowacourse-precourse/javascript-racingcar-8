@@ -1,10 +1,11 @@
 import { Console, Random } from "@woowacourse/mission-utils";
+import { printRace } from "./console";
 
 // 시도 횟수만큼 {경주 진행 & 경주 결과 출력}을 반복
 export const playRace = (raceNum, carList) => {
   for (let i = 0; i < raceNum; i++) {
     playOneRace(carList);
-    printRace(carList);
+    printOneRace(carList);
   }
 };
 
@@ -19,9 +20,9 @@ const playOneRace = (carList) => {
 };
 
 // 이번 경주의 결과를 출력합니다.
-const printRace = (carList) => {
+const printOneRace = (carList) => {
   for (const key in carList) {
-    Console.print(`${key} : ${"-".repeat(carList[key])}`);
+    printRace(key, carList[key]);
   }
   Console.print("\n");
 };
