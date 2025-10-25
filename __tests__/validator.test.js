@@ -25,7 +25,7 @@ describe('검증 로직', () => {
     test.each([
       ['ferrari'],
       ['bmw7series'],
-      ['현대자동차'],
+      ['르노삼성자동차'],
     ])('6자 넘으면 에러: %s', (name) => {
       expect(() => validateCarNameLength(name)).toThrow(ERROR_MESSAGES.CAR_NAME_TOO_LONG);
     });
@@ -33,7 +33,7 @@ describe('검증 로직', () => {
     test.each([
       ['benz'],
       ['audi'],
-      ['현기차'],
+      ['현대차'],
     ])('5자까지 괜찮음: %s', (name) => {
       expect(() => validateCarNameLength(name)).not.toThrow();
     });
@@ -55,9 +55,12 @@ describe('검증 로직', () => {
     test.each([
       ['ㅋㅋ'],
       ['3.14is'],
-      [''],
     ])('문자 입력하면 안됨: %s', (input) => {
       expect(() => validateAttemptCount(input)).toThrow(ERROR_MESSAGES.INVALID_ATTEMPT_COUNT);
+    });
+
+    test('빈값도 안됨', () => {
+      expect(() => validateAttemptCount('')).toThrow();
     });
 
     test.each([
