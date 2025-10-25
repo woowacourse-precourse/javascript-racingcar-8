@@ -10,7 +10,7 @@ class App {
   }
 }
 
-class Game {
+export class Game {
   // 게임구성하는 플레이어, 점수판 선언
   constructor() {
     // 플레이어, 점수판, 게임진행횟수

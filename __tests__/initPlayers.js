@@ -1,0 +1,34 @@
+import { Game } from "../src/App";
+
+describe("checkPlayerInputValid 메서드 테스트", () => {
+  let game;
+
+  beforeEach(() => {
+    game = new Game();
+  });
+
+  test("올바른 입력 - 쉼표로 구분된 이름들이 1~5자 이내일 때 통과해야 한다", () => {
+    expect(() => game.checkPlayerInputValid("pobi,woni,jun")).not.toThrow();
+    expect(() => game.checkPlayerInputValid("pobi, woni,jun")).not.toThrow();
+    expect(() => game.checkPlayerInputValid("pobi, woni, jun")).not.toThrow();
+    expect(() => game.checkPlayerInputValid("pobi")).not.toThrow();
+  });
+
+  test("잘못된 입력 - 이름이 5자 초과일 경우 예외 발생", () => {
+    expect(() => game.checkPlayerInputValid("pobiabse")).toThrow("[ERROR]");
+  });
+
+  test("숫자나 특수문자를 포함해도 유효해야 한다", () => {
+    expect(() => game.checkPlayerInputValid("user1,user2")).not.toThrow();
+    expect(() => game.checkPlayerInputValid("#kate, #amy")).not.toThrow();
+  });
+
+  test("연속된 쉼표가 포함된 경우 예외 발생", () => {
+    expect(() => game.checkPlayerInputValid("user1,,user2")).toThrow("[ERROR]");
+  });
+
+  test("공백이거나 비어있는 문자열일 경우 예외 발생", () => {
+    expect(() => game.checkPlayerInputValid("")).toThrow("[ERROR]");
+    expect(() => game.checkPlayerInputValid(" ")).toThrow("[ERROR]");
+  });
+});
