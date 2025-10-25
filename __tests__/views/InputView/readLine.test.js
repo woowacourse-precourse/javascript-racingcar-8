@@ -9,19 +9,21 @@ const mockUserInput = (input) => {
   });
 };
 
-describe('InputView/readLine', () => {
+describe('InputView', () => {
   afterEach(() => {
     jest.restoreAllMocks();
   });
 
-  test('사용자로 부터 입력 받은 값을 문자열로 반환한다.', async () => {
-    // given
-    mockUserInput('pobi,woni,jun');
+  describe('readLine', () => {
+    test('사용자로 부터 입력 받은 값을 문자열로 반환한다.', async () => {
+      // given
+      mockUserInput('pobi,woni,jun');
 
-    // when
-    const input = await InputView.readLine('prompt');
+      // when
+      const input = await InputView.readLine('prompt');
 
-    // then
-    expect(input).toEqual('pobi,woni,jun');
+      // then
+      expect(input).toEqual('pobi,woni,jun');
+    });
   });
 });
