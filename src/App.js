@@ -79,7 +79,11 @@ export const raceCars = (tryCount, cars) => {
     cars.forEach((car) => {
       const randomValue = getRandomValue();
       car.move(randomValue);
+
+      // ! 라운드마다 경기 결과 출력
+      output(car.getStatus());
     });
+    output("");
   }
 };
 
@@ -92,14 +96,27 @@ export const getWinners = (cars) => {
 
 export const outputWinners = (winners) => {
   const winnerNames = winners.map((winner) => winner.getName());
-  output(`최종 우승자 : ${winnerNames.join(", ")}`);
+  output(`\n최종 우승자 : ${winnerNames.join(", ")}`);
 };
 
 class App {
   async run() {
     try {
+      const namesInput = await getCarNames();
+      const extractCarNames = extractUniqueCarNames(namesInput);
+
+      const numberCountInput = await getTryCount();
+
+      const cars = createCars(extractCarNames);
+
+      output("\n실행 결과");
+      raceCars(numberCountInput, cars);
+
+      const winners = getWinners(cars);
+      outputWinners(winners);
     } catch (error) {
-      Console.print(`[ERROR] ${error.message}`);
+      Console.print(`${error.message}`);
+      throw error;
     }
   }
 }

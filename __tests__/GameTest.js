@@ -49,6 +49,6 @@ describe("경주 테스트", () => {
     outputWinners(winners);
 
     // then
-    expect(logSpy).toHaveBeenCalledWith("최종 우승자 : pobi");
+    expect(logSpy).toHaveBeenCalledWith("\n최종 우승자 : pobi");
   });
 });
