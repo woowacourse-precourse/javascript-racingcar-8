@@ -21,7 +21,7 @@
 - [X] checkPlayerInputValid
 - [X] parseInputToPlayers
 - [ ] initTurns
-- [ ] checkTurnsInputValid
+- [X] checkTurnsInputValid
 - [ ] movePlayer
 - [ ] playTurn
 - [ ] printTurn
