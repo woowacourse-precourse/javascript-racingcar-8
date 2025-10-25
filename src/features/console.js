@@ -1,5 +1,6 @@
 import { MESSAGE } from "../message";
 
+// 입출력 기능을 수행함
 export const askCarNames = async () => {
   const carNames = await Console.readLineAsync(MESSAGE.INPUT_CAR_NAMES);
   return carNames;

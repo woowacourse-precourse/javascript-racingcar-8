@@ -1,14 +1,6 @@
 import { Console, Random } from "@woowacourse/mission-utils";
-import { MESSAGE } from "../message";
 
-/**
- *
- * 1. 경주를 실행합니다. 실행 과정에서 carList의 점수를 업데이트 합니다.
- * 2. 경주 결과를 출력합니다.
- * 3. 시도 횟수만큼 1,2를 반복합니다.
- * @param {Number} raceNum
- * @param {Object<string,number>} carList
- */
+// 시도 횟수만큼 {경주 진행 & 경주 결과 출력}을 반복
 export const playRace = (raceNum, carList) => {
   for (let i = 0; i < raceNum; i++) {
     playOneRace(carList);
@@ -16,6 +8,7 @@ export const playRace = (raceNum, carList) => {
   }
 };
 
+// 경주를 1회 진행합니다.
 const playOneRace = (carList) => {
   for (const key in carList) {
     const randomValue = Random.pickNumberInRange(0, 9);
@@ -25,6 +18,7 @@ const playOneRace = (carList) => {
   }
 };
 
+// 이번 경주의 결과를 출력합니다.
 const printRace = (carList) => {
   for (const key in carList) {
     Console.print(`${key} : ${"-".repeat(carList[key])}`);

@@ -1,8 +1,4 @@
-/**
- * 1. 자동차별 점수 목록에서 최고 점수를 찾음
- * 2. 최고 점수를 받은 자동차(우승자)의 이름을 추출하여 배열에 넣음
- * 3. 우승자 이름 배열을 반환
- */
+// 최고점수를 찾아서, 해당 점수에 부합하는 우승자 리스트(배열)를 반환합니다.
 export const getWinner = (carList) => {
   const carScores = Object.values(carList);
   const winnerScore = Math.max(...carScores);
