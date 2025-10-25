@@ -98,23 +98,26 @@
 
 #### InputView
 
-- [ ] 프롬프트를 출력하고 한 줄 입력을 비동기로 받는다. `readLine(prompt: string): Promise<string>`
+- [x] 프롬프트를 출력하고 한 줄 입력을 비동기로 받는다. `readLine(prompt: string): Promise<string>`
 
 #### OutputView
 
 - [ ] 입력 받은 문자열을 출력한다. → `print(text: string): void`
-- [ ] "실행 결과" 헤더를 출력한다. → `printExecutionHeader(): void`
-- [ ] 한 라운드의 결과를 출력한다. → `printRoundResult(snapshot: RoundSnapshot): void`
-- [ ] 최종 우승자 목록을 출력한다. → `printWinners(names: string[]): void`
-- [ ] 에러 메시지를 출력한다(`[ERROR]`로 시작). → `printError(message: string): void`
+- [x] "실행 결과" 헤더를 출력한다. → `printExecutionHeader(): void`
+- [x] 한 라운드의 결과를 출력한다. → `printRoundResult(snapshot: RoundSnapshot): void`
+- [x] 최종 우승자 목록을 출력한다. → `printWinners(names: string[]): void`
+- [x] 에러 메시지를 출력한다(`[ERROR]`로 시작). → `printError(message: string): void`
 
 ---
 
 ### 🎮 Controller
 
+#### RaceController
+
 - [ ] 사용자로부터 자동차 이름을 입력받아 검증 후 `Car[]`로 반환한다. → `getCarsFromUserInput(): Promise<Car[]>`
 - [ ] 사용자로부터 시도할 횟수를 입력받아 파싱 → 검증 → 숫자로 반환한다. → `getAttemptCountFromUserInput(): Promise<number>`
-- [ ] 지정된 횟수만큼 라운드를 진행하고 각 라운드 결과를 즉시 출력한다. → `race(cars: Car[], attempts: number): Promise<void>`
+- [ ] 지정된 횟수만큼 라운드를 진행하고 각 라운드 결과를 즉시 출력한다. → `race(cars: Car[], attempts: number): void`
+- [ ] 우승자가 누구인지 찾고 그 결과를 화면에 출력한다. → `announceWinners(cars: Car[]): void`
 - [ ] 프로그램 전 과정을 오케스트레이션한다(입력→파싱→검증→생성→경주→우승자 발표). → `start(): Promise<void>`
 
 ---
