@@ -33,6 +33,11 @@ class RaceController {
       OutputView.print('');
     }
   }
+
+  announceWinners(cars) {
+    const winners = this.raceEngine.findWinners(cars);
+    OutputView.printWinners(winners);
+  }
 }
 
 export default RaceController;
