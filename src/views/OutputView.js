@@ -21,6 +21,10 @@ class OutputView {
 
     MissionUtils.Console.print(message);
   }
+
+  static printError(message) {
+    MissionUtils.Console.print(`[ERROR] ${message}`);
+  }
 }
 
 export default OutputView;
