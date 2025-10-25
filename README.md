@@ -22,8 +22,7 @@
 - [X] parseInputToPlayers
 - [X] initTurns
 - [X] checkTurnsInputValid
-- [ ] movePlayer
-- [ ] playTurn
+- [X] movePlayer
 - [ ] printTurn
 - [ ] getGameResult
 - [ ] printGameResult
