@@ -1,34 +1,24 @@
-import CarRacing from './CarRacing.js';
-import { MESSAGES } from './constants/messages.js';
-import Input from './IO/Input.js';
-import Output from './IO/Output.js';
-import { parseCarNames } from './utils/parser.js';
-
-import CarNameValidator from './validators/CarNameValidator.js';
-import TryCountValidator from './validators/TryCountValidator.js';
+import RacingController from './controller/RacingController.js';
+import InputView from './view/InputView.js';
+import OutputView from './view/OutputView.js';
 
 class App {
   constructor() {
-    this.input = new Input();
-    this.output = new Output();
+    this.inputView = new InputView();
+    this.outputView = new OutputView();
   }
 
   async run() {
     try {
-      const carNameInput = await this.input.getInput(MESSAGES.CAR_INPUT);
-      CarNameValidator.validateCarNames(carNameInput);
+      const carNames = await this.inputView.getCarNames();
+      const tryCount = await this.inputView.getTryCount();
 
-      const tryCountInput = await this.input.getInput(MESSAGES.TRY_INPUT);
-      TryCountValidator.validateTryCount(tryCountInput);
+      this.outputView.printResultMessage();
 
-      const carNames = parseCarNames(carNameInput);
-
-      this.output.printMessage(MESSAGES.RESULT);
-      
-      const carRacing = new CarRacing();
-      carRacing.runRace(tryCountInput, carNames);
+      const carRacing = new RacingController();
+      carRacing.run(carNames, tryCount);
     } catch (error) {
-      this.output.printMessage(error.message);
+      this.outputView.printError(error.message);
       throw error;
     }
   }

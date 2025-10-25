@@ -1,44 +1,35 @@
 import { ERROR_MESSAGES } from '../constants/messages.js';
-import { parseCarNames } from '../utils/parser.js';
 
 class CarNameValidator {
-  static isEmpty(name) {
-    return name.trim() === '';
-  }
-
-  static isTooLongInput(input) {
-    return input.length > 500;
-  }
-
-  static isTooLongName(name) {
-    return name.length > 5;
-  }
-
-  static hasDuplicateNames(names) {
-    return new Set(names).size !== names.length;
-  }
-
-  static getCarCount(input) {
-    const carNames = parseCarNames(input);
-    return carNames.length;
-  }
-
-  static validateCarNames(input) {
-    if (this.isTooLongInput(input)) {
+  static validateInput(input) {
+    if (input.length > 500) {
       throw new Error(ERROR_MESSAGES.LONG_INPUT);
     }
+  }
 
-    const carNames = parseCarNames(input);
+  static validateCarNames(carNames) {
+    this.validateEmpty(carNames);
+    this.validateLength(carNames);
+    this.validateDuplicate(carNames);
+  }
 
-    if (carNames.some((name) => this.isEmpty(name))) {
+  static validateEmpty(carNames) {
+    if (carNames.some((name) => name.trim() === '')) {
       throw new Error(ERROR_MESSAGES.EMPTY_NAME);
     }
-    if (carNames.some((name) => this.isTooLongName(name))) {
+  }
+
+  static validateLength(carNames) {
+    if (carNames.some((name) => name.length > 5)) {
       throw new Error(ERROR_MESSAGES.NAME_TOO_LONG);
     }
-    if (this.hasDuplicateNames(carNames)) {
+  }
+
+  static validateDuplicate(carNames) {
+    if (new Set(carNames).size !== carNames.length) {
       throw new Error(ERROR_MESSAGES.DUPLICATE_NAME);
     }
   }
 }
+
 export default CarNameValidator;
