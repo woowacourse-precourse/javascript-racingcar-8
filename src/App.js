@@ -10,8 +10,8 @@ class App {
     }
 
     let carList = carInput.split(',').map(name => name.trim());
-
     const uniqueNames = new Set(carList);
+    
     if(uniqueNames.size !== carList.length){
       throw new Error('[ERROR] 자동차 이름은 중복될 수 없습니다.')
     }
