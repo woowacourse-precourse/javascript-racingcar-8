@@ -3,30 +3,32 @@ import { MissionUtils } from '@woowacourse/mission-utils';
 
 class App {
   async run() {
+    // 자동차 이름 입력 및 유효성 검사 로직
     const carInput = await Console.readLineAsync('경주할 자동차 이름을 입력하세요.\n');
 
     if(!carInput){
       throw new Error('[ERROR] 자동차 이름을 입력하지 않았습니다.')
     }
 
-    let carList = carInput.split(',').map(name => name.trim());
+    const carList = carInput.split(',').map(name => name.trim());
     const uniqueNames = new Set(carList);
     
+    // 이름 중복 및 빈 이름 체크
     if(uniqueNames.size !== carList.length){
       throw new Error('[ERROR] 자동차 이름은 중복될 수 없습니다.')
     }
-
     if(carList.some(name => name.length === 0)){
       throw new Error('[ERROR] 자동차 이름은 비어있을 수 없습니다.')
     }
 
+    // 시도 횟수 입력 및 유효성 검사 로직
     const tryAttempt = await Console.readLineAsync('시도할 횟수는 몇 회인가요? \n')
 
     if(!tryAttempt){
       throw new Error('[ERROR] 시도할 횟수를 입력하지 않았습니다.')
     }
 
-   
+   // 자동차 경주 게임 로직
     let carPositions = new Array(carList.length).fill(0);
 
     Console.print('실행 결과');
@@ -59,9 +61,3 @@ class App {
 
 export default App;
 
-// 자동차가 최소 몇 대인지 제시를 하지 않음 -> 따라서 N을 2대 이상이라고 가정
-// 전진의 기준이 랜덤숫자와의 차인지 아니면 그냥 한칸인지 제시하지 않음 -> 따라서 그냥 한칸이라고 가정
-
-
-// 마주친 에러
-// 1. 차 이름은 서로 중복되지 않게 한다

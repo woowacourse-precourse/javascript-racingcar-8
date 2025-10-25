@@ -1,4 +1,4 @@
-import App from '../App'
+import App from '../App.js';
 import { MissionUtils } from "@woowacourse/mission-utils";
 
 const mockQuestions = (inputs) => {
@@ -40,6 +40,20 @@ describe('자동차 경주',()=>{
             expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(output))
         })
     })
+
+    test('자동차 이동 조건 테스트', async () => {
+        const inputs = ["pobi", "3"];
+        mockQuestions(inputs);
+        mockRandoms([4, 3, 5]); 
+        
+        const logSpy = getLogSpy();
+        const app = new App();
+        await app.run();
+        
+        expect(logSpy).toHaveBeenCalledWith("pobi : -");
+        expect(logSpy).toHaveBeenCalledWith("pobi : -");
+        expect(logSpy).toHaveBeenCalledWith("pobi : --");
+    });
 
     test('공동 우승자 테스트', async()=>{
         const inputs = ["pobi,woni,jun", "1"];
