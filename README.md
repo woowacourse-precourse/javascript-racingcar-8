@@ -16,6 +16,18 @@
 - [X] 사용자가 잘못된 값을 입력할 경우, 에러 메시지 출력후 종료
 - [X] 모든 사용자의 점수가 0점일 경우에 대한 판단
 
+### 테스트 요구 사항
+- [ ] initPlayers
+- [ ] checkPlayerInputValid
+- [ ] parseInputToPlayers
+- [ ] initTurns
+- [ ] checkTurnsInputValid
+- [ ] movePlayer
+- [ ] playTurn
+- [ ] printTurn
+- [ ] getGameResult
+- [ ] printGameResult
+
 ### 프로그래밍 요구 사항
 
 - [X] indent depth를 3이 넘지않도록 한다. 2까지만 허용
