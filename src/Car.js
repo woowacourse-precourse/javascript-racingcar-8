@@ -7,4 +7,8 @@ export default class Car {
   getName() {
     return this.name;
   }
+
+  getPosition() {
+    return this.position;
+  }
 }
