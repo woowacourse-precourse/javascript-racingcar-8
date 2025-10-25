@@ -12,6 +12,13 @@ class RaceController {
     InputValidator.validateCarNames(carNames);
     return CarFactory.toCars(carNames);
   }
+
+  async getAttemptCountFromUserInput() {
+    const input = await InputView.readLine(PROMPT.ATTEMPTS + '\n');
+    ParsingService.parseAttemptCount(input);
+    InputValidator.validateAttemptCount(input);
+    return Number(input);
+  }
 }
 
 export default RaceController;
