@@ -4,7 +4,7 @@ class App {
     const game = new Game()
     // 플레이어 초기화
     await game.initPlayers()
-    console.log('hi');
+    // 턴수 초기화
     await game.initTurns()
     game.initGame()
   }
@@ -18,7 +18,7 @@ class Game {
     this.score = {}
     this.turns = 0
   }
-  // 플레이어 초기화 서브 매니저
+  // 플레이어 초기화 서브 함수
   async initPlayers() {
     // 입력받고
     const input = await this.getInput("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n")
@@ -59,7 +59,6 @@ class Game {
     this.checkTurnsInputValid(input)
     // 턴수 기록
     this.turns = Number(input)
-    console.log(this.turns);
   }
 
   // 턴수 유효성 검사
@@ -72,11 +71,11 @@ class Game {
 
   // 게임시작
   initGame() {
-    Console.print("실행 결과")
+    Console.print("\n실행 결과")
     for(let i = 0; i < this.turns; i++) {
-      // movePlayers
+      // 턴 진행
       this.playTurn()
-      // printScores
+      // 턴 결과 출력
       this.printTurn()
     }
     const result = this.getGameResult()
@@ -100,11 +99,11 @@ class Game {
       acc += `${player} : ${'-'.repeat(this.score[player])}\n`
       return acc
     }, "")
-    // Console.print(result)
+    Console.print(result)
   }
   // 전체 게임 결과 분석
   getGameResult() {
-    Console.print(this.score)
+    // Console.print(this.score)
     const entries = Object.entries(this.score)
     const bestScore = entries.reduce((acc, [player, score]) => {
       if(score > acc) acc = score
@@ -117,7 +116,7 @@ class Game {
   }
   // 전체 게임 결과 출력
   printGameResult(result) {
-    
+    Console.print(`최종 우승자 : ${result.join(', ')}`)
   }
 
 }
