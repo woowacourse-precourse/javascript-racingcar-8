@@ -25,11 +25,11 @@
 - [X] movePlayer
 - [X] printTurn
 - [X] getGameResult
-- [ ] printGameResult
+- [X] printGameResult
 
 ### 프로그래밍 요구 사항
 
 - [X] indent depth를 3이 넘지않도록 한다. 2까지만 허용
 - [X] 3항 연산자를 쓰지 않는다.
 - [X] 함수를 최소한의 일만 하도록 작게 만들어라.
-- [ ] Jest를 이용하여 정리한 기능 목록이 정상적으로 작동하는지 테스트 코드로 확인한다.
+- [X] Jest를 이용하여 정리한 기능 목록이 정상적으로 작동하는지 테스트 코드로 확인한다.

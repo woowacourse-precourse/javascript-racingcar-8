@@ -67,3 +67,18 @@ describe("getGameResult 메서드 테스트", () => {
     expect(game.getGameResult()).toEqual(["peter", "amy"])
   })
 })
+
+describe("printGameResult 메서드 테스트", () => {
+  let game
+  beforeEach(() => {
+    game = new Game()
+    jest.spyOn(Console, "print").mockImplementation(() => {})
+  })
+  test.each([
+    [["peter", "amy"], "최종 우승자 : peter, amy"],
+    [["peter"], "최종 우승자 : peter"],
+  ])("printGameResult(%s)", (result, string) => {
+    game.printGameResult(result)
+    expect(Console.print).toHaveBeenCalledWith(string)
+  })
+})
