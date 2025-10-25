@@ -3,7 +3,7 @@ import { INPUT_MESSAGES } from '../constants/index.js';
 import * as Parser from '../utils/parser.js';
 import * as Validator from '../utils/validator.js';
 
-export async function readCarNames() {
+export const readCarNames = async () => {
   const input = await Console.readLineAsync(INPUT_MESSAGES.CAR_NAMES);
   const carNames = Parser.parseCarNames(input);
 
@@ -14,10 +14,10 @@ export async function readCarNames() {
   Validator.validateDuplicateCarNames(carNames);
 
   return carNames;
-}
+};
 
-export async function readAttemptCount() {
+export const readAttemptCount = async () => {
   const input = await Console.readLineAsync(INPUT_MESSAGES.ATTEMPT_COUNT);
   Validator.validateAttemptCount(input);
   return Number(input);
-}
+};

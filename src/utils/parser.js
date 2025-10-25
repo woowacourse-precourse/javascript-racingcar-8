@@ -1,3 +1,3 @@
-export function parseCarNames(input) {
+export const parseCarNames = (input) => {
   return input.split(',').map((name) => name.trim());
-}
+};
