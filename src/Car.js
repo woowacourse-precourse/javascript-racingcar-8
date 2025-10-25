@@ -3,4 +3,8 @@ export default class Car {
     name: this.name;
     position: this.position;
   }
+
+  getName() {
+    return this.name;
+  }
 }
