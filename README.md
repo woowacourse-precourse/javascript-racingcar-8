@@ -23,7 +23,7 @@
 - [X] initTurns
 - [X] checkTurnsInputValid
 - [X] movePlayer
-- [ ] printTurn
+- [X] printTurn
 - [ ] getGameResult
 - [ ] printGameResult
 

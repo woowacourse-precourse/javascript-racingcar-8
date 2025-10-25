@@ -1,5 +1,5 @@
 import { Game } from "../src/App";
-import { Random } from "@woowacourse/mission-utils";
+import { Random, Console } from "@woowacourse/mission-utils";
 describe("movePlayer 메서드 테스트", () => {
   let game
   beforeEach(() => {
@@ -21,5 +21,28 @@ describe("movePlayer 메서드 테스트", () => {
     game.movePlayer("amy")
     // console.log(game.score);
     expect(game.score["amy"]).toEqual(0)
+  })
+})
+
+describe("printTurn 메서드 테스트", () => {
+  let game 
+  beforeEach(() => {
+    game = new Game()
+  })
+
+  test("0아닌점수일때", () => {
+    game.players = ["peter", "amy"]
+    game.score = {peter : 3, amy : 1}
+    jest.spyOn(Console, "print").mockImplementation(() => {})
+    game.printTurn()
+    expect(Console.print).toHaveBeenCalledWith("peter : ---\namy : -\n")
+  })
+
+  test("0포함된점수일때", () => {
+    game.players = ["peter", "amy"]
+    game.score = {peter : 0, amy : 5}
+    jest.spyOn(Console, "print").mockImplementation(() => {})
+    game.printTurn()
+    expect(Console.print).toHaveBeenCalledWith("peter : \namy : -----\n")
   })
 })
