@@ -39,10 +39,13 @@ describe('RaceController', () => {
         '실행 결과',
         'pobi : -',
         'woni : ',
+        '',
         'pobi : --',
         'woni : ',
+        '',
         'pobi : ---',
         'woni : ',
+        '',
       ];
 
       const logSpy = getLogSpy();
