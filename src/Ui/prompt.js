@@ -11,7 +11,7 @@ class Prompt {
     }
 
     printBoardNotification() {
-        Console.print("실행 결과\n")
+        Console.print("\n실행 결과")
     }
 
     printBoard(board) {
@@ -21,8 +21,8 @@ class Prompt {
         Console.print("")      
     }
     
-    printResult(winners) {
-        Console.print(MESSAGES.FINAL_WINNER_NOTIFY + winners)
+    printResult(winnerArray) {
+        Console.print(MESSAGES.FINAL_WINNER_NOTIFY + winnerArray.join(", "))
     }
 }
 
