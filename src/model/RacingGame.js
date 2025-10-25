@@ -6,6 +6,13 @@ class RacingGame {
     this.rounds = rounds;
   }
 
+  *runGame() {
+    for (let i = 0; i < this.rounds; i++) {
+      this.runRound();
+      yield this.cars;
+    }
+  }
+
   runRound() {
     this.cars.forEach((car) => car.move(Random.pickNumberInRange(0, 9)));
   }

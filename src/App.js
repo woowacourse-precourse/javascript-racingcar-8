@@ -24,9 +24,8 @@ class App {
 
     RacingView.printRunStartMessage();
 
-    for (let i = 0; i < game.rounds; i++) {
-      game.runRound();
-      RacingView.printRoundResult(game.cars);
+    for (const cars of game.runGame()) {
+      RacingView.printRoundResult(cars);
     }
 
     const winners = game.getWinners();
