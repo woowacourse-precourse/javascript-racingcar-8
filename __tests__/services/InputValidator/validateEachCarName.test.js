@@ -1,3 +1,4 @@
+import { ERROR } from '../../../src/constants';
 import InputValidator from '../../../src/services/InputValidator';
 
 describe('InputValidator', () => {
@@ -18,21 +19,21 @@ describe('InputValidator', () => {
       expect(() => inputValidator.validateEachCarName(name)).not.toThrow();
     });
 
-    test('자동차 이름이 공백인 경우 [ERROR]로 시작하는 에러를 던진다', () => {
+    test('자동차 이름이 공백인 경우 ERROR.EMPTY_NAME을 에러 메시지로 갖는 에러를 던진다', () => {
       expect(() => inputValidator.validateEachCarName('')).toThrow(
-        /^\[ERROR\]/
+        ERROR.EMPTY_NAME
       );
     });
 
-    test(`자동차 이름이 공백만으로 되어있는 경우('   ') [ERROR]로 시작하는 에러를 던진다.`, () => {
+    test(`자동차 이름이 공백만으로 되어있는 경우('   ') ERROR.EMPTY_NAME을 에러 메시지로 갖는 에러를 던진다.`, () => {
       expect(() => inputValidator.validateEachCarName('   ')).toThrow(
-        /^\[ERROR\]/
+        ERROR.EMPTY_NAME
       );
     });
 
-    test('자동차 이름이 5글자 초과인 경우 [ERROR]로 시작하는 에러를 던진다.', () => {
+    test('자동차 이름이 5글자 초과인 경우 ERROR.LONG_NAME()을 에러 메시지로 갖는 에러를 던진다.', () => {
       expect(() => inputValidator.validateEachCarName('ABCDEF')).toThrow(
-        /^\[ERROR\]/
+        ERROR.LONG_NAME()
       );
     });
   });

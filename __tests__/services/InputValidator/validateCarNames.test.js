@@ -1,3 +1,4 @@
+import { ERROR } from '../../../src/constants';
 import InputValidator from '../../../src/services/InputValidator';
 
 describe('InputValidator', () => {
@@ -24,7 +25,7 @@ describe('InputValidator', () => {
       { label: '모든 이름이 빈값', carNames: ['', '', ''] },
     ])('비정상 입력(빈값 관련): $label - "$nameInput"', ({ carNames }) => {
       expect(() => inputValidator.validateCarNames(carNames)).toThrow(
-        /^\[ERROR\]/
+        ERROR.EMPTY_NAME
       );
     });
 
@@ -36,7 +37,7 @@ describe('InputValidator', () => {
       }, // 'ab c d' 길이 6
     ])('비정상 입력(길이 초과): $label - "$nameInput"', ({ carNames }) => {
       expect(() => inputValidator.validateCarNames(carNames)).toThrow(
-        /^\[ERROR\]/
+        ERROR.LONG_NAME()
       );
     });
   });
