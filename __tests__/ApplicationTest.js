@@ -58,3 +58,32 @@ describe("자동차 경주", () => {
     await expect(app.run()).rejects.toThrow("[ERROR]");
   });
 });
+
+describe("사용자 입력", () => {
+  test.each([
+    ["a,b,c,d", ["a", "b", "c", "d"]],
+    ["kim,jun,ho", ["kim", "jun", "ho"]],
+  ])("%s => %s 분리 테스트", (userInput, expected) => {
+    const app = new App();
+
+    expect(app.splitCarNames(userInput)).toEqual(expected);
+  });
+
+  test("선수 이름 예외 테스트", async () => {
+    const inputs = ["kim, jun, ho, kimjunho"];
+    mockQuestions(inputs);
+
+    const app = new App();
+
+    await expect(app.run()).rejects.toThrow("[ERROR]");
+  });
+
+  test("레이싱 횟수 예외 테스트", async () => {
+    const inputs = ["kim, jun, ho", -10];
+    mockQuestions(inputs);
+
+    const app = new App();
+
+    await expect(app.run()).rejects.toThrow("[ERROR]");
+  });
+});
