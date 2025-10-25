@@ -46,9 +46,33 @@ describe("자동차 경주", () => {
     });
   });
 
-  test("예외 테스트", async () => {
+  test("예외 테스트(이름 길이)", async () => {
     // given
     const inputs = ["pobi,javaji"];
+    mockQuestions(inputs);
+
+    // when
+    const app = new App();
+
+    // then
+    await expect(app.run()).rejects.toThrow("[ERROR]");
+  });
+
+  test("예외 테스트(음수)", async () => {
+    // given
+    const inputs = ["pobi,woni","-1"];
+    mockQuestions(inputs);
+
+    // when
+    const app = new App();
+
+    // then
+    await expect(app.run()).rejects.toThrow("[ERROR]");
+  });
+
+  test("예외 테스트(소수)", async () => {
+    // given
+    const inputs = ["pobi,woni","2.5"];
     mockQuestions(inputs);
 
     // when
