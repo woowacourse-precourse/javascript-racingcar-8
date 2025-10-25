@@ -46,9 +46,60 @@ describe("자동차 경주", () => {
     });
   });
 
+  test("기능 테스트 - 우승자 2명", async () => {
+    // given
+    const WIN = 4;
+    const LOSE = 3;
+    const inputs = ["pobi,woni", "2"];
+    const logs = [
+      "pobi : -",
+      "woni : ",
+      "pobi : -",
+      "woni : -",
+      "최종 우승자 : pobi, woni",
+    ];
+    const logSpy = getLogSpy();
+
+    mockQuestions(inputs);
+    mockRandoms([WIN, LOSE, LOSE, WIN]);
+
+    // when
+    const app = new App();
+    await app.run();
+
+    // then
+    logs.forEach((log) => {
+      expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(log));
+    });
+  });
+
   test("예외 테스트", async () => {
     // given
     const inputs = ["pobi,javaji"];
+    mockQuestions(inputs);
+
+    // when
+    const app = new App();
+
+    // then
+    await expect(app.run()).rejects.toThrow("[ERROR]");
+  });
+
+  test("예외 테스트 - 이름 미입력", async () => {
+    // given
+    const inputs = ["", "3"];
+    mockQuestions(inputs);
+
+    // when
+    const app = new App();
+
+    // then
+    await expect(app.run()).rejects.toThrow("[ERROR]");
+  });
+
+  test("예외 테스트 - 음수 입력", async () => {
+    // given
+    const inputs = ["pobi,java", "-3"];
     mockQuestions(inputs);
 
     // when
