@@ -9,10 +9,10 @@ class RacingController {
   run(carNames, tryCount) {
     const game = new RacingGame(carNames);
 
-    for (let race = 0; race < tryCount; race++) {
+    Array.from({ length: tryCount }).forEach(() => {
       game.play();
       this.outputView.printRaceStatus(game.getCars());
-    }
+    });
 
     this.outputView.printWinners(game.getWinners());
   }
