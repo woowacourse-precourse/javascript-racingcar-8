@@ -12,14 +12,14 @@ class CarRacing {
   }
 
   runRace(tryCount, carNames) {
-    const carsStatus = new Array(carNames.length).fill(0);
+    let carsStatus = new Array(carNames.length).fill(0);
 
     for (let round = 0; round < tryCount; round++) {
       const randomNums = carNames.map(() =>
         MissionUtils.Random.pickNumberInRange(RANDOM_MIN, RANDOM_MAX),
       );
 
-      this.updateCarStatus(randomNums, carsStatus);
+      carsStatus = this.updateCarStatus(randomNums, carsStatus);
       this.printRaceStatus(carNames, carsStatus);
     }
     this.printWinners(carNames, carsStatus);
@@ -28,8 +28,11 @@ class CarRacing {
   }
 
   updateCarStatus(randomNums, carsStatus) {
-    randomNums.forEach((num, idx) => {
-      if (num >= MOVING_THRESHOLD) carsStatus[idx] += 1;
+    return carsStatus.map((status, idx) => {
+      if (randomNums[idx] >= MOVING_THRESHOLD) {
+        return status + 1;
+      }
+      return status;
     });
   }
 
@@ -45,7 +48,7 @@ class CarRacing {
     const maxNum = Math.max(...carsStatus);
     const winners = carNames.filter((_, idx) => carsStatus[idx] === maxNum);
     const winnersStr = winners.join(', ');
-    this.output.printMessage(MESSAGES.WINNER + ` ${winnersStr}`);
+    this.output.printMessage(`${MESSAGES.WINNER} ${winnersStr}`);
   }
 }
 
