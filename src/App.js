@@ -91,7 +91,7 @@ class Game {
   // 각 자동차 이동
   movePlayer(player) {
     const distance = Random.pickNumberInRange(0, 9)
-    if(distance >= 4) this.score[player] = (this.score[player] || 0) + distance
+    if(distance >= 4) this.score[player] = (this.score[player] || 0) + 1
   }
   // 이동 결과 출력
   printTurn() {
