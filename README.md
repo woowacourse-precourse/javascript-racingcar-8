@@ -13,7 +13,7 @@
   - `Console.readLineAsync()`로 입력받기
   - 값이 양의 정수가 아닌 경우 `ERROR` throw
 
-- [ ] 전진 로직 구현
+- [x] 전진 로직 구현
   - 각 이름마다 랜덤 숫자(0~9) 생성 → `Random.pickNumberInRange()`
   - 4 이상이면 전진
   - 전진은 문자열 `-` 추가

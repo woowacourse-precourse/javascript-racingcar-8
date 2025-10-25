@@ -1,4 +1,5 @@
 import {Console} from '@woowacourse/mission-utils';
+import { Random } from '@woowacourse/mission-utils';
 
 class App {
   async run() {
@@ -26,5 +27,12 @@ function isNameLengthValid(input){
 function parseCarNames(input){
   return input.split(',');
 }
+
+function canGoStraight(){
+  const RANDOM_NUM = Random.pickNumberInRange(0,9);
+  if(RANDOM_NUM>=4) return true;
+  return false;
+}
+
 
 export default App;
