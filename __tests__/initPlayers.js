@@ -32,3 +32,34 @@ describe("checkPlayerInputValid 메서드 테스트", () => {
     expect(() => game.checkPlayerInputValid(" ")).toThrow("[ERROR]");
   });
 });
+
+describe("checkPlayerInputValid 메서드 테스트 with test.each()", () => {
+  let game;
+
+  beforeEach(() => {
+    game = new Game()
+  })
+
+  // 정상 테스트
+  test.each([
+    ["pobi,woni,jun"],
+    ["pobi, woni,jun"],
+    ["pobi, woni, jun"],
+    ["pobi"],
+    ["user1, user2"],
+    ["#kate, #amy"],
+  ])("checkPlayerInputValid(%s) 정상", (str) => {
+    expect(() => game.checkPlayerInputValid(str)).not.toThrow()
+  })
+
+  // 비정상 테스트
+  test.each([
+    ["pobiabse"],
+    ["user1,,user2"],
+    [",,hi"],
+    [""],
+    [" "],
+  ])("checkPlayerInputValid(%s) 에러", (str) => {
+    expect(() => game.checkPlayerInputValid(str)).toThrow("[ERROR]")
+  })
+})
