@@ -1,5 +1,5 @@
 import { ERROR_MESSAGES } from '../constants/messages.js';
-import { GAME_RULES } from '../constants/gameRules.js';
+import { GAME_RULES } from '../constants/rules.js';
 
 export function validateCarName(name) {
   if (name.trim() === '') {
