@@ -1,3 +1,5 @@
+const MIN_RANDOM_NUMBER = 4;
+
 class Car {
   constructor(name) {
     this.name = name;
@@ -5,7 +7,7 @@ class Car {
   }
 
   move(num) {
-    if (num < 4) {
+    if (num < MIN_RANDOM_NUMBER) {
       return;
     }
 
