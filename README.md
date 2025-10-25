@@ -19,7 +19,7 @@
 ### 테스트 요구 사항
 - [ ] initPlayers
 - [X] checkPlayerInputValid
-- [ ] parseInputToPlayers
+- [X] parseInputToPlayers
 - [ ] initTurns
 - [ ] checkTurnsInputValid
 - [ ] movePlayer

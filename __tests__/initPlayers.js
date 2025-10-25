@@ -63,3 +63,29 @@ describe("checkPlayerInputValid 메서드 테스트 with test.each()", () => {
     expect(() => game.checkPlayerInputValid(str)).toThrow("[ERROR]")
   })
 })
+
+describe("parseInputToPlayers 메서드 테스트", () => {
+  let game
+
+  beforeEach(() => {
+    game = new Game()
+  })
+
+  test(",를 기준으로 분리", () => {
+    const input = "pubi,wuni,jun"
+    const result = game.parseInputToPlayers(input)
+    expect(result).toEqual(["pubi", "wuni", "jun"])
+  })
+
+  test(", 양옆 공백으로 분리", () => {
+    const input = "pubi, wuni ,jun , hana"
+    const result = game.parseInputToPlayers(input)
+    expect(result).toEqual(["pubi", "wuni", "jun", "hana"])
+  })
+
+  test("한명만 존재", () => {
+    const input = "pubi"
+    const result = game.parseInputToPlayers(input)
+    expect(result).toEqual(["pubi"])
+  })
+})
