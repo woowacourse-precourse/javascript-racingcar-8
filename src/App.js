@@ -1,9 +1,8 @@
-import { Console } from "@woowacourse/mission-utils";
 import { getCarList } from "./features/getCarList.js";
 import { playRace } from "./features/playRace.js";
 import { getWinner } from "./features/getWinner.js";
-import { printWinner } from "./features/printWinner.js";
 import { getRaceNum } from "./features/getRaceNum.js";
+import { printResultTitle, printWinner } from "./features/console.js";
 
 class App {
   async run() {
@@ -12,7 +11,7 @@ class App {
     const raceNum = await getRaceNum();
 
     // run
-    Console.print(MESSAGE.RESULT_TITLE);
+    printResultTitle();
     playRace(raceNum, carList);
 
     // result

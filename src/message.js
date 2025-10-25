@@ -6,6 +6,6 @@ export const MESSAGE = {
 };
 
 export const ERROR = {
-  NOT_NUMBER: "[ERROR] 횟수는 숫자여야 합니다.",
+  INVALID_NUMBER: "[ERROR] 양의 정수를 입력해야 합니다.",
   NAME_LENGTH: "[ERROR] 자동차 이름은 1자 이상, 5자 이하여야 합니다.",
 };

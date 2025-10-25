@@ -1,5 +1,6 @@
 import { Console } from "@woowacourse/mission-utils";
 import { MESSAGE, ERROR } from "../message.js";
+import { askCarNames } from "./console.js";
 
 /**
  * 1. 사용자로부터 경주할 자동차 이름을 입력받아
@@ -8,10 +9,11 @@ import { MESSAGE, ERROR } from "../message.js";
  * @returns {Object<string,number>} 자동차 이름 & 점수 (예: {car1: 0, car2: 0})
  */
 export const getCarList = async () => {
-  const carNames = await Console.readLineAsync(MESSAGE.INPUT_CAR_NAMES);
-  const carListArray = carNames.split(",");
+  const carNames = await askCarNames();
 
+  const carListArray = carNames.split(",");
   const carListObject = initCarScores(carListArray);
+
   return carListObject;
 };
 

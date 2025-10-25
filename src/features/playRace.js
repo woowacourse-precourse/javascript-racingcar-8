@@ -1,4 +1,5 @@
 import { Console, Random } from "@woowacourse/mission-utils";
+import { MESSAGE } from "../message";
 
 /**
  *
