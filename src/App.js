@@ -71,16 +71,16 @@ class Game {
 
   // 게임시작
   initGame() {
-    Console.print("실행 결과\n")
+    Console.print("실행 결과")
     for(let i = 0; i < this.turns; i++) {
       // movePlayers
-      this.movePlayers()
+      this.playTurn()
       // printScores
-      this.printScores()
+      this.printTurn()
     }
   }
   // 자동차 이동
-  movePlayers() {
+  playTurn() {
     this.players.forEach(player => {
       this.movePlayer(player)
     })
@@ -92,8 +92,12 @@ class Game {
     if(distance >= 4) this.score[player] = (this.score[player] || 0) + distance
   }
   // 이동 결과 출력
-  printScores() {
-
+  printTurn() {
+    const result = this.players.reduce((acc, player) => {
+      acc += `${player} : ${'-'.repeat(this.score[player])}\n`
+      return acc
+    }, "")
+    Console.print(result)
   }
   
 }
