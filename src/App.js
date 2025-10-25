@@ -25,14 +25,16 @@ class App {
     
     //이름 파싱하고 길이 확인
     const CAR_STATE = parseCarNames(CAR_NAMES);
-    if(!isNameLengthValid(CAR_STATE)) throw("[ERROR]: 이름은 5자 이하로만 가능합니다.");
+    if(!isNameLengthValid(CAR_STATE)) throw new Error("[ERROR]: 이름은 5자 이하만 입력");
 
     const INPUT_ATTEMPT_NUM = await Console.readLineAsync("시도할 횟수는 몇 회 인가요?\n");
     const ATTEMPT_NUM = Number(INPUT_ATTEMPT_NUM);
     //정수인지 아닌지 판별, 양수인지 아닌지 판별
-    if(!isPositiveInteger(ATTEMPT_NUM)) throw("[ERROR]: 양의 정수만 입력가능합니다.");
+    if(!isPositiveInteger(ATTEMPT_NUM)) throw new Error("[ERROR]: 양의 정수만 입력가능");
 
-    everyRound(CAR_STATE);
+    everyRound(CAR_STATE,ATTEMPT_NUM);
+    
+    printFinalWinner(CAR_STATE);
   }
 }
 
@@ -63,13 +65,22 @@ function printCarProgress(cars){
   Console.print("");
 }
 
-function everyRound(cars){
-  const ROUND = Car.totalCars;
+function everyRound(cars,round){
   Console.print(`\n실행 결과`);
-  for(let i=0;i<ROUND;i++){
+  for(let i=0;i<round;i++){
     updateCarProgress(cars);
     printCarProgress(cars);
   }
+}
+
+function finalWinner(cars){
+  const MAX_VALUE = Math.max(...cars.map(car=>car.position));
+  return cars.filter(car => car.position == MAX_VALUE).map(car=>car.name);
+}
+
+function printFinalWinner(cars){
+  const FINAL_WINNER_ARR = finalWinner(cars);
+  Console.print(`최종 우승자 : ${FINAL_WINNER_ARR}`);
 }
 
 export default App;
