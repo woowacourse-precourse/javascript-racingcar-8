@@ -5,7 +5,8 @@ export const racingCarInputParser = (racingCarInput) => {
   racingCars.forEach((racingCarName) => {
     if (racingCarName.length > 5)
       throw new Error("자동차 이름의 길이는 5자 이하여야 합니다.");
-    if (racingCarName.length < 0) throw new Error("자동차 이름을 작성해주세요");
+    if (racingCarName.length === 0)
+      throw new Error("자동차 이름을 작성해주세요");
   });
 
   return racingCars;
