@@ -2,12 +2,12 @@ import { ERROR_MESSAGES } from '../constants/error.js';
 
 class Car {
   constructor(name) {
-    this.validateName(name);
+    Car.validateName(name);
     this.name = name;
     this.moveCount = 0;
   }
 
-  validateName(name) {
+  static validateName(name) {
     if (!name || name.trim() === '') {
       throw Error(ERROR_MESSAGES.INPUT_EMPTY_CARNAME);
     }
@@ -16,8 +16,8 @@ class Car {
     }
   }
 
-  move(number) {
-    if (number >= 4) this.moveCount += 1;
+  move() {
+    this.moveCount += 1;
   }
 }
 

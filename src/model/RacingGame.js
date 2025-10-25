@@ -6,6 +6,10 @@ class RacingGame {
     this.rounds = rounds;
   }
 
+  static isMovable() {
+    return Random.pickNumberInRange(0, 9) >= 4;
+  }
+
   *runGame() {
     for (let i = 0; i < this.rounds; i++) {
       this.runRound();
@@ -14,7 +18,11 @@ class RacingGame {
   }
 
   runRound() {
-    this.cars.forEach((car) => car.move(Random.pickNumberInRange(0, 9)));
+    this.cars.forEach((car) => {
+      if (RacingGame.isMovable()) {
+        car.move();
+      }
+    });
   }
 
   getWinners() {
