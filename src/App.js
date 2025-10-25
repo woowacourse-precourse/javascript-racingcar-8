@@ -6,6 +6,7 @@ class App {
     await game.initPlayers()
     console.log('hi');
     await game.initTurns()
+    game.initGame()
   }
 }
 
@@ -55,6 +56,9 @@ class Game {
     const input = await this.getInput("시도할 횟수는 몇 회인가요?\n")
     // 턴수 유효성 검사
     this.checkTurnsInputValid(input)
+    // 턴수 기록
+    this.turns = Number(input)
+    console.log(this.turns);
   }
 
   // 턴수 유효성 검사
@@ -65,9 +69,23 @@ class Game {
     return
   }
 
-  // 진행할 턴 수 받기
-  getTurns() {
+  // 게임시작
+  initGame() {
+    Console.print("실행 결과\n")
+    for(let i = 0; i < this.turns; i++) {
+      // movePlayers
+      this.movePlayers()
+      // printScores
+      this.printScores()
+    }
+  }
+  // 자동차 이동
+  movePlayers() {
 
+  }
+  // 이동 결과 출력
+  printScores() {
+    
   }
   
 }
