@@ -7,6 +7,7 @@ export const readCarNames = async () => {
   const input = await Console.readLineAsync(INPUT_MESSAGES.CAR_NAMES);
   const carNames = Parser.parseCarNames(input);
 
+  Validator.validateCarCount(carNames);
   carNames.forEach((name) => {
     Validator.validateCarName(name);
     Validator.validateCarNameLength(name);

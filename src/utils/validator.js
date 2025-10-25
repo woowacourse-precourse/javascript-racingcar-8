@@ -19,6 +19,12 @@ export const validateDuplicateCarNames = (names) => {
   }
 };
 
+export const validateCarCount = (names) => {
+  if (names.length === 0) {
+    throw new Error(ERROR_MESSAGES.NO_CARS);
+  }
+};
+
 export const validateAttemptCount = (input) => {
   const number = Number(input);
   if (Number.isNaN(number)) {

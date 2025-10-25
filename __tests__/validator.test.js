@@ -2,6 +2,7 @@ import {
   validateCarName,
   validateCarNameLength,
   validateDuplicateCarNames,
+  validateCarCount,
   validateAttemptCount,
 } from '../src/utils/validator.js';
 import { ERROR_MESSAGES } from '../src/constants/index.js';
@@ -48,6 +49,16 @@ describe('검증 로직', () => {
 
     test('다 다르면 통과', () => {
       expect(() => validateDuplicateCarNames(['bmw', 'audi', 'benz'])).not.toThrow();
+    });
+  });
+
+  describe('자동차 대수 확인', () => {
+    test('자동차 0대 안됨', () => {
+      expect(() => validateCarCount([])).toThrow(ERROR_MESSAGES.NO_CARS);
+    });
+
+    test('1대 이상이면 OK', () => {
+      expect(() => validateCarCount(['car1'])).not.toThrow();
     });
   });
 
