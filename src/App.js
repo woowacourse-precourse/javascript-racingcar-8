@@ -26,6 +26,7 @@ class Game {
     this.checkPlayerInputValid(input)
     // 파싱해서 배열초기화
     this.players.push(...this.parseInputToPlayers(input))
+    this.players.forEach(player => this.score[player] = 0)
   }
 
   // 입력 받기
@@ -78,6 +79,8 @@ class Game {
       // printScores
       this.printTurn()
     }
+    const result = this.getGameResult()
+    this.printGameResult(result)
   }
   // 자동차 이동
   playTurn() {
@@ -97,8 +100,25 @@ class Game {
       acc += `${player} : ${'-'.repeat(this.score[player])}\n`
       return acc
     }, "")
-    Console.print(result)
+    // Console.print(result)
   }
-  
+  // 전체 게임 결과 분석
+  getGameResult() {
+    Console.print(this.score)
+    const entries = Object.entries(this.score)
+    const bestScore = entries.reduce((acc, [player, score]) => {
+      if(score > acc) acc = score
+      return acc
+    }, 0)
+    const winners = entries
+      .filter(([player, score]) => score == bestScore) // [['이름1', 최고점], ['이름2', 최고점]]
+      .map(([player, score]) => player) // ['이름1', '이름2']
+    return winners
+  }
+  // 전체 게임 결과 출력
+  printGameResult(result) {
+    
+  }
+
 }
 export default App;
