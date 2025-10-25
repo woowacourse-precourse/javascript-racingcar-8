@@ -7,11 +7,22 @@ class Prompt {
     }
 
     async inputTime() {
-        return await Console.readLineAsync(MESSAGES.INPUT_TIME_MESSAGE)
+        return Number(await Console.readLineAsync(MESSAGES.INPUT_TIME_MESSAGE))
+    }
+
+    printBoardNotification() {
+        Console.print("실행 결과\n")
+    }
+
+    printBoard(board) {
+        for (const car of board) {
+            Console.print(`${car[0]} : ${'-'.repeat(car[1])}`)
+        }
+        Console.print("")      
     }
     
-    printResult(winner) {
-        Console.print(MESSAGES.FINAL_WINNER_NOTIFY + winner)
+    printResult(winners) {
+        Console.print(MESSAGES.FINAL_WINNER_NOTIFY + winners)
     }
 }
 

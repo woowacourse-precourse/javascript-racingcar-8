@@ -3,7 +3,8 @@ import { MissionUtils } from "@woowacourse/mission-utils"
 class RacingStore {
     constructor(carNames, time) {
         this.carNames = carNames
-        this.time = time 
+        this.time = time
+        this.board = []
     }
 
     splitString() {
@@ -27,29 +28,32 @@ class RacingStore {
         if (number >= 4) return true
     }
 
-    startRacing(board) {
-        for (const car of board) {
-            if (this.forwardCar() === true) {
-                console.log(car[1])
-                car[1] += 1
-            } 
+    startRacing() {
+        for (const car of this.board) {
+            if (this.forwardCar() === true) car[1] += 1 
         } 
     }
 
-    repeatRacing(board, time) {
-        while(time > 0) {
-            console.log(time)
-            this.startRacing(board)
-            time -= 1
-        }    
+    makeDashboard() {
+        const carNames = this.splitString()
+        this.board = this.appendScores(carNames)
+        return this.board
     }
 
-    start() {
-        const carNames = this.splitString()
-        let board = this.appendScores(carNames)
-        this.repeatRacing(board, this.time)
-        console.log(board)
-    }    
+    checkLeaderCurrent() {
+        const idx = 1; 
+        const max = Math.max.apply(null, this.board.map((car) => car[idx]));
+        return max;
+    }
+    
+    checkWinner() {
+        const leaderCurrent = this.checkLeaderCurrent()
+        let winner = []
+        for (const car of this.board) {
+            if (car[1] === leaderCurrent) winner.push(car[0])
+        }
+        return winner
+    }
 }
 
 export default RacingStore
