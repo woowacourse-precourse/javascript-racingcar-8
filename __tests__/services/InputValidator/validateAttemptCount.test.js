@@ -2,12 +2,6 @@ import { ERROR } from '../../../src/constants';
 import InputValidator from '../../../src/services/InputValidator';
 
 describe('InputValidator', () => {
-  let inputValidator;
-
-  beforeEach(() => {
-    inputValidator = new InputValidator();
-  });
-
   describe('validateAttemptCount', () => {
     // ✅ 정상: 1 이상의 정수 (raw는 이미 trim 완료라고 가정)
     test.each([
@@ -15,7 +9,7 @@ describe('InputValidator', () => {
       { label: '2', raw: '2' },
       { label: '선행 0 허용', raw: '01' },
     ])('정상 입력: $label', ({ raw }) => {
-      expect(() => inputValidator.validateAttemptCount(raw)).not.toThrow();
+      expect(() => InputValidator.validateAttemptCount(raw)).not.toThrow();
     });
 
     // ❌ 양의 정수 아님: 정수 형태(^\d+$)가 아닌 모든 문자열
@@ -32,7 +26,7 @@ describe('InputValidator', () => {
       { label: '16진수 표기', raw: '0x10' },
       { label: 'NaN 문자열', raw: 'NaN' },
     ])('비정상 입력: 숫자가 아닌 경우 - $label', ({ raw }) => {
-      expect(() => inputValidator.validateAttemptCount(raw)).toThrow(
+      expect(() => InputValidator.validateAttemptCount(raw)).toThrow(
         ERROR.ATTEMPTS_NOT_POSITIVE_INTEGER
       );
     });
@@ -43,7 +37,7 @@ describe('InputValidator', () => {
       { label: '음수 -1', raw: '-1' }, // 정규식 ^\d+$ 전제면 애초에 숫자 아님으로 분류됨
       { label: '음수 -2', raw: '-2' }, // 위와 동일
     ])('비정상 입력: 0 이하인 경우 - $label', ({ raw }) => {
-      expect(() => inputValidator.validateAttemptCount(raw)).toThrow(
+      expect(() => InputValidator.validateAttemptCount(raw)).toThrow(
         ERROR.ATTEMPTS_NOT_POSITIVE_INTEGER
       );
     });

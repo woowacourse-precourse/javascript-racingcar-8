@@ -1,12 +1,6 @@
 import ParsingService from '../../../src/services/ParsingService.js';
 
 describe('ParsingService', () => {
-  let parsingService;
-
-  beforeEach(() => {
-    parsingService = new ParsingService();
-  });
-
   describe('parseAttemptCount', () => {
     test.each([
       { label: '앞 공백 제거', input: '  AB', expected: 'AB' },
@@ -17,7 +11,7 @@ describe('ParsingService', () => {
     ])('공백 제거 동작 검증: $label', ({ input, expected }) => {
       // given
       // when
-      const result = parsingService.parseAttemptCount(input);
+      const result = ParsingService.parseAttemptCount(input);
 
       // then
       expect(result).toEqual(expected);

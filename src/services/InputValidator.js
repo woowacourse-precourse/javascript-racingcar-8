@@ -1,13 +1,13 @@
 import { ERROR, RULE } from '../constants/index.js';
 
 class InputValidator {
-  validateCarNames(carNames) {
+  static validateCarNames(carNames) {
     carNames.forEach((carName) => {
       this.validateEachCarName(carName);
     });
   }
 
-  validateEachCarName(carName) {
+  static validateEachCarName(carName) {
     const trimmedCarName = carName.trim();
 
     if (trimmedCarName === '') {
@@ -19,7 +19,7 @@ class InputValidator {
     }
   }
 
-  validateAttemptCount(raw) {
+  static validateAttemptCount(raw) {
     if (!/^[+-]?\d+$/.test(raw)) {
       throw new Error(ERROR.ATTEMPTS_NOT_POSITIVE_INTEGER);
     }

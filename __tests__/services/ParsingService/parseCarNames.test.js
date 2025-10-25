@@ -1,12 +1,6 @@
 import ParsingService from '../../../src/services/ParsingService.js';
 
 describe('ParsingService', () => {
-  let parsingService;
-
-  beforeEach(() => {
-    parsingService = new ParsingService();
-  });
-
   describe('parseCarNames', () => {
     test.each([
       { label: '자동차 이름이 한 개', input: 'A', expected: ['A'] },
@@ -51,7 +45,7 @@ describe('ParsingService', () => {
     ])('문자열 파싱 결과 검증: $label', ({ input, expected }) => {
       // given
       // when
-      const result = parsingService.parseCarNames(input);
+      const result = ParsingService.parseCarNames(input);
 
       // then
       expect(result).toEqual(expected);
