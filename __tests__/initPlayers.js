@@ -103,3 +103,26 @@ describe("parseInputToPlayers 메서드 테스트 with test.each()", () => {
     expect(game.parseInputToPlayers(str)).toEqual(array)
   })
 })
+
+describe("initPlayer 메서드 테스트", () => {
+  let game
+  beforeEach(() => {
+    game = new Game();
+  });
+
+  test("올바른 입력을 받으면 players 배열과 score 객체가 초기화된다", async () => {
+    // getInput를 mock 처리
+    jest.spyOn(game, "getInput").mockResolvedValue("pobi, woni, jun");
+
+    await game.initPlayers();
+
+    expect(game.players).toEqual(["pobi", "woni", "jun"]);
+    expect(game.score).toEqual({ pobi: 0, woni: 0, jun: 0 });
+  });
+
+  test("잘못된 입력이면 에러가 발생한다", async () => {
+    jest.spyOn(game, "getInput").mockResolvedValue("pobi,,woni"); // 잘못된 입력
+
+    await expect(game.initPlayers()).rejects.toThrow("[ERROR] 올바른 형식의 사용자 입력!");
+  });
+})

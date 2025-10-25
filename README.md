@@ -17,7 +17,7 @@
 - [X] 모든 사용자의 점수가 0점일 경우에 대한 판단
 
 ### 테스트 요구 사항
-- [ ] initPlayers
+- [X] initPlayers
 - [X] checkPlayerInputValid
 - [X] parseInputToPlayers
 - [ ] initTurns
