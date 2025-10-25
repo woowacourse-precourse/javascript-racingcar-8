@@ -28,7 +28,7 @@ describe('RaceController', () => {
   });
 
   describe('race', () => {
-    test('주어진 횟수만큼 라운드를 진행하며 각 라운드 결과를 순서대로 출력한다.', async () => {
+    test('주어진 횟수만큼 라운드를 진행하며 각 라운드 결과를 순서대로 출력한다.', () => {
       // given
       const MOVING_FORWARD = 4;
       const STOP = 3;
@@ -60,7 +60,7 @@ describe('RaceController', () => {
       ]);
 
       // when
-      await raceController.race(cars, attempts);
+      raceController.race(cars, attempts);
 
       // then
       const printedLogs = logSpy.mock.calls.map((call) => call[0]);
