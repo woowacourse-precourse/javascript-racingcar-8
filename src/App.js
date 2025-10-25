@@ -1,12 +1,22 @@
 import {Console} from '@woowacourse/mission-utils';
 import { Random } from '@woowacourse/mission-utils';
+class Car{
+  constructor(name){
+    this.name = name;
+    this.position = 0;
+  }
+
+  move(){
+    this.position+=1;
+  }
+}
 
 class App {
   async run() {
     const CAR_NAMES = await Console.readLineAsync("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n");
     
     //이름 파싱하고 길이 확인
-    const CAR_NAME = parseCarNames(CAR_NAMES);
+    const CAR_STATE = parseCarNames(CAR_NAMES);
     if(!isNameLengthValid(CAR_NAME)) throw("[ERROR]: 이름은 5자 이하로만 가능합니다.");
 
     const INPUT_ATTEMPT_NUM = await Console.readLineAsync("시도할 횟수는 몇 회 인가요?\n");
@@ -21,11 +31,11 @@ function isPositiveInteger(value){
 }
 
 function isNameLengthValid(input){
-  return input.every(name => name.length <=5);
+  return input.every(car => car.name.length <=5);
 }
 
 function parseCarNames(input){
-  return input.split(',');
+  return input.split(',').map(name=>new Car(name));
 }
 
 function canGoStraight(){
