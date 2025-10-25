@@ -12,8 +12,8 @@ class OutputView {
 
   printRaceStatus(cars) {
     cars.forEach((car) => {
-      const progressBar = '-'.repeat(car.getPosition());
-      this.output.printMessage(`${car.getName()} : ${progressBar}`);
+      const progressBar = '-'.repeat(car.position);
+      this.output.printMessage(`${car.name} : ${progressBar}`);
     });
     this.output.printMessage('');
   }

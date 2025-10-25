@@ -11,13 +11,5 @@ class Car {
       this.position += 1;
     }
   }
-
-  getPosition() {
-    return this.position;
-  }
-
-  getName() {
-    return this.name;
-  }
 }
 export default Car;

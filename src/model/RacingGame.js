@@ -24,10 +24,11 @@ class RacingGame {
   }
 
   getWinners() {
-    const maxNum = Math.max(...this.cars.map((car) => car.getPosition()));
+    const maxNum = Math.max(...this.cars.map((car) => car.position));
+
     return this.cars
-      .filter((car) => car.getPosition() === maxNum)
-      .map((car) => car.getName());
+      .filter((car) => car.position === maxNum)
+      .map((car) => car.name);
   }
 }
 export default RacingGame;
