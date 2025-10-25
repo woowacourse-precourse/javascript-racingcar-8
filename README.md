@@ -24,7 +24,7 @@
 - [X] checkTurnsInputValid
 - [X] movePlayer
 - [X] printTurn
-- [ ] getGameResult
+- [X] getGameResult
 - [ ] printGameResult
 
 ### 프로그래밍 요구 사항

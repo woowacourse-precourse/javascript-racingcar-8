@@ -46,3 +46,24 @@ describe("printTurn 메서드 테스트", () => {
     expect(Console.print).toHaveBeenCalledWith("peter : \namy : -----\n")
   })
 })
+
+describe("getGameResult 메서드 테스트", () => {
+  let game
+  beforeEach(() => {
+    game = new Game()
+  })
+
+  test("1명의 우승자 존재할때", () => {
+    game.score = { peter : 3, amy : 1}
+    expect(game.getGameResult()).toEqual(["peter"])
+  })
+
+  test("1명이상 우승자 존재할때", () => {
+    game.score = { peter : 3, amy : 3, sally : 3}
+    expect(game.getGameResult()).toEqual(["peter", "amy", "sally"])
+  })
+  test("드물지만 이러면 무승부??", () => {
+    game.score = { peter : 0, amy : 0}
+    expect(game.getGameResult()).toEqual(["peter", "amy"])
+  })
+})
