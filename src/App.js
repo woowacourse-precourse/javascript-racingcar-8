@@ -1,5 +1,5 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
-import { racingCarInputParser } from "./parser.js";
+import { racingCarInputParser, isValidRacingCount } from "./parser.js";
 import Car from "./Car.js";
 
 class App {
@@ -14,7 +14,7 @@ class App {
       );
 
       const racingCarNames = racingCarInputParser(racingCarInput);
-      const racingCount = racingCountInput;
+      const racingCount = isValidRacingCount(racingCountInput);
 
       const racingCars = racingCarNames.map(
         (racingCarName) => new Car(racingCarName)

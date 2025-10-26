@@ -11,3 +11,10 @@ export const racingCarInputParser = (racingCarInput) => {
 
   return racingCars;
 };
+
+export const isValidRacingCount = (racingCount) => {
+  if (Number(racingCount) < 0 || isNaN(racingCount))
+    throw new Error("정확한 숫자를 입력해주세요");
+
+  return racingCount;
+};
