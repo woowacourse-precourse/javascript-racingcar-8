@@ -74,6 +74,130 @@ describe("Car 클래스", () => {
   });
 });
 
+describe("입력 처리", () => {
+  test("자동차 이름 입력이 없으면 에러 발생", async () => {
+    // given
+    const inputs = [""];
+    mockQuestions(inputs);
+
+    // when
+    const app = new App();
+
+    // then
+    await expect(app.run()).rejects.toThrow("[ERROR] 입력값이 없습니다.");
+  });
+
+  test("자동차 이름이 5자를 초과하면 에러 발생", async () => {
+    // given
+    const inputs = ["pobi,javaji"];
+    mockQuestions(inputs);
+
+    // when
+    const app = new App();
+
+    // then
+    await expect(app.run()).rejects.toThrow("[ERROR] 이름이 너무 깁니다.");
+  });
+
+  test("자동차가 1대 이하면 에러 발생", async () => {
+    // given
+    const inputs = ["pobi", "5"];
+    mockQuestions(inputs);
+
+    // when
+    const app = new App();
+
+    // then
+    await expect(app.run()).rejects.toThrow("[ERROR] 경주할 자동차가 1대 이상이어야 합니다.");
+  });
+
+  test("빈 이름(공백만 있는 경우)은 무시됨", async () => {
+    // given
+    const app = new App();
+
+    // when
+    const cars = app.createCars("pobi, ,woni");
+
+    // then
+    expect(cars.length).toBe(2);
+    expect(cars[0].name).toBe("pobi");
+    expect(cars[1].name).toBe("woni");
+  });
+
+  test("쉼표 뒤에 빈 문자열이 있어도 무시됨", async () => {
+    // given
+    const app = new App();
+
+    // when
+    const cars = app.createCars("pobi,woni,");
+
+    // then
+    expect(cars.length).toBe(2);
+    expect(cars[0].name).toBe("pobi");
+    expect(cars[1].name).toBe("woni");
+  });
+
+  test("중복된 이름은 자동으로 제거됨", async () => {
+    // given
+    const app = new App();
+
+    // when
+    const cars = app.createCars("pobi,woni,pobi");
+
+    // then
+    expect(cars.length).toBe(2);
+    expect(cars[0].name).toBe("pobi");
+    expect(cars[1].name).toBe("woni");
+  });
+
+  test("이름 앞뒤 공백은 자동으로 제거됨", async () => {
+    // given
+    const app = new App();
+
+    // when
+    const cars = app.createCars(" pobi , woni ");
+
+    // then
+    expect(cars.length).toBe(2);
+    expect(cars[0].name).toBe("pobi");
+    expect(cars[1].name).toBe("woni");
+  });
+
+  test("createCars는 올바른 Car 배열을 반환함", async () => {
+    // given
+    const app = new App();
+
+    // when
+    const cars = app.createCars("pobi,woni,jun");
+
+    // then
+    expect(cars.length).toBe(3);
+    expect(cars[0].name).toBe("pobi");
+    expect(cars[0].number).toBe(0);
+    expect(cars[0].score).toBe(0);
+    expect(cars[1].name).toBe("woni");
+    expect(cars[1].number).toBe(1);
+    expect(cars[2].name).toBe("jun");
+    expect(cars[2].number).toBe(2);
+  });
+
+  test("5자 이하의 이름은 정상 처리됨", async () => {
+    // given
+    const app = new App();
+
+    // when
+    const cars = app.createCars("a,ab,abc,abcd,abcde");
+
+    // then
+    expect(cars.length).toBe(5);
+    expect(cars[0].name).toBe("a");
+    expect(cars[1].name).toBe("ab");
+    expect(cars[2].name).toBe("abc");
+    expect(cars[3].name).toBe("abcd");
+    expect(cars[4].name).toBe("abcde");
+  });
+});
+
 describe("자동차 경주", () => {
   test("기능 테스트", async () => {
     // given
