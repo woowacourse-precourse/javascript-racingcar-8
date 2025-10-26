@@ -48,4 +48,10 @@ describe("isValidRacingCount()", () => {
       "정확한 숫자를 입력해주세요"
     );
   });
+
+  test("소수 입력 시 오류", () => {
+    expect(() => isValidRacingCount("1.2")).toThrow(
+      "정확한 숫자를 입력해주세요"
+    );
+  });
 });
