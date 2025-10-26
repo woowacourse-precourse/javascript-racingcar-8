@@ -12,6 +12,7 @@ class App {
     const carList = cars.map((car) => new Car(car, 0));
 
     const game = new CarRacingGame(carList, gameCount);
+    game.playGame();
   }
 }
 
