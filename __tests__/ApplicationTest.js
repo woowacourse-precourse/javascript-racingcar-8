@@ -24,6 +24,19 @@ const getLogSpy = () => {
   return logSpy;
 };
 
+test("구분자 테스트", async () => {
+  const app = new App();
+  //given
+  const DEFAULT_STRING = "dog,cat,tutle";
+  const EXPECTED = ["dog", "cat", "tutle"];
+
+  //when
+  const RESULT = app.parseInput(DEFAULT_STRING);
+
+  //then
+  expect(RESULT).toEqual(EXPECTED);
+});
+
 describe("자동차 경주", () => {
   test("기능 테스트", async () => {
     // given
