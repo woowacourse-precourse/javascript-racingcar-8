@@ -63,7 +63,7 @@ describe("자동차 경주 - 단위 테스트", () => {
     test.each([
       { input: "pobi,javaji", reason: "5자 초과" },
       { input: "pobi,longlongname", reason: "5자 초과 (긴 이름)" },
-    ])(`${reason} 시 예외 발생`, async ({ input }) => {
+    ])(`$reason 시 예외 발생`, async ({ input }) => {
       await expectError([input, "1"]);
     });
 
@@ -71,14 +71,14 @@ describe("자동차 경주 - 단위 테스트", () => {
       { input: "pobi,,woni", reason: "빈 문자열" },
       { input: ",pobi,woni", reason: "시작 부분 빈 문자열" },
       { input: "pobi,woni,", reason: "끝 부분 빈 문자열" },
-    ])(`${reason} 포함 시 예외 발생`, async ({ input }) => {
+    ])(`$reason 포함 시 예외 발생`, async ({ input }) => {
       await expectError([input, "1"]);
     });
 
     test.each([
       { input: "pobi,   ,woni", reason: "공백만 있는 이름" },
       { input: "   ", reason: "모두 공백" },
-    ])(`${reason} 시 예외 발생`, async ({ input }) => {
+    ])(`$reason 시 예외 발생`, async ({ input }) => {
       await expectError([input, "1"]);
     });
 
@@ -91,7 +91,7 @@ describe("자동차 경주 - 단위 테스트", () => {
       { input: "jun", length: 3 },
       { input: "abcde", length: 5 },
       { input: "a", length: 1 },
-    ])(`${length}자 이름(${input})은 정상 처리`, async ({ input }) => {
+    ])(`$length자 이름($input)은 정상 처리`, async ({ input }) => {
       const logSpy = await runApp([input, "1"], [4]);
       expectLogContains(logSpy, input);
     });
@@ -103,14 +103,14 @@ describe("자동차 경주 - 단위 테스트", () => {
       { input: "abc", reason: "문자열" },
       { input: "12a", reason: "숫자+문자 혼합" },
       { input: "!@#", reason: "특수문자" },
-    ])(`${reason} 입력 시 예외 발생`, async ({ input }) => {
+    ])(`$reason 입력 시 예외 발생`, async ({ input }) => {
       await expectError(["pobi,woni", input]);
     });
 
     test.each([
       { input: "-1", reason: "음수" },
       { input: "-100", reason: "큰 음수" },
-    ])(`${reason} 입력 시 예외 발생`, async ({ input }) => {
+    ])(`$reason 입력 시 예외 발생`, async ({ input }) => {
       await expectError(["pobi,woni", input]);
     });
 
@@ -122,7 +122,7 @@ describe("자동차 경주 - 단위 테스트", () => {
       { input: "0", desc: "최소값" },
       { input: "5", desc: "일반값" },
       { input: "100", desc: "큰 값" },
-    ])(`${desc}은 정상 처리`, async ({ input }) => {
+    ])(`$desc은 정상 처리`, async ({ input }) => {
       const logSpy = await runApp(
         ["pobi", input],
         Array(parseInt(input)).fill(4)
@@ -137,7 +137,7 @@ describe("자동차 경주 - 단위 테스트", () => {
       { random: 4, shouldMove: true, desc: "4" },
       { random: 5, shouldMove: true, desc: "5" },
       { random: 9, shouldMove: true, desc: "9" },
-    ])(`랜덤값 ${desc} → 전진`, async ({ random }) => {
+    ])(`랜덤값 $desc → 전진`, async ({ random }) => {
       const logSpy = await runApp(["pobi", "1"], [random]);
       expectLogContains(logSpy, "pobi : -");
     });
@@ -146,7 +146,7 @@ describe("자동차 경주 - 단위 테스트", () => {
       { random: 3, desc: "3" },
       { random: 2, desc: "2" },
       { random: 0, desc: "0" },
-    ])(`랜덤값 ${desc} → 정지`, async ({ random }) => {
+    ])(`랜덤값 $desc → 정지`, async ({ random }) => {
       const logSpy = await runApp(["pobi", "1"], [random]);
       const calls = logSpy.mock.calls.map((call) => call[0]);
       const hasOnlyColon = calls.some((call) => call === "pobi : ");
@@ -219,9 +219,9 @@ describe("자동차 경주 - 단위 테스트", () => {
         winner: "pobi, woni, jun",
         desc: "3명 공동 우승",
       },
-    ])(`${desc}: ${winner}`, async ({ names, randoms, winner }) => {
+    ])(`$desc: $winner`, async ({ names, randoms, winner }) => {
       const logSpy = await runApp([names, "1"], randoms);
-      expectLogContains(logSpy, `최종 우승자 : ${winner}`);
+      expectLogContains(logSpy, `최종 우승자 : $winner`);
     });
 
     test("모두 정지 시 공동 우승", async () => {
