@@ -9,7 +9,7 @@ export function printResult(snapshots) {
 }
 
 export function printWinner(winner) {
-  Console.print(`최종 우승자 : ${winner.joint(", ")}`);
+  Console.print(`최종 우승자 : ${winner.join(", ")}`);
 }
 
 export function printError(message) {
