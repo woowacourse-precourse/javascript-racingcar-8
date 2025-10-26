@@ -9,30 +9,28 @@ import OutputView from './view/OutputView.js';
 
 class App {
   async run() {
-      const carNameInput = await MissionUtils.Console.readLineAsync(
-        '경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n',
-      );
-      const carNames = InputParser.parseCarNames(carNameInput);
-      Validator.validateCarNames(carNames);
+    const carNameInput = await MissionUtils.Console.readLineAsync(
+      '경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n',
+    );
+    const carNames = InputParser.parseCarNames(carNameInput);
+    Validator.validateCarNames(carNames);
 
-      const attemptCountInput =
-        await MissionUtils.Console.readLineAsync(
-          '시도할 횟수는 몇 회인가요?\n',
-        );
-      const attemptCount = InputParser.parseAttemptCount(attemptCountInput);
-      Validator.validateAttemptCount(attemptCount);
+    const attemptCountInput =
+      await MissionUtils.Console.readLineAsync('시도할 횟수는 몇 회인가요?\n');
+    const attemptCount = InputParser.parseAttemptCount(attemptCountInput);
+    Validator.validateAttemptCount(attemptCount);
 
-      const cars = carNames.map((name) => new Car(name));
-      const game = new RacingGame(cars, new MoveDecider());
+    const cars = carNames.map((name) => new Car(name));
+    const game = new RacingGame(cars, new MoveDecider());
 
-      OutputView.printRaceHeader();
+    OutputView.printRaceHeader();
 
-      game.play(attemptCount, {
-        renderRound: OutputView.renderRound,
-      });
+    game.play(attemptCount, {
+      renderRound: OutputView.renderRound,
+    });
 
-      const winners = WinnerDecider.getWinners(cars);
-      OutputView.printWinners(winners);
+    const winners = WinnerDecider.getWinners(cars);
+    OutputView.printWinners(winners);
   }
 }
 
