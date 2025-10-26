@@ -1,4 +1,5 @@
 import CarArray from "../models/CarArray.js";
+import getRandomNumberArray from "../utils/getRandomNumberArray.js";
 import { validateCarNameArray, validateTryCount } from "../validators/index.js";
 import { InputView, OutputView } from "../views/index.js";
 
@@ -33,6 +34,16 @@ class RaceController {
 
   startRace(carArray, tryCount) {
     OutputView.printRaceResultTitle();
+    for (let i = 0; i < tryCount; i++) {
+      this.playRound(carArray);
+    }
+  }
+
+  playRound(carArray) {
+    const randomNumberArray = getRandomNumberArray(
+      carArray.getCarArray().length
+    );
+    carArray.moveCarArray(randomNumberArray);
   }
 }
 
