@@ -19,7 +19,26 @@
 
 ## 필요한 클래스
 
+### controller
+
+model과 view 사이에서의 통신을 담당
+
 - RaceController : 전체 경주 관련 진행 프로세스를 관장
 - RaceExecutor : 실제 한 라운드의 경주 진행 로직을 담당
-- RaceRecord : 경주의 기록을 저장
+- util 폴더 : 입력 문자열 파싱, 랜덤 숫자 선택 등의 기능을 포함하는 폴더
+- constants 폴더 : 상수값들
+- validator 폴더 : 데이터 검증
+
+### model
+
+핵심 데이터 담당
+
 - Car : 자동차의 이름 및 인덱스, 그리고 해당 회차에서의 랜덤값을 저장
+- RaceRecord : 경주의 기록을 저장
+
+### view
+
+UI 담당
+
+- InputReader : 사용자 입력 담당
+- OutputViewer : 콘솔 출력 담당

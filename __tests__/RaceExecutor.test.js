@@ -8,18 +8,18 @@ jest.mock("../src/controller/utils/RandomNumberPicker.js", () => {
   };
 });
 
-import GameExecutor from "../src/controller/GameExecutor.js";
+import RaceExecutor from "../src/controller/RaceExecutor.js";
 import Car from "../src/model/Car.js";
 import { ACTION } from "../src/controller/constants/movement.constants.js";
 import RandomNumberPicker, { mockExecute } from "../src/controller/utils/RandomNumberPicker.js";
 
-describe("GameExecutor", () => {
+describe("RaceExecutor", () => {
   let executor;
   let participants;
 
   beforeEach(() => {
     jest.clearAllMocks();
-    executor = new GameExecutor();
+    executor = new RaceExecutor();
     participants = [new Car(0, "pobi"), new Car(1, "woni"), new Car(2, "jun")];
   });
 

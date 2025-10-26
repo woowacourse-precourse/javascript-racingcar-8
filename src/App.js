@@ -1,9 +1,9 @@
-import GameController from "./controller/GameController.js";
+import RaceController from "./controller/RaceController.js";
 
 class App {
   async run() {
-    const gameController = new GameController();
-    return gameController.run();
+    const raceController = new RaceController();
+    return raceController.run();
   }
 }
 

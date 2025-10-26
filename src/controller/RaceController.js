@@ -1,14 +1,14 @@
 import InputReader from "../view/InputReader.js";
-import GameRecord from "./RaceRecord.js";
+import RaceRecord from "../model/RaceRecord.js";
 import CarsNameParser from "./utils/CarsNameParser.js";
 import Car from "../model/Car.js";
-import GameExecutor from "./RaceExecutor.js";
+import RaceExecutor from "./RaceExecutor.js";
 import OutputViewer from "../view/OutputViewer.js";
 
 class RaceController {
   #cars = [];
   #gameNumber;
-  #gameRecord;
+  #raceRecord;
 
   async run() {
     try {
@@ -26,16 +26,16 @@ class RaceController {
       });
 
       // execute game process
-      const gameExecutor = new GameExecutor();
-      this.#gameRecord = new GameRecord(this.#cars);
+      const raceExecutor = new RaceExecutor();
+      this.#raceRecord = new RaceRecord(this.#cars);
       const outputViewer = new OutputViewer();
       outputViewer.printOutcomeLabel();
       Array.from({ length: this.#gameNumber }).forEach(() => {
-        gameExecutor.execute(this.#cars);
-        this.#gameRecord.record(this.#cars);
-        outputViewer.printRoundResult(this.#gameRecord);
+        raceExecutor.execute(this.#cars);
+        this.#raceRecord.record(this.#cars);
+        outputViewer.printRoundResult(this.#raceRecord);
       });
-      outputViewer.printWinner(this.#gameRecord);
+      outputViewer.printWinner(this.#raceRecord);
     } catch (error) {
       throw error;
     }

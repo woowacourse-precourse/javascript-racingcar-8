@@ -1,5 +1,5 @@
-import { ACTION } from "./constants/movement.constants.js";
-import WinnerCalculator from "./utils/WinnerCalculator.js";
+import { ACTION } from "../controller/constants/movement.constants.js";
+import WinnerCalculator from "../controller/utils/WinnerCalculator.js";
 
 class RaceRecord {
   #record;
