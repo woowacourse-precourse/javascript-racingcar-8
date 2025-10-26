@@ -134,6 +134,7 @@
 - [x] [Car 클래스] 자동차 constructor(생성자)
 - [x] [Car 클래스] 자동차 getName Method
 - [x] [Car 클래스] 자동차 getPosition Method
+- [x] [Car 클래스] 자동차 move Method
 
 ## 확인 해야할 체크리스트
 

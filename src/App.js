@@ -1,5 +1,6 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
 import { racingCarInputParser } from "./parser.js";
+import Car from "./Car.js";
 
 class App {
   async run() {
@@ -12,8 +13,16 @@ class App {
         "시도할 횟수는 몇 회인가요?\n"
       );
 
-      MissionUtils.Console.print(racingCarInputParser(racingCarInput));
-      MissionUtils.Console.print(racingCarInputParser(racingCountInput));
+      const racingCarNames = racingCarInputParser(racingCarInput);
+      const racingCount = racingCountInput;
+
+      const racingCars = racingCarNames.map(
+        (racingCarName) => new Car(racingCarName)
+      );
+
+      MissionUtils.Console.print(racingCarNames);
+      MissionUtils.Console.print(racingCount);
+      MissionUtils.Console.print(racingCars);
     } catch (error) {
       MissionUtils.Console.print(`[ERROR] : ${error.message}`);
     }
