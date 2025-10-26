@@ -46,6 +46,21 @@ const RacingCar = {
     });
     return updatedCars;
   },
+  /**
+   * 레이스가 끝난 자동차 배열에서 최종 우승자를 찾아 반환합니다.
+   * @param {object[]} cars - 자동차 객체 배열
+   * @returns {string[]} - 우승자 이름 배열
+   */
+  getWinners(cars) {
+    // 1. 최대 이동 횟수 찾기
+    const moves = cars.map((car) => car.move);
+    const maxMove = Math.max(...moves);
+
+    // 2. 최대 횟수와 일치하는 우승자 찾기
+    const winners = cars.filter((car) => car.move === maxMove).map((winner) => winner.name);
+
+    return winners;
+  },
 };
 
 export default RacingCar;
