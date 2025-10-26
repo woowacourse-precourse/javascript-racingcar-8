@@ -1,0 +1,8 @@
+const RACE_CONFIG = Object.freeze({
+  MOVE_THRESHOLD: 4,
+  MIN_RANDOM_VALUE: 0,
+  MAX_RANDOM_VALUE: 9,
+  MAX_CAR_NAME_LENGTH: 5,
+});
+
+export default RACE_CONFIG;
