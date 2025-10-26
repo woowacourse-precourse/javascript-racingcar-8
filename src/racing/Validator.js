@@ -2,6 +2,7 @@ import { ERROR_MESSAGES } from "../constants/error.js";
 
 /**
  * @param {string[]} names
+ * @returns {string[]}
  */
 export function validationCarNames(names) {
   if (!Array.isArray(names)) {
@@ -24,4 +25,19 @@ export function validationCarNames(names) {
   if (names.some((n) => !NAME_RE.test(n))) {
     throw new Error(ERROR_MESSAGES.INVALID_NAME_CHAR);
   }
+
+  return names.map((n) => n.trim());
+}
+
+/**
+ * @param {number} tryCount
+ */
+export function validationTryCount(tryCount) {
+  const count = Number(tryCount);
+
+  if (!Number.isInteger(count) || count <= 0) {
+    throw new Error(ERROR_MESSAGES.INVALID_TRY_COUNT);
+  }
+
+  return count;
 }
