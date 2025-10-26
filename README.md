@@ -99,16 +99,16 @@
 - [x] 프로그램 종료 시 process.exit() 호출 금지
 - [x] 파일,패키지 등의 이름을 바꾸거나 이동하지 않는다.
 - [x] Code Convention을 지킨다. : JavaScript Style Guide 원칙
-- [ ] indent(인덴트,들여쓰기) depth를 3이 넘지 않도록 구현(2까지만 허용)
+- [x] indent(인덴트,들여쓰기) depth를 3이 넘지 않도록 구현(2까지만 허용)
   - 예시) white문 안에 if문이 존재하면 들여쓰기는 2
   - 줄이는 tip : 함수,메서드 분리
 - [x] 3항 연산자 사용 지양
-- [ ] 함수가 한가지 일만 하도록 최대한 작게 만들기(단일 책임 원칙)
+- [x] 함수가 한가지 일만 하도록 최대한 작게 만들기(단일 책임 원칙)
 - [ ] Jest를 이용해 정리한 기능 목록이 정상적으로 작동하는지 테스트 코드로 확인
-- [ ] `@woowacourse/mission-utils`에서 제공하는 `Random` 및 `Console API`를 사용하여 구현
-  - [ ] `Random 값 추출`은 `Random.pickNumberInRange()`를 활용
+- [x] `@woowacourse/mission-utils`에서 제공하는 `Random` 및 `Console API`를 사용하여 구현
+  - [x] `Random 값 추출`은 `Random.pickNumberInRange()`를 활용
     - 정수 추출 : `MissionUtils.Random.pickNumberInRange(0, 9)`;
-  - [ ] `사용자의 값을 입력 및 출력`하려면 `Console.readLineAsync()`와 `Console.print()`를 활용
+  - [x] `사용자의 값을 입력 및 출력`하려면 `Console.readLineAsync()`와 `Console.print()`를 활용
 
 ## 구현해야 할 기능
 
@@ -143,13 +143,13 @@
 
 ## 확인 해야할 체크리스트
 
-- [ ] 큰 함수를 단일 역할을 수행하는 작은 함수로 분리(단일 책임 원칙)
+- [x] 큰 함수를 단일 역할을 수행하는 작은 함수로 분리(단일 책임 원칙)
 - [ ] 테스트 도구 사용하는 방법 습득
-- [ ] 공통 피드백 반영
-  - [ ] 요구사항 준수
-  - [ ] Git 명령어 숙지 (+ gitignore / package-lock.json 역할 이해)
-  - [ ] PR 후 닫지 말고 추가 커밋 진행
-  - [ ] 오류 찾을때 출력함수 대신 디버거 이용
-  - [ ] 변수명,함수명에 의도 명확히 하기
-  - [ ] 의미 없는 주석 제거
-  - [ ] code formatting
+- [x] 공통 피드백 반영
+  - [x] 요구사항 준수
+  - [x] Git 명령어 숙지 (+ gitignore / package-lock.json 역할 이해)
+  - [x] PR 후 닫지 말고 추가 커밋 진행
+  - [x] 오류 찾을때 출력함수 대신 디버거 이용
+  - [x] 변수명,함수명에 의도 명확히 하기
+  - [x] 의미 없는 주석 제거
+  - [x] code formatting
