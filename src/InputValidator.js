@@ -1,20 +1,19 @@
 export function parseCarNames(inputName) {
-  const cars = inputName
-    .split(",")
-    .map((name) => name.trim())
-    .filter((name) => name);
-  const uniqueCarNames = new Set(cars);
+  const rawCars = inputName.split(",").map((name) => name.trim());
 
-  if (cars.some((name) => name.length === 0 || name.length > 5)) {
+  if (rawCars.every((name) => name.length === 0)) {
+    throw new Error("[ERROR] 경주할 자동차는 최소 한 대 이상 유효해야 합니다.");
+  }
+
+  if (rawCars.some((name) => name.length === 0 || name.length > 5)) {
     throw new Error("[ERROR] 자동차 이름은 1자 이상, 5자 이하여야 합니다.");
   }
 
+  const cars = rawCars.filter((name) => name.length > 0);
+
+  const uniqueCarNames = new Set(cars);
   if (uniqueCarNames.size !== cars.length) {
     throw new Error("[ERROR] 자동차 이름은 중복될 수 없습니다.");
-  }
-
-  if (cars.every((name) => name.length === 0)) {
-    throw new Error("[ERROR] 유효하지 않은 자동차 이름 입력 형식입니다.");
   }
 
   return cars;
