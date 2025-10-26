@@ -1,4 +1,4 @@
-import { Console, Random } from "@woowacourse/mission-utils";
+import { Random } from "@woowacourse/mission-utils";
 import Car from "./Car.js";
 
 class RacingGame {
@@ -10,12 +10,10 @@ class RacingGame {
     this.#totalRounds = rounds;
   }
 
-  playGame() {
+  playGame(printRoundResult) {
     for (let _ = 0; _ < this.#totalRounds; _++) {
       this.#playOneRound();
-      this.#cars.forEach((car) => {
-        Console.print(car.getStatus());
-      });
+      printRoundResult(this.#cars);
     }
   }
 
