@@ -20,8 +20,16 @@ class App {
         (racingCarName) => new Car(racingCarName)
       );
 
-      MissionUtils.Console.print(racingCarNames);
-      MissionUtils.Console.print(racingCount);
+      for (let i = 0; i < racingCount; i++) {
+        for (let j = 0; j < racingCars.length; j++) {
+          racingCars[j].move();
+          MissionUtils.Console.print(
+            `${racingCars[j].getName()} : ${racingCars[j].getPosition()}`
+          );
+        }
+        MissionUtils.Console.print("\n");
+      }
+
       MissionUtils.Console.print(racingCars);
     } catch (error) {
       MissionUtils.Console.print(`[ERROR] : ${error.message}`);
