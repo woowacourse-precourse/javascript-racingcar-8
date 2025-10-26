@@ -28,7 +28,7 @@ class RaceController {
   async getValidTryCount() {
     const inputTryCount = await InputView.readTryCount();
     validateTryCount(inputTryCount);
-    return inputTryCount;
+    return Number(inputTryCount);
   }
 
   startRace(carArray, tryCount) {}

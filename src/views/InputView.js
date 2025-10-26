@@ -8,7 +8,7 @@ const InputView = {
 
   async readTryCount() {
     const input = await MissionUtils.Console.readLineAsync("");
-    return input;
+    return input.trim();
   },
 };
 

@@ -1,8 +1,22 @@
-const validateNotEmpty = (input) => {};
+import { ERROR_MESSAGES } from "../constants/index.js";
 
-const validateIsNumber = (input) => {};
+const validateNotEmpty = (input) => {
+  if (input === "") {
+    throw new Error(ERROR_MESSAGES.TRY_COUNT_EMPTY);
+  }
+};
 
-const validateNotNegative = (input) => {};
+const validateIsNumber = (input) => {
+  if (String(Number(input)) !== input) {
+    throw new Error(ERROR_MESSAGES.TRY_COUNT_NOT_NUMBER);
+  }
+};
+
+const validateNotNegative = (input) => {
+  if (Number(input) < 0) {
+    throw new Error(ERROR_MESSAGES.TRY_COUNT_NEGATIVE);
+  }
+};
 
 const validateTryCount = (input) => {
   validateNotEmpty(input);
