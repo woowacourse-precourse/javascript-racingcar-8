@@ -3,6 +3,7 @@ import { printError, printResult, printWinner } from "./io/OutputHandler.js";
 import { parseRacingInput } from "./racing/Parser.js";
 import { validationCarNames, validationTryCount } from "./racing/Validator.js";
 import { Game } from "./racing/Game.js";
+import { ERROR_MESSAGES, ERROR_PREFIX } from "./constants/error.js";
 
 class App {
   async run() {
@@ -18,7 +19,12 @@ class App {
       printResult(snapshots);
       printWinner(game.winner());
     } catch (error) {
-      printError(error);
+      let message = error?.message;
+      if (message == null || !String(message).startsWith(ERROR_PREFIX)) {
+        message = ERROR_MESSAGES.UNKNOWN;
+      }
+      printError(message);
+      throw new Error(message);
     }
   }
 }
