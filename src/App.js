@@ -26,7 +26,7 @@ class App {
 
       // 5. 최종 우승자 판별 및 출력
       const winners = RacingCar.getWinners(cars);
-      console.log(winners);
+      OutputView.printWinners(winners);
     } catch (err) {
       console.error(err);
       throw err;
