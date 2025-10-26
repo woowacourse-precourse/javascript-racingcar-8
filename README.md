@@ -128,5 +128,70 @@
    - Claude Code 마크를 커밋 메시지에 넣지 말 것
 ```
 
-### 배운점
-### 많은 시간을 투자한 부분
+### 구현 과정에서의 학습과 고민
+
+#### 1. reduce를 활용한 배열 생성 최적화
+**문제 상황**
+- createCars 구현 시 처음엔 `map + filter` 조합으로 Car 인스턴스 생성
+- map으로 인스턴스 생성 후 undefined 값을 filter로 제거하는 2단계 과정
+
+**해결**
+- reduce를 사용하여 조건에 맞는 값만 accumulator에 push
+- 빈 값은 아예 push하지 않아 한 번의 순회로 원하는 배열 생성 가능
+- 코드가 더 간결하고 성능도 향상
+
+**코드 예시**
+```javascript
+// Before: map + filter
+const cars = carNames.split(',')
+  .map((name, i) => {
+    name = name.trim();
+    if (!name) return undefined;
+    return new Car(name, i);
+  })
+  .filter(car => car !== undefined);
+
+// After: reduce
+const cars = [...new Set(carNames.split(','))].reduce((acc, name, i) => {
+  name = name.trim();
+  if (!name) return acc;
+  acc.push(new Car(name, i));
+  return acc;
+}, []);
+```
+
+#### 2. 숫자를 문자열로 변환하여 자릿수 접근
+**문제 상황**
+- moveCars 함수에서 randomRacingResult(여러 자릿수)와 각 자동차를 어떻게 매핑할지 고민
+- 처음 시도: 10의 car.number 승으로 나누고 → 몫을 4와 비교 → 나머지를 다시 10의 car.number 승으로 나누는 재귀적 방법
+- 너무 복잡하고 가독성이 떨어짐
+
+**해결**
+- randomRacingResult를 문자열로 변환
+- 문자열을 배열처럼 인덱스로 접근 가능하다는 점 활용
+- `randomRacingResult[car.number]`로 간단하게 각 자동차의 랜덤값 추출
+
+**코드 예시**
+```javascript
+// 복잡한 수학 연산 대신 문자열 인덱싱
+let randomRacingResult = MissionUtils.Random.pickNumberInRange(0, max_number).toString();
+cars.forEach(car => {
+  if (Number(randomRacingResult[car.number]) >= 4) car.score++;
+})
+```
+
+#### 3. 출력 위치에 대한 설계 고민
+**고민 포인트**
+- 어떤 함수에서 Console.print를 사용할지 책임 분리 고민
+
+**설계 결정**
+- `run()` 함수: 입력, 실행 결과 시작, 최종 우승자 출력
+  - 주석 역할을 대신하는 효과 (전체 흐름 파악 용이)
+- `moveCars()` 함수: 각 라운드의 실행 결과 출력
+  - 경기 진행의 메인 함수이므로 해당 함수 내에서 결과 출력
+  - 단일 책임 원칙: 자동차 이동 + 이동 결과 표시
+
+**결과**
+- 코드의 흐름이 직관적으로 이해됨
+- 각 함수의 책임이 명확히 분리됨
+- 테스트 시 출력 검증이 용이함
