@@ -6,12 +6,13 @@ class App {
       "경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분) \n"
     );
 
+    const cars = parseCarNames(inputName);
+
     let inputCnt = await MissionUtils.Console.readLineAsync(
       "시도할 횟수는 몇 회인가요? \n"
     );
     MissionUtils.Console.print("");
 
-    const cars = parseCarNames(inputName);
     const cnt = parseAttemptCount(inputCnt);
     const carsDistances = Array(cars.length).fill(0);
 
