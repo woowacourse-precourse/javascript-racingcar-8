@@ -1,5 +1,33 @@
+import {MissionUtils} from '@woowacourse/mission-utils';
+
 class App {
-  async run() {}
+  validateCarNames(input) {
+
+    if (input.length === 0 || /^,|,$|,,/.test(input)) {
+      throw new Error('[ERROR] 빈 값이거나 형식에 맞지 않습니다.');
+    }
+
+    const names = input.split(',').map(name => name.trim());
+
+    if (names.some(name => name.length > 5)) {
+      throw new Error('[ERROR] 자동차 이름은 5자 이하만 가능합니다.');
+    }
+
+    if (new Set(names).size !== names.length) {
+      throw new Error('[ERROR] 자동차 이름은 중복될 수 없습니다.');
+    }
+
+    return names;
+  }
+
+  async run() {
+    const carNamesInput = await MissionUtils.Console.readLineAsync(
+      '경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n'
+    );
+    
+    const carNames = this.validateCarNames(carNamesInput);
+  }
+
 }
 
 export default App;
