@@ -4,11 +4,22 @@ import { PROMPT } from '../constants/prompts.js';
 import ParsingService from '../services/ParsingService.js';
 import CarFactory from '../services/CarFactory.js';
 import InputValidator from '../services/InputValidator.js';
-import RaceEngine from '../services/RaceEngine.js';
 
 class RaceController {
   constructor(raceEngine) {
-    this.raceEngine = new RaceEngine();
+    this.raceEngine = raceEngine;
+  }
+
+  async start() {
+    try {
+      const cars = await this.getCarsFromUserInput();
+      const attempts = await this.getAttemptCountFromUserInput();
+      this.race(cars, attempts);
+      this.announceWinners(cars);
+    } catch (error) {
+      OutputView.printError(error.message);
+      throw error;
+    }
   }
 
   async getCarsFromUserInput() {
