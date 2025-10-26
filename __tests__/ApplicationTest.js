@@ -325,6 +325,97 @@ describe("경주 진행", () => {
   });
 });
 
+describe("우승자 판정", () => {
+  test("가장 높은 점수를 가진 자동차가 우승자로 선정됨", () => {
+    // given
+    const app = new App();
+    const cars = app.createCars("pobi,woni,jun");
+    cars[0].score = 5;
+    cars[1].score = 3;
+    cars[2].score = 4;
+
+    // when
+    const winner = app.findWinner(cars);
+
+    // then
+    expect(winner).toBe("pobi");
+  });
+
+  test("동점인 경우 모든 우승자가 쉼표로 구분되어 반환됨", () => {
+    // given
+    const app = new App();
+    const cars = app.createCars("pobi,woni,jun");
+    cars[0].score = 5;
+    cars[1].score = 5;
+    cars[2].score = 3;
+
+    // when
+    const winners = app.findWinner(cars);
+
+    // then
+    expect(winners).toBe("pobi, woni");
+  });
+
+  test("모든 자동차가 동점인 경우 모두 우승자로 반환됨", () => {
+    // given
+    const app = new App();
+    const cars = app.createCars("pobi,woni,jun");
+    cars[0].score = 3;
+    cars[1].score = 3;
+    cars[2].score = 3;
+
+    // when
+    const winners = app.findWinner(cars);
+
+    // then
+    expect(winners).toBe("pobi, woni, jun");
+  });
+
+  test("점수가 0인 자동차만 있어도 우승자가 선정됨", () => {
+    // given
+    const app = new App();
+    const cars = app.createCars("pobi,woni");
+    cars[0].score = 0;
+    cars[1].score = 0;
+
+    // when
+    const winners = app.findWinner(cars);
+
+    // then
+    expect(winners).toBe("pobi, woni");
+  });
+
+  test("2대 중 1대만 우승한 경우", () => {
+    // given
+    const app = new App();
+    const cars = app.createCars("pobi,woni");
+    cars[0].score = 3;
+    cars[1].score = 5;
+
+    // when
+    const winner = app.findWinner(cars);
+
+    // then
+    expect(winner).toBe("woni");
+  });
+
+  test("우승자 이름이 올바른 순서로 반환됨", () => {
+    // given
+    const app = new App();
+    const cars = app.createCars("pobi,woni,jun,chloe");
+    cars[0].score = 3;
+    cars[1].score = 5;
+    cars[2].score = 5;
+    cars[3].score = 2;
+
+    // when
+    const winners = app.findWinner(cars);
+
+    // then
+    expect(winners).toBe("woni, jun");
+  });
+});
+
 describe("자동차 경주", () => {
   test("기능 테스트", async () => {
     // given
