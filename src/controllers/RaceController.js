@@ -29,14 +29,22 @@ class RaceController {
     return this.#inputView.readString(PROMPT_MESSAGES.ATTEMPT_COUNT_INPUT);
   }
 
-  #runRace(carNames, attemptCount) {
-    const simulator = new RaceSimulator(carNames, attemptCount);
+  #printRaceProgress(simulator) {
     this.#outputView.printResultHeader();
     while (simulator.hasRemainingAttempts()) {
       const positions = simulator.executeStep();
       this.#outputView.printStepResult(positions);
     }
+  }
+
+  #printFinalResults(simulator) {
     this.#outputView.printWinners(simulator.getRaceWinners());
+  }
+
+  #runRace(carNames, attemptCount) {
+    const simulator = new RaceSimulator(carNames, attemptCount);
+    this.#printRaceProgress(simulator);
+    this.#printFinalResults(simulator);
   }
 }
 
