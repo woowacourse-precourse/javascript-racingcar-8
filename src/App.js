@@ -14,7 +14,8 @@ class App {
     MissionUtils.Console.print("\n실행 결과");
     await this.racing(cars, attemptCount);
 
-    // TODO: 결과 출력
+    const winners = this.findWinner(cars);
+    MissionUtils.Console.print(`최종 우승자 : ${winners}`);
   }
 
   async racing(cars, remain) {
@@ -22,6 +23,12 @@ class App {
       await this.moveCars(cars);
       remain--;
     }
+  }
+
+  findWinner(cars) {
+    let max = Math.max(...cars.map(car => car.score));
+    let winners = cars.filter(car => car.score === max);
+    return winners.map(car => car.name).join(', ');
   }
 
   async moveCars(cars) {
