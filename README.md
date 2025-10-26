@@ -127,7 +127,28 @@
    - 사용자가 요청하지 않은 추가 작업 금지
    - Claude Code 마크를 커밋 메시지에 넣지 말 것
 ```
+#### Changelog 생성 자동화
+커밋 히스토리를 타입별로 분리하여 2개의 changelog 파일 생성:
 
+**생성 명령어**
+```bash
+# Features changelog (feat 타입 커밋)
+git log --grep="^feat" --format="## %s%n**Date:** %ad%n**Author:** %an%n%n%b%n---" --date=short --reverse > CHANGELOG_FEATURES.md
+
+# Tests changelog (test 타입 커밋)
+git log --grep="^test" --format="## %s%n**Date:** %ad%n**Author:** %an%n%n%b%n---" --date=short --reverse > CHANGELOG_TESTS.md
+```
+
+**생성된 파일**
+- `CHANGELOG_FEATURES.md`: 기능 구현 히스토리
+- `CHANGELOG_TESTS.md`: 테스트 작성 히스토리
+
+**포함 정보**
+- 커밋 제목 (type, scope, subject)
+- 작성 날짜
+- 작성자
+- 커밋 메시지 본문 전체
+- 
 ### 구현 과정에서의 학습과 고민
 
 #### 1. reduce를 활용한 배열 생성 최적화
