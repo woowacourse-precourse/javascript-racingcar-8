@@ -42,4 +42,10 @@ describe("isValidRacingCount()", () => {
   test("0 입력 시 오류", () => {
     expect(() => isValidRacingCount("0")).toThrow("정확한 숫자를 입력해주세요");
   });
+
+  test("음수 입력 시 오류", () => {
+    expect(() => isValidRacingCount("-1")).toThrow(
+      "정확한 숫자를 입력해주세요"
+    );
+  });
 });
