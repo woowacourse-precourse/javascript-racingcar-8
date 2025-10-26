@@ -12,4 +12,6 @@ export function ValidateCarNames(cars) {
 export function ValidateCount(gameCount) {
   if (isNaN(gameCount) || gameCount.trim() === '')
     throw new Error(ERROR_MESSAGES.INVALID_GAMECOUNT);
+  if (Number(gameCount) <= 0)
+    throw new Error(ERROR_MESSAGES.COUNT_MUST_BE_POSITIVE);
 }
