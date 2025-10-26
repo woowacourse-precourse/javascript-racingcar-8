@@ -5,6 +5,7 @@ import Validator from './utils/Validator.js';
 import MoveDecider from './utils/MoveDecider.js';
 import RacingGame from './service/RacingGame.js';
 import WinnerDecider from './utils/WinnerDecider.js';
+import OutputView from './view/OutputView.js';
 
 class App {
   async run() {
@@ -23,23 +24,16 @@ class App {
       Validator.validateAttemptCount(attemptCount);
 
       const cars = carNames.map((name) => new Car(name));
-
-      MissionUtils.Console.print('\n실행 결과');
       const game = new RacingGame(cars, new MoveDecider());
 
+      OutputView.printRaceHeader();
+
       game.play(attemptCount, {
-        renderRound: (cars) => {
-          cars.forEach((car) => {
-            MissionUtils.Console.print(
-              `${car.getName()} : ${'-'.repeat(car.getPosition())}`,
-            );
-          });
-          MissionUtils.Console.print('');
-        },
+        renderRound: OutputView.renderRound,
       });
 
       const winners = WinnerDecider.getWinners(cars);
-      MissionUtils.Console.print(`최종 우승자 : ${winners.join(', ')}`);
+      OutputView.printWinners(winners);
     } catch (error) {
       MissionUtils.Console.print(error.message);
     }
