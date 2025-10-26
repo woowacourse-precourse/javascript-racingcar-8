@@ -52,6 +52,21 @@ class App {
     MissionUtils.Console.print('');
   }
 
+  findMaxPosition(cars) {
+    return Math.max(...cars.map(car => car.getPosition()));
+  }
+
+  findWinners(cars) {
+    const maxPosition = this.findMaxPosition(cars);
+    return cars.filter(car => car.getPosition() === maxPosition);
+  }
+
+  printWinners(cars) {
+    const winners = this.findWinners(cars);
+    const winnerNames = winners.map(car => car.getName()).join(', ');
+    MissionUtils.Console.print(`최종 우승자 : ${winnerNames}`);
+  }
+
   async run() {
     const carNamesInput = await MissionUtils.Console.readLineAsync(
       '경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n'
@@ -72,6 +87,8 @@ class App {
       this.playRound(cars);
       this.printRoundResult(cars);
     }
+
+    this.printWinners(cars);
   }
 
 }
