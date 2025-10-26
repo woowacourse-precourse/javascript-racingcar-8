@@ -1,6 +1,6 @@
-import RacingStore from "./Model/RacingStore.js";
-import RacingController from "./Servieces/RacingController.js";
-import Prompt from "./Ui/prompt.js";
+import RacingStore from "./Model/RacingStore.js"
+import Prompt from "./Ui/prompt.js"
+import RacingValidator from "./Validator/RacingValidator.js"
 
 class App {
   async run() {
@@ -9,11 +9,11 @@ class App {
     const carNames = await prompt.inputName()
     const times = await prompt.inputTime()
 
-    const controller = new RacingController(carNames, times)
+    const validator = new RacingValidator(carNames)
     const racing = new RacingStore(carNames, times)
     
     // 검증
-    controller.run()
+    validator.run()
 
     racing.makeDashboard()
 
@@ -29,4 +29,4 @@ class App {
   }
 }
 
-export default App;
+export default App
