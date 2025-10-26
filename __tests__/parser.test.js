@@ -12,4 +12,11 @@ describe("racingCarInputParser()", () => {
     const result = racingCarInputParser(input);
     expect(result).toEqual(["pobi", "woni", "jun"]);
   });
+
+  test("이름이 없으면 예외처리 하는가", () => {
+    const input = "pobi,,jun";
+    expect(() => racingCarInputParser(input)).toThrow(
+      "자동차 이름을 작성해주세요"
+    );
+  });
 });
