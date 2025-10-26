@@ -42,7 +42,7 @@ describe('Car', () => {
     });
   });
 
-  describe('getDistance 메서드', () => {
+  describe('getPosition 메서드', () => {
     test('자동차의 현재 위치를 반환한다', () => {
       // Arrange
       const car = new Car('pobi');
