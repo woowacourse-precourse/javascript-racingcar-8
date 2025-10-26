@@ -1,3 +1,5 @@
+import ErrorMessages from '../constant/Error.js';
+
 export default class InputParser {
   static parseCarNames(input) {
     return input
@@ -9,7 +11,7 @@ export default class InputParser {
   static parseAttemptCount(input) {
     const count = Number(input);
     if (Number.isNaN(count)) {
-      throw new Error('[ERROR] 시도 횟수는 숫자여야 합니다.');
+      throw new Error(ErrorMessages.NOT_A_NUMBER);
     }
     return count;
   }

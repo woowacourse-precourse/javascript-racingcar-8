@@ -6,4 +6,5 @@ export default {
   MIN_ONE_CAR_NAME_REQUIRED:
     '[ERROR] 최소 한 개 이상의 자동차 이름이 필요합니다.',
   DUPLICATE_CAR_NAME: '[ERROR] 자동차 이름은 중복될 수 없습니다.',
+  NOT_A_NUMBER: '[ERROR] 시도 횟수는 숫자여야 합니다.',
 };
