@@ -68,7 +68,7 @@ class App {
   }
 
   async run() {
-    const carNames = await this.inputName();
+    const carNames = await this.input();
 
     const racingRound = await this.inputRaceRound();
 
