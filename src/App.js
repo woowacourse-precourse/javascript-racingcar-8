@@ -1,5 +1,7 @@
 import { MissionUtils } from '@woowacourse/mission-utils';
 
+import Car from './models/Car.js';
+import playGame from './playGame.js';
 import checkCarName from './utils/checkCarName.js';
 import checkParsedAttemptsInput from './utils/checkParsedAttemptsInput.js';
 
@@ -18,6 +20,13 @@ class App {
     const parsedAttemptsInput = Number(attemptsInput);
 
     checkParsedAttemptsInput(parsedAttemptsInput);
+
+    const cars = [];
+    for (const carName of carNameArray) {
+      cars.push(new Car(carName));
+    }
+
+    playGame(cars, parsedAttemptsInput);
   }
 }
 
