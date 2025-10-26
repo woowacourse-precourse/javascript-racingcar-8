@@ -23,8 +23,8 @@ class App {
 
   async #getRounds() {
     const input = await InputView.readRounds();
-    InputValidator.validateRounds(input);
-    return input;
+    const parsed = InputParser.parseRound(input);
+    return InputValidator.validateRounds(parsed);
   }
 }
 
