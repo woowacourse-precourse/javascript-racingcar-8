@@ -22,4 +22,11 @@ export class Game {
   constructor(names) {
     this.cars = names.map((n) => new Car(n));
   }
+
+  playOneTurn() {
+    for (const car of this.cars) {
+      applyTurn(car);
+    }
+    return this.cars.map((c) => `${c.name} : ${c.toBar()}`);
+  }
 }
