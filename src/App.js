@@ -13,6 +13,8 @@ class App {
         "시도할 횟수는 몇 회인가요?\n"
       );
 
+      MissionUtils.Console.print("");
+
       const racingCarNames = racingCarInputParser(racingCarInput);
       const racingCount = isValidRacingCount(racingCountInput);
 
@@ -21,13 +23,14 @@ class App {
       );
 
       for (let i = 0; i < racingCount; i++) {
-        for (let j = 0; j < racingCars.length; j++) {
-          racingCars[j].move();
+        racingCars.forEach((racingCar) => {
+          racingCar.move();
+          const positionMark = "-".repeat(racingCar.getPosition());
           MissionUtils.Console.print(
-            `${racingCars[j].getName()} : ${racingCars[j].getPosition()}`
+            `${racingCar.getName()} : ${positionMark}`
           );
-        }
-        MissionUtils.Console.print("\n");
+        });
+        MissionUtils.Console.print("");
       }
 
       MissionUtils.Console.print(racingCars);
