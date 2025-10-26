@@ -1,8 +1,9 @@
 import ERROR from "../Constants/Error"
 
-class RacingValidator {
-    constructor(names) {
+class PromptValidator {
+    constructor(names, times) {
         this.names = names
+        this.times = times
     }
 
     overLength(car) {
@@ -14,9 +15,14 @@ class RacingValidator {
         for (const car of carArr) this.overLength(car)
     }
 
+    checkTime() {
+        if (isNaN(this.times) || this.times <= 0) throw new Error(ERROR.NOT_NUMBER_TIME)
+    }
+
     run() {
         this.checkName(this.names)
+        this.checkTime()
     }
 }
 
-export default RacingValidator
+export default PromptValidator

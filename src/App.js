@@ -1,6 +1,6 @@
 import RacingStore from "./Model/RacingStore.js"
 import Prompt from "./Ui/prompt.js"
-import RacingValidator from "./Validator/RacingValidator.js"
+import PromptValidator from "./Validator/PromptValidator.js"
 
 class App {
   async run() {
@@ -9,11 +9,11 @@ class App {
     const carNames = await prompt.inputName()
     const times = await prompt.inputTime()
 
-    const validator = new RacingValidator(carNames)
+    const promptValidator = new PromptValidator(carNames, times)
     const racing = new RacingStore(carNames, times)
     
     // 검증
-    validator.run()
+    promptValidator.run()
 
     racing.makeDashboard()
 
