@@ -1,5 +1,9 @@
+import RaceController from './Controller/RaceController.js';
+
 class App {
-  async run() {}
+  async run() {
+    await RaceController.playRace();
+  }
 }
 
 export default App;
