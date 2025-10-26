@@ -38,4 +38,8 @@ describe("isValidRacingCount()", () => {
   test("정수 값 정상 통과", () => {
     expect(isValidRacingCount(5)).toBe(5);
   });
+
+  test("0 입력 시 오류", () => {
+    expect(() => isValidRacingCount("0")).toThrow("정확한 숫자를 입력해주세요");
+  });
 });
