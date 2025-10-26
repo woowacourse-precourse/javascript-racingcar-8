@@ -198,6 +198,133 @@ describe("입력 처리", () => {
   });
 });
 
+describe("경주 진행", () => {
+  test("랜덤값이 4 이상이면 자동차가 전진함", async () => {
+    // given
+    const app = new App();
+    const cars = app.createCars("pobi,woni");
+    mockRandoms([45]); // 두 자리 숫자: 4와 5
+
+    // when
+    await app.moveCars(cars);
+
+    // then
+    expect(cars[0].score).toBe(1);
+    expect(cars[1].score).toBe(1);
+  });
+
+  test("랜덤값이 4 미만이면 자동차가 전진하지 않음", async () => {
+    // given
+    const app = new App();
+    const cars = app.createCars("pobi,woni");
+    mockRandoms([32]); // 두 자리 숫자: 3과 2
+
+    // when
+    await app.moveCars(cars);
+
+    // then
+    expect(cars[0].score).toBe(0);
+    expect(cars[1].score).toBe(0);
+  });
+
+  test("랜덤값 4는 전진함 (경계값)", async () => {
+    // given
+    const app = new App();
+    const cars = app.createCars("pobi,woni");
+    mockRandoms([43]); // 두 자리: 4와 3
+
+    // when
+    await app.moveCars(cars);
+
+    // then
+    expect(cars[0].score).toBe(1);
+  });
+
+  test("랜덤값 3은 전진하지 않음 (경계값)", async () => {
+    // given
+    const app = new App();
+    const cars = app.createCars("pobi,woni");
+    mockRandoms([34]); // 두 자리: 3과 4
+
+    // when
+    await app.moveCars(cars);
+
+    // then
+    expect(cars[0].score).toBe(0);
+  });
+
+  test("moveCars 실행 시 각 자동차의 진행 상황이 출력됨", async () => {
+    // given
+    const app = new App();
+    const cars = app.createCars("pobi,woni");
+    mockRandoms([45]); // 두 자리: 4와 5
+    const logSpy = getLogSpy();
+
+    // when
+    await app.moveCars(cars);
+
+    // then
+    expect(logSpy).toHaveBeenCalledWith(expect.stringContaining("pobi : -"));
+    expect(logSpy).toHaveBeenCalledWith(expect.stringContaining("woni : -"));
+  });
+
+  test("racing 메서드는 지정된 횟수만큼 경주를 진행함", async () => {
+    // given
+    const app = new App();
+    const cars = app.createCars("pobi,woni");
+    mockRandoms([45, 67, 89]); // 3번의 경주
+
+    // when
+    await app.racing(cars, 3);
+
+    // then
+    expect(cars[0].score).toBe(3);
+    expect(cars[1].score).toBe(3);
+  });
+
+  test("여러 라운드 동안 각 자동차의 점수가 누적됨", async () => {
+    // given
+    const app = new App();
+    const cars = app.createCars("pobi,woni");
+    mockRandoms([43, 25, 61]); // 3번의 경주
+
+    // when
+    await app.racing(cars, 3);
+
+    // then
+    expect(cars[0].score).toBe(2); // 4(전진), 2(정지), 6(전진)
+    expect(cars[1].score).toBe(1); // 3(정지), 5(전진), 1(정지)
+  });
+
+  test("3대의 자동차가 독립적으로 전진함", async () => {
+    // given
+    const app = new App();
+    const cars = app.createCars("pobi,woni,jun");
+    mockRandoms([435]); // 세 자리: 4, 3, 5
+
+    // when
+    await app.moveCars(cars);
+
+    // then
+    expect(cars[0].score).toBe(1); // 4 전진
+    expect(cars[1].score).toBe(0); // 3 정지
+    expect(cars[2].score).toBe(1); // 5 전진
+  });
+
+  test("자동차가 한 번에 최대 1칸만 전진함", async () => {
+    // given
+    const app = new App();
+    const cars = app.createCars("pobi,woni");
+    mockRandoms([93]); // 두 자리: 9와 3
+
+    // when
+    await app.moveCars(cars);
+
+    // then
+    expect(cars[0].score).toBe(1);
+  });
+});
+
 describe("자동차 경주", () => {
   test("기능 테스트", async () => {
     // given
