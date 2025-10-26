@@ -34,11 +34,8 @@ class RaceController {
 
   startRace(carArray, tryCount) {
     OutputView.printRaceResultTitle();
-    for (let i = 0; i < tryCount; i++) {
-      this.playRound(carArray);
-      OutputView.printRaceResult(carArray);
-      OutputView.printEmptyLine();
-    }
+    this.executeRace(carArray, tryCount);
+    OutputView.printWinners(this.getWinnerList(carArray));
   }
 
   playRound(carArray) {
@@ -46,6 +43,19 @@ class RaceController {
       carArray.getCarArray().length
     );
     carArray.moveCarArray(randomNumberArray);
+  }
+
+  executeRace(carArray, tryCount) {
+    for (let i = 0; i < tryCount; i++) {
+      this.playRound(carArray);
+      OutputView.printRaceResult(carArray);
+      OutputView.printEmptyLine();
+    }
+  }
+
+  getWinnerList(carArray) {
+    const winnerArray = carArray.findWinners();
+    return winnerArray.map((car) => car.getName()).join(", ");
   }
 }
 

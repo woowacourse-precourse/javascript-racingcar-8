@@ -25,8 +25,8 @@ const OutputView = {
     });
   },
 
-  printWinners() {
-    MissionUtils.Console.print("");
+  printWinners(winnerList) {
+    MissionUtils.Console.print(INTRO_MESSAGES.FINAL_WINNER + winnerList);
   },
 
   printError(errorMessage) {
