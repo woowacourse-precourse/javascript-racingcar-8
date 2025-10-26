@@ -221,7 +221,7 @@ describe("자동차 경주 - 단위 테스트", () => {
       },
     ])(`$desc: $winner`, async ({ names, randoms, winner }) => {
       const logSpy = await runApp([names, "1"], randoms);
-      expectLogContains(logSpy, `최종 우승자 : $winner`);
+      expectLogContains(logSpy, `최종 우승자 : ${winner}`);
     });
 
     test("모두 정지 시 공동 우승", async () => {
@@ -241,8 +241,8 @@ describe("자동차 경주 - 단위 테스트", () => {
   // 우승자 출력 형식 테스트
   describe("우승자 출력 형식", () => {
     test("단독 우승자는 이름만 출력", async () => {
-      const logSpy = await runApp(["winner", "1"], [4]);
-      expectLogContains(logSpy, "최종 우승자 : winner");
+      const logSpy = await runApp(["win", "1"], [4]);
+      expectLogContains(logSpy, "최종 우승자 : win");
     });
 
     test("공동 우승자는 쉼표로 구분", async () => {
