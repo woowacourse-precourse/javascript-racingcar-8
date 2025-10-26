@@ -23,7 +23,7 @@ class App {
 
   async #getRounds() {
     const input = await InputView.readRounds();
-    // TODO 검증 함수 호출 추가
+    InputValidator.validateRounds(input);
     return input;
   }
 }

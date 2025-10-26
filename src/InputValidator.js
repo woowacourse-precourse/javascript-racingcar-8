@@ -13,6 +13,11 @@ class InputValidator {
     }
     return nameList;
   }
+
+  static validateRounds(round) {
+    if (Number.isNaN(round)) throw new Error("[ERROR] 시도 횟수는 숫자여야 합니다.");
+    if (round < 1 || !Number.isInteger(round)) throw new Error("[ERROR] 시도 횟수는 양수여야 합니다.");
+  }
 }
 
 export default InputValidator;
