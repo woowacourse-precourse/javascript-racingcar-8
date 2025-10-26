@@ -1,6 +1,6 @@
-import CarArray from "../models/CarArray";
-import { validateCarNameArray, validateTryCount } from "../validators";
-import { InputView, OutputView } from "../views";
+import CarArray from "../models/CarArray.js";
+import { validateCarNameArray, validateTryCount } from "../validators/index.js";
+import { InputView, OutputView } from "../views/index.js";
 
 class RaceController {
   async run() {

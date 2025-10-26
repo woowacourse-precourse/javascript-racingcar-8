@@ -1,2 +1,2 @@
-export { default as validateCarNameArray } from "./carNameValidator";
-export { default as validateTryCount } from "./tryCountValidator";
+export { validateCarNameArray } from "./carNameValidator.js";
+export { validateTryCount } from "./tryCountValidator.js";

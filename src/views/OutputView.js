@@ -1,8 +1,9 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
+import { INTRO_MESSAGES } from "../constants/index.js";
 
 const OutputView = {
   printInputCarArrayPrompt() {
-    MissionUtils.Console.print("");
+    MissionUtils.Console.print(INTRO_MESSAGES.INPUT_CAR_NAME_ARRAY);
   },
 
   printInputTryCountPrompt() {

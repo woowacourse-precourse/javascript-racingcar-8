@@ -10,4 +10,4 @@ const validateTryCount = (input) => {
   validateNotNegative(input);
 };
 
-export default validateTryCount;
+export { validateTryCount };

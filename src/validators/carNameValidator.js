@@ -7,4 +7,4 @@ const validateCarNameArray = (input) => {
   validateLength(input);
 };
 
-export default validateCarNameArray;
+export { validateCarNameArray };
