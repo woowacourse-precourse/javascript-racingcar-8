@@ -1,7 +1,7 @@
 import { ACTION } from "./constants/movement.constants.js";
 import WinnerCalculator from "./utils/WinnerCalculator.js";
 
-class GameRecord {
+class RaceRecord {
   #record;
   constructor(cars) {
     this.#record = cars.map((car) => {
@@ -31,4 +31,4 @@ class GameRecord {
   }
 }
 
-export default GameRecord;
+export default RaceRecord;

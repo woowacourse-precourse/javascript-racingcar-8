@@ -19,6 +19,7 @@
 
 ## 필요한 클래스
 
-- GameController : 전체 게임을 관장
-- GameRecord : 게임의 기록을 저장
+- RaceController : 전체 경주 관련 진행 프로세스를 관장
+- RaceExecutor : 실제 한 라운드의 경주 진행 로직을 담당
+- RaceRecord : 경주의 기록을 저장
 - Car : 자동차의 이름 및 인덱스, 그리고 해당 회차에서의 랜덤값을 저장

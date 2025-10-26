@@ -1,7 +1,7 @@
 import RandomNumberPicker from "./utils/RandomNumberPicker.js";
 import { ACTION } from "./constants/movement.constants.js";
 
-class GameExecutor {
+class RaceExecutor {
   execute(participants) {
     const randomNumberPicker = new RandomNumberPicker();
     Array.from({ length: participants.length }).forEach((_, index) => {
@@ -13,4 +13,4 @@ class GameExecutor {
   }
 }
 
-export default GameExecutor;
+export default RaceExecutor;

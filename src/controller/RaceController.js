@@ -1,11 +1,11 @@
 import InputReader from "../view/InputReader.js";
-import GameRecord from "./GameRecord.js";
+import GameRecord from "./RaceRecord.js";
 import CarsNameParser from "./utils/CarsNameParser.js";
 import Car from "../model/Car.js";
-import GameExecutor from "./GameExecutor.js";
+import GameExecutor from "./RaceExecutor.js";
 import OutputViewer from "../view/OutputViewer.js";
 
-class GameController {
+class RaceController {
   #cars = [];
   #gameNumber;
   #gameRecord;
@@ -42,4 +42,4 @@ class GameController {
   }
 }
 
-export default GameController;
+export default RaceController;
