@@ -15,8 +15,37 @@ class App {
     const carMap = new Map();
     for (const carName of cars) carMap.set(carName, 0);
 
-    for (let i = 0; i < n; i++) this.runOneRace(carMap);
-    
+    Console.print("\n실행 결과");
+    for (let i = 0; i < n; i++) {
+      this.runOneRace(carMap);
+      this.printResult(carMap);
+    }
+
+    const winners = this.findWinners(carMap);
+    Console.print(`최종 우승자 : ${winners.join(", ")}`);
+  }
+
+  findWinners(carMap) {
+    const maxCnt = Math.max(...carMap.values());
+    const winners = [];
+    carMap.forEach((cnt, carName)=> {
+      if (cnt === maxCnt) winners.push(carName);
+    });
+    return winners;
+  }
+
+  createDash(cnt) {
+    let temp = "";
+    for (let i = 0; i < cnt; i++) temp += "-";
+    return temp;
+  }
+
+  printResult(carMap) {
+    carMap.forEach((cnt, carName) => {
+      let dash = this.createDash(cnt);
+      Console.print(`${carName} : ${dash}`);
+    });
+    Console.print("");
   }
 
   runOneRace(carMap) {
