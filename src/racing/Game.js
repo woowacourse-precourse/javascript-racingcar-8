@@ -37,4 +37,9 @@ export class Game {
     }
     return snapshots;
   }
+
+  winner() {
+    const max = Math.max(...this.cars.map((c) => c.pos));
+    return this.cars.filter((c) => c.pos === max).map((c) => c.name);
+  }
 }
