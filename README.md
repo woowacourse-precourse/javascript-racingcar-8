@@ -108,7 +108,7 @@
   - 줄이는 tip : 함수,메서드 분리
 - [x] 3항 연산자 사용 지양
 - [x] 함수가 한가지 일만 하도록 최대한 작게 만들기(단일 책임 원칙)
-- [ ] Jest를 이용해 정리한 기능 목록이 정상적으로 작동하는지 테스트 코드로 확인
+- [x] Jest를 이용해 정리한 기능 목록이 정상적으로 작동하는지 테스트 코드로 확인
 - [x] `@woowacourse/mission-utils`에서 제공하는 `Random` 및 `Console API`를 사용하여 구현
   - [x] `Random 값 추출`은 `Random.pickNumberInRange()`를 활용
     - 정수 추출 : `MissionUtils.Random.pickNumberInRange(0, 9)`;
