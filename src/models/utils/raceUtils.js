@@ -1,6 +1,7 @@
 import { Random } from '@woowacourse/mission-utils';
 import Car from '../../domains/Car.js';
 import { validateNameDuplication } from '../../utils/validators.js';
+import RACE_CONFIG from '../../constants/raceConfig.js';
 
 export const createCars = (carNames) => {
   const carNameList = carNames.split(',').map((name) => name.trim());
@@ -9,12 +10,11 @@ export const createCars = (carNames) => {
 };
 
 export const runOneStep = (cars) => {
-  const MOVE_THRESHOLD = 4;
-  const MIN_RANDOM_VALUE = 0;
-  const MAX_RANDOM_VALUE = 9;
-
   cars.forEach((car) => {
-    if (Random.pickNumberInRange(MIN_RANDOM_VALUE, MAX_RANDOM_VALUE) >= MOVE_THRESHOLD) {
+    if (
+      Random.pickNumberInRange(RACE_CONFIG.MIN_RANDOM_VALUE, RACE_CONFIG.MAX_RANDOM_VALUE) >=
+      RACE_CONFIG.MOVE_THRESHOLD
+    ) {
       car.move();
     }
   });

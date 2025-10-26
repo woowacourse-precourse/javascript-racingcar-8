@@ -1,9 +1,8 @@
 import ERROR_MESSAGES from '../constants/errorMessages.js';
+import RACE_CONFIG from '../constants/raceConfig.js';
 
 export function validateNameLength(carName) {
-  const MAX_CAR_NAME_LENGTH = 5;
-
-  if (carName.length > MAX_CAR_NAME_LENGTH) {
+  if (carName.length > RACE_CONFIG.MAX_CAR_NAME_LENGTH) {
     throw new Error(ERROR_MESSAGES.NAME_TOO_LONG);
   }
   if (carName.length === 0) {
