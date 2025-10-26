@@ -25,6 +25,11 @@ class RacingGame {
       car.attemptMove(randomValue);
     }
   }
+
+  getWinners() {
+    const maxPosition = Math.max(...this.#cars.map((car) => car.getDashCount()));
+    return this.#cars.filter((car) => car.getDashCount() === maxPosition).map((car) => car.getCarName());
+  }
 }
 
 export default RacingGame;

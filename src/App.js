@@ -16,6 +16,8 @@ class App {
     Console.print(parsedCarNameList);
     const game = new RacingGame(parsedCarNameList, rounds);
     game.playGame();
+    const winner = game.getWinners();
+    Console.print(`최종 우승자 : ${winner}`);
   }
   async #getCarNames() {
     const input = await this.#inputView.readCarNames();
