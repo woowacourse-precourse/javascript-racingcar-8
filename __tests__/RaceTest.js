@@ -1,4 +1,4 @@
-import Race from "../src/Race.js";
+import Race from "../src/models/Race.js";
 
 const makeRandomFn = (sequence) => {
   const queue = [...sequence];

@@ -2,14 +2,14 @@ import {
   INPUT_MESSAGES,
   CAR_NAME_DELIMITER,
   CAR_NAME_MAX_LENGTH,
-} from "./constants.js";
-import { input } from "./utils.js";
+} from "../constants";
+import { input } from "../utils";
 import {
   validateEmptyValue,
   validateMaxLength,
   validatePositiveInteger,
   validateNumber,
-} from "./validation.js";
+} from "../utils/validation.js";
 
 export const getCarNames = async () => {
   const namesInput = await input(INPUT_MESSAGES.NAMES);

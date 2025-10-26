@@ -1,4 +1,4 @@
-import Car from "../src/Car.js";
+import Car from "../src/models/Car.js";
 
 describe("Car 클래스 테스트", () => {
   test("자동차 객체가 주어진 이름으로 생성된다. (초기 distance = 0)", () => {

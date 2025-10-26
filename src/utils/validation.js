@@ -1,4 +1,4 @@
-import { ERROR_MESSAGES, ERROR_PREFIX } from "./constants.js";
+import { ERROR_MESSAGES, ERROR_PREFIX } from "../constants";
 
 export const validateEmptyValue = (value) => {
   if (value.trim() === "")

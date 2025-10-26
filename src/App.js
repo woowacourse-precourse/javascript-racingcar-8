@@ -1,11 +1,11 @@
-import Race from "./Race.js";
-import { output, getRandomValue } from "./utils.js";
+import { OUTPUT_MESSAGES } from "./constants";
+import { output, getRandomValue } from "./utils";
+import Race from "./models/Race.js";
 import {
   getCarNames,
   getTryCount,
   extractUniqueCarNames,
-} from "./raceService.js";
-import { OUTPUT_MESSAGES } from "./constants.js";
+} from "./services/raceService.js";
 
 class App {
   async run() {

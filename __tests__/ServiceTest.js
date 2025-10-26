@@ -1,5 +1,5 @@
-import { extractUniqueCarNames } from "../src/raceService.js";
-import { getRandomValue } from "../src/utils.js";
+import { extractUniqueCarNames } from "../src/services/raceService.js";
+import { getRandomValue } from "../src/utils";
 
 /**
  * 자동차 이름 문자열 파싱 테스트

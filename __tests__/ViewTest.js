@@ -1,12 +1,12 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
-import { input, output } from "../src/utils.js";
+import { input, output } from "../src/utils";
 import {
   validateEmptyValue,
   validateMaxLength,
   validatePositiveInteger,
   validateNumber,
-} from "../src/validation.js";
-import { getCarNames, getTryCount } from "../src/raceService.js";
+} from "../src/utils/validation.js";
+import { getCarNames, getTryCount } from "../src/services/raceService.js";
 
 const mockQuestions = (inputs) => {
   MissionUtils.Console.readLineAsync = jest.fn();
