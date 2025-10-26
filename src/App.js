@@ -1,4 +1,5 @@
 import InputView from './view/InputView.js';
+import Car from './model/Car.js';
 
 class App {
   async run() {
@@ -6,6 +7,8 @@ class App {
 
     const cars = await input.inputString();
     const gameCount = await input.inputCount();
+
+    const carList = cars.map((car) => new Car(car, 0));
   }
 }
 
