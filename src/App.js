@@ -38,5 +38,15 @@ export class App {
     }
     return PARSED_INPUT;
   }
+  validateNameDuplicate(valiedInput) {
+    let inputCheck = new Set();
+    for (let value of valiedInput) {
+      if (inputCheck.has(value)) {
+        throw new Error(`[ERROR] 이름이 중복되었습니다.`);
+      }
+      inputCheck.add(value);
+    }
+    return valiedInput;
+  }
 }
 export default App;

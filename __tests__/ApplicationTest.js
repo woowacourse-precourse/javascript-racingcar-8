@@ -47,6 +47,14 @@ test("입력값 정규식 테스트", () => {
   expect(() => app.vaildateNamePattern(ERROR_INPUT)).toThrow("[ERROR]");
 });
 
+test("입력값 중복 테스트", () => {
+  const app = new App();
+  //given
+  const DUPLICATE_NAME = ["cat", "dog", "cat"];
+  //then
+  expect(() => app.validateNameDuplicate(DUPLICATE_NAME)).toThrow("[ERROR]");
+});
+
 describe("자동차 경주", () => {
   test("기능 테스트", async () => {
     // given
