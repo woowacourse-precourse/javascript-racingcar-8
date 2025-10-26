@@ -54,4 +54,14 @@ describe("isValidRacingCount()", () => {
       "정확한 숫자를 입력해주세요"
     );
   });
+
+  test("문자열 입력 시 오류(abc)", () => {
+    expect(() => isValidRacingCount("abc")).toThrow(
+      "정확한 숫자를 입력해주세요"
+    );
+  });
+
+  test("문자 입력 시 오류(a)", () => {
+    expect(() => isValidRacingCount("a")).toThrow("정확한 숫자를 입력해주세요");
+  });
 });
