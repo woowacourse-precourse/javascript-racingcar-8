@@ -8,11 +8,9 @@ describe('Car', () => {
     expect(car.getPosition()).toBe(1);
   });
 
-  test('자동차 이름이 비어 있으면 예외 발생', () => {
-    expect(() => new Car('')).toThrow(ErrorMessages.EMPTY_CAR_NAME);
+  test('자동차는 초기 위치 0을 가져야 한다', () => {
+    const car = new Car('woni');
+    expect(car.getPosition()).toBe(0);
   });
 
-  test('자동차 이름이 5자를 초과하면 예외 발생', () => {
-    expect(() => new Car('foobar')).toThrow(ErrorMessages.LONG_CAR_NAME);
-  });
 });

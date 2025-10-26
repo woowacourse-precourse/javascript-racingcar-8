@@ -9,6 +9,14 @@ export default class Validator {
     if (uniqueNames.size !== names.length) {
       throw new Error(ErrorMessages.DUPLICATE_CAR_NAME);
     }
+    names.forEach((name) => {
+      if (!name || name.trim().length === 0) {
+        throw new Error(ErrorMessages.EMPTY_CAR_NAME);
+      }
+      if (name.length > 5) {
+        throw new Error(ErrorMessages.LONG_CAR_NAME);
+      }
+    });
   }
 
   static validateAttemptCount(count) {
