@@ -20,6 +20,13 @@ class App {
     return carNames;
   }
 
+  async inputRaceRound() {
+    const userInput = await MissionUtils.Console.readLineAsync(
+      MESSAGE.inputRound
+    );
+    return userInput;
+  }
+
   async run() {}
 }
 
