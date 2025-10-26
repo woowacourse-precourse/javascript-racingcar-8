@@ -2,6 +2,10 @@ import { MissionUtils } from "@woowacourse/mission-utils";
 import { INTRO_MESSAGES } from "../constants/index.js";
 
 const OutputView = {
+  printEmptyLine() {
+    MissionUtils.Console.print("\n");
+  },
+
   printInputCarArrayPrompt() {
     MissionUtils.Console.print(INTRO_MESSAGES.INPUT_CAR_NAME_ARRAY);
   },
@@ -14,8 +18,11 @@ const OutputView = {
     MissionUtils.Console.print(INTRO_MESSAGES.RACE_RESULT_TITLE);
   },
 
-  printRaceResult() {
-    MissionUtils.Console.print("");
+  printRaceResult(carArray) {
+    carArray.getCarArray().forEach((car) => {
+      const dashCount = "-".repeat(car.getDashCount());
+      MissionUtils.Console.print(`${car.getName()} : ${dashCount}`);
+    });
   },
 
   printWinners() {

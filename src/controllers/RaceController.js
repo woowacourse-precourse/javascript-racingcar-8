@@ -36,6 +36,8 @@ class RaceController {
     OutputView.printRaceResultTitle();
     for (let i = 0; i < tryCount; i++) {
       this.playRound(carArray);
+      OutputView.printRaceResult(carArray);
+      OutputView.printEmptyLine();
     }
   }
 
