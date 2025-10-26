@@ -44,6 +44,14 @@ class App {
     cars.forEach(car => car.attemptMove());
   }
 
+  printRoundResult(cars) {
+    cars.forEach(car => {
+      const position = '-'.repeat(car.getPosition());
+      MissionUtils.Console.print(`${car.getName()} : ${position}`);
+    });
+    MissionUtils.Console.print('');
+  }
+
   async run() {
     const carNamesInput = await MissionUtils.Console.readLineAsync(
       '경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n'
@@ -62,6 +70,7 @@ class App {
     MissionUtils.Console.print('\n실행 결과');
     for (let i = 0; i < attempts; i++) {
       this.playRound(cars);
+      this.printRoundResult(cars);
     }
   }
 
