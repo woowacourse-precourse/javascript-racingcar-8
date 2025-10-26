@@ -64,4 +64,8 @@ describe("isValidRacingCount()", () => {
   test("문자 입력 시 오류(a)", () => {
     expect(() => isValidRacingCount("a")).toThrow("정확한 숫자를 입력해주세요");
   });
+
+  test("빈 문자 입력 시 오류", () => {
+    expect(() => isValidRacingCount("")).toThrow("정확한 숫자를 입력해주세요");
+  });
 });
