@@ -1,7 +1,7 @@
 import { Console, Random } from '@woowacourse/mission-utils';
 
 class App {
-  static cars = {};
+  cars = {};
 
   async run() {
     const carNamesInput = await Console.readLineAsync(
@@ -16,7 +16,7 @@ class App {
   }
 
   initCars(carNames) {
-    carNames.forEach((name) => (App.cars[name] = ''));
+    carNames.forEach((name) => (this.cars[name] = ''));
   }
 
   generateRandomNumbersForCars(carNames) {
@@ -35,21 +35,21 @@ class App {
 
   moveCars(calculatedCars) {
     calculatedCars.map(({ name, canMove }) => {
-      if (canMove) App.cars[name] += '-';
+      if (canMove) this.cars[name] += '-';
     });
   }
 
   printCars() {
-    Object.entries(App.cars).forEach(([name, position]) => {
-      Console.print(`${name} :${position}`);
+    Object.entries(this.cars).forEach(([name, position]) => {
+      Console.print(`${name} : ${position}`);
     });
   }
 
   calculateWinner() {
     const maxDistance = Math.max(
-      ...Object.values(App.cars).map((position) => position.length)
+      ...Object.values(this.cars).map((position) => position.length)
     );
-    const winner = Object.entries(App.cars).filter(
+    const winner = Object.entries(this.cars).filter(
       ([_, position]) => position.length === maxDistance
     );
 
