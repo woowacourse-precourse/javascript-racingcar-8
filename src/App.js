@@ -20,12 +20,33 @@ class App {
     return names;
   }
 
+  validateAttempts(input) {
+
+    if (!/^\d+$/.test(input.trim())) {
+      throw new Error('[ERROR] 시도 횟수는 숫자여야 합니다.');
+    }
+
+    const attempts = Number(input.trim());
+
+    if (attempts <= 0) {
+      throw new Error('[ERROR] 시도 횟수는 1 이상의 숫자여야 합니다.');
+    }
+
+    return attempts;
+  }
+
   async run() {
     const carNamesInput = await MissionUtils.Console.readLineAsync(
       '경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n'
     );
     
     const carNames = this.validateCarNames(carNamesInput);
+
+    const attemptsInput = await MissionUtils.Console.readLineAsync(
+      '시도할 횟수는 몇 회인가요?\n'
+    );
+
+    const attempts = this.validateAttempts(attemptsInput);
   }
 
 }
