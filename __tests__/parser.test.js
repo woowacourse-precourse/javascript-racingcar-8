@@ -26,4 +26,10 @@ describe("racingCarInputParser()", () => {
       "자동차 이름의 길이는 5자 이하여야 합니다."
     );
   });
+
+  test("입력값 1개시 정상작동 여부", () => {
+    const input = "pobi";
+    const result = racingCarInputParser(input);
+    expect(result).toEqual(["pobi"]);
+  });
 });
