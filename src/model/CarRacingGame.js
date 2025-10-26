@@ -1,8 +1,8 @@
 import { Console } from '@woowacourse/mission-utils';
 
 class CarRacingGame {
-  carList;
-  gameCount;
+  #carList;
+  #gameCount;
 
   constructor(carList, gameCount) {
     this.carList = carList;
@@ -27,17 +27,24 @@ class CarRacingGame {
 
   printCurrentSteps() {
     this.carList.forEach((car) => {
-      Console.print(`${car.carName} : ${'-'.repeat(car.steps)}`);
+      Console.print(`${car.getCarName()} : ${'-'.repeat(car.getSteps())}`);
     });
   }
 
   printWinner() {
-    const maxSteps = Math.max(...this.carList.map((car) => car.steps));
+    const maxSteps = Math.max(...this.carList.map((car) => car.getSteps()));
     const winners = this.carList
-      .filter((car) => car.steps === maxSteps)
-      .map((car) => car.carName);
+      .filter((car) => car.getSteps() === maxSteps)
+      .map((car) => car.getCarName());
 
     Console.print(`최종 우승자 : ${winners.join(', ')}`);
+  }
+
+  getCarList() {
+    return this.carList;
+  }
+  getGameCount() {
+    return this.gameCount;
   }
 }
 
