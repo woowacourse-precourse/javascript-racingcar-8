@@ -1,5 +1,7 @@
+/* eslint-env jest */
 import { MissionUtils } from '@woowacourse/mission-utils';
 import RaceController from '../../../src/controllers/RaceController.js';
+import RaceEngine from '../../../src/services/RaceEngine.js';
 import Car from '../../../src/models/Car.js';
 
 const getLogSpy = () => {
@@ -10,9 +12,12 @@ const getLogSpy = () => {
 
 describe('RaceController', () => {
   let raceController;
+  let raceEngine;
+  let logSpy;
 
   beforeEach(() => {
-    raceController = new RaceController();
+    raceEngine = new RaceEngine();
+    raceController = new RaceController(raceEngine);
     logSpy = getLogSpy();
   });
 
@@ -22,30 +27,48 @@ describe('RaceController', () => {
   });
 
   describe('announceWinners', () => {
-    test('우승자가 한 명일 때, 해당 우승자 이름을 콘솔에 출력한다.', () => {
+    test('findWinners가 호출되고, 반환된 우승자 목록이 출력된다(단일 우승자).', () => {
       // given
       const cars = [new Car('pobi', 3), new Car('woni', 2), new Car('jun', 1)];
-      const expectedLog = '최종 우승자 : pobi';
+      const winners = ['pobi'];
+      const findSpy = jest
+        .spyOn(raceEngine, 'findWinners')
+        .mockReturnValue(winners);
 
       // when
       raceController.announceWinners(cars);
 
       // then
+      expect(findSpy).toHaveBeenCalledTimes(1);
+      expect(findSpy).toHaveBeenCalledWith(cars);
+
+      // 출력 검증
       expect(logSpy).toHaveBeenCalledTimes(1);
-      expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(expectedLog));
+      expect(logSpy).toHaveBeenCalledWith(
+        expect.stringContaining('최종 우승자 : pobi')
+      );
     });
 
-    test('우승자가 여러 명일 때, 우승자 목록을 콤마로 구분해 콘솔에 출력한다.', () => {
+    test('findWinners가 호출되고, 반환된 우승자 목록이 콤마로 구분되어 출력된다(복수 우승자).', () => {
       // given
       const cars = [new Car('pobi', 2), new Car('woni', 2), new Car('jun', 1)];
-      const expectedLog = '최종 우승자 : pobi, woni';
+      const winners = ['pobi', 'woni'];
+      const findSpy = jest
+        .spyOn(raceEngine, 'findWinners')
+        .mockReturnValue(winners);
 
       // when
       raceController.announceWinners(cars);
 
       // then
+      expect(findSpy).toHaveBeenCalledTimes(1);
+      expect(findSpy).toHaveBeenCalledWith(cars);
+
+      // 출력 검증
       expect(logSpy).toHaveBeenCalledTimes(1);
-      expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(expectedLog));
+      expect(logSpy).toHaveBeenCalledWith(
+        expect.stringContaining('최종 우승자 : pobi, woni')
+      );
     });
   });
 });
