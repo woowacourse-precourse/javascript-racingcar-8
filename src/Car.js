@@ -1,5 +1,9 @@
 import {MissionUtils} from '@woowacourse/mission-utils';
 
+const RANDOM_MIN = 0;
+const RANDOM_MAX = 9;
+const MOVE_THRESHOLD = 4;
+
 class Car {
   constructor(name) {
     this.name = name;
@@ -7,8 +11,8 @@ class Car {
   }
 
   attemptMove() {
-    const randomValue = MissionUtils.Random.pickNumberInRange(0, 9);
-    if (randomValue >= 4) {
+    const randomValue = MissionUtils.Random.pickNumberInRange(RANDOM_MIN, RANDOM_MAX);
+    if (randomValue >= MOVE_THRESHOLD) {
       this.move();
     }
   }
@@ -27,4 +31,3 @@ class Car {
 }
 
 export default Car;
-
