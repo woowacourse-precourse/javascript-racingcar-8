@@ -93,16 +93,16 @@
 
 ## 프로그래밍 요구사항
 
-- [ ] nodejs의 버전은 22.19.0버전에서 실행가능해야한다.
-- [ ] 프로그램 시작점은 App.js의 run()이다.
-- [ ] 외부 라이브러리 사용불가(package.json파일 변경 금지)
-- [ ] 프로그램 종료 시 process.exit() 호출 금지
-- [ ] 파일,패키지 등의 이름을 바꾸거나 이동하지 않는다.
-- [ ] Code Convention을 지킨다. : JavaScript Style Guide 원칙
+- [x] nodejs의 버전은 22.19.0버전에서 실행가능해야한다.
+- [x] 프로그램 시작점은 App.js의 run()이다.
+- [x] 외부 라이브러리 사용불가(package.json파일 변경 금지)
+- [x] 프로그램 종료 시 process.exit() 호출 금지
+- [x] 파일,패키지 등의 이름을 바꾸거나 이동하지 않는다.
+- [x] Code Convention을 지킨다. : JavaScript Style Guide 원칙
 - [ ] indent(인덴트,들여쓰기) depth를 3이 넘지 않도록 구현(2까지만 허용)
   - 예시) white문 안에 if문이 존재하면 들여쓰기는 2
   - 줄이는 tip : 함수,메서드 분리
-- [ ] 3항 연산자 사용 지양
+- [x] 3항 연산자 사용 지양
 - [ ] 함수가 한가지 일만 하도록 최대한 작게 만들기(단일 책임 원칙)
 - [ ] Jest를 이용해 정리한 기능 목록이 정상적으로 작동하는지 테스트 코드로 확인
 - [ ] `@woowacourse/mission-utils`에서 제공하는 `Random` 및 `Console API`를 사용하여 구현
