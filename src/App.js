@@ -33,6 +33,10 @@ class App {
         MissionUtils.Console.print("");
       }
 
+      const maxPosition = Math.max(
+        ...racingCars.map((racingCar) => racingCar.getPosition())
+      );
+
       MissionUtils.Console.print(racingCars);
     } catch (error) {
       MissionUtils.Console.print(`[ERROR] : ${error.message}`);
