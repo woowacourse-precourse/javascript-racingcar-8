@@ -1,15 +1,33 @@
-import { Console } from "@woowacourse/mission-utils";
+import { Console, Random } from "@woowacourse/mission-utils";
 
 class App {
   async run() {
-    const s = await Console.readLineAsync("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n");
-    const n = await Console.readLineAsync("시도할 횟수는 몇 회인가요?\n");
+    const s = await Console.readLineAsync(
+      "경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n"
+    );
+    const tries = await Console.readLineAsync("시도할 횟수는 몇 회인가요?\n");
+    const n = Number(tries);
+
     this.validateTryCount(n);
     this.validateCarNames(s);
+
+    const cars = s.split(",");
+    const carMap = new Map();
+    for (const carName of cars) carMap.set(carName, 0);
+
+    for (let i = 0; i < n; i++) this.runOneRace(carMap);
+    
   }
-  
+
+  runOneRace(carMap) {
+    carMap.forEach((cnt, carName) => {
+      const num = Random.pickNumberInRange(0, 9);
+      if (num >= 4) carMap.set(carName, cnt + 1);
+    });
+  }
+
   validateCarNames(s) {
-    const cars = s.split(',');
+    const cars = s.split(",");
 
     for (const carName of cars) {
       if (carName.length > 5 || carName.length < 1) {
@@ -17,14 +35,12 @@ class App {
       }
     }
   }
+
   validateTryCount(n) {
-    let t = Number(n);
-    if (isNaN(t) || !Number.isInteger(t) || t < 1) {
+    if (isNaN(n) || !Number.isInteger(n) || n < 1) {
       throw new Error("[ERROR] 시도 횟수는 1 이상의 정수여야 합니다.");
     }
   }
 }
-
-
 
 export default App;
