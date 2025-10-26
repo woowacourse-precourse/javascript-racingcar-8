@@ -2,6 +2,8 @@ import { MissionUtils } from '@woowacourse/mission-utils';
 import Car from './models/Car.js';
 import InputParser from './utils/InputParser.js';
 import Validator from './utils/Validator.js';
+import MoveDecider from './utils/MoveDecider.js';
+import RacingGame from './service/RacingGame.js';
 
 class App {
   async run() {
@@ -20,6 +22,20 @@ class App {
       Validator.validateAttemptCount(attemptCount);
 
       const cars = carNames.map((name) => new Car(name));
+
+      MissionUtils.Console.print('\n실행 결과');
+      const game = new RacingGame(cars, new MoveDecider());
+
+      game.play(attemptCount, {
+        renderRound: (cars) => {
+          cars.forEach((car) => {
+            MissionUtils.Console.print(
+              `${car.getName()} : ${'-'.repeat(car.getPosition())}`,
+            );
+          });
+          MissionUtils.Console.print('');
+        },
+      });
     } catch (error) {
       MissionUtils.Console.print(error.message);
     }
