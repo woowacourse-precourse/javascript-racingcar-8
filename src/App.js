@@ -12,7 +12,7 @@ class App {
     const gameCount = await input.inputCount();
     ValidateCount(gameCount);
 
-    const carList = cars.map((car) => new Car(car, 0));
+    const carList = cars.map((car) => new Car(car));
 
     const game = new CarRacingGame(carList, gameCount);
     game.playGame();

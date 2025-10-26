@@ -4,9 +4,9 @@ class Car {
   carName;
   steps;
 
-  constructor(carName, steps) {
+  constructor(carName) {
     this.carName = carName;
-    this.steps = steps;
+    this.steps = 0;
   }
 
   extractRandomNumber() {
