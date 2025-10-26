@@ -1,7 +1,9 @@
+import { MissionUtils } from "@woowacourse/mission-utils";
+
 export default class Car {
   constructor(name) {
-    name: this.name;
-    position: this.position;
+    this.name = name;
+    this.position = 0;
   }
 
   getName() {
@@ -9,6 +11,12 @@ export default class Car {
   }
 
   getPosition() {
+    return this.position;
+  }
+
+  move() {
+    if (MissionUtils.Random.pickNumberInRange(0, 9) >= 4) this.position += 1;
+
     return this.position;
   }
 }
