@@ -1,25 +1,15 @@
-import { ERROR_MESSAGES } from '../constants/error.js';
 import Car from '../model/Car.js';
 import RacingGame from '../model/RacingGame.js';
-import { isEmpty } from '../utils/validator.js';
+import { parseCarNames, parseTryCount } from '../utils/parser.js';
+import { validateCarNames, validateTryCount } from '../utils/validator.js';
 import RacingView from '../view/RacingView.js';
 
 class RacingController {
   async run() {
-    const carNames = (await RacingView.readCarNames()).split(',');
+    const carNames = await this.getValidCarNames();
+    const tryCount = await this.getValidTryCount();
 
-    if (carNames.some((name) => isEmpty(name))) {
-      throw Error(ERROR_MESSAGES.INPUT_EMPTY_CARNAME);
-    }
-
-    const cars = carNames.map((name) => new Car(name.trim()));
-
-    const tryCount = Number(await RacingView.readTryCount());
-
-    if (!Number.isInteger(tryCount) || tryCount <= 0) {
-      throw Error(ERROR_MESSAGES.INVALID_NUMBER);
-    }
-
+    const cars = carNames.map((name) => new Car(name));
     const game = new RacingGame(cars, tryCount);
 
     RacingView.printRunStartMessage();
@@ -30,6 +20,18 @@ class RacingController {
 
     const winners = game.getWinners();
     RacingView.printWinners(winners.map((winner) => winner.name));
+  }
+
+  async getValidCarNames() {
+    const carNames = await RacingView.readCarNames();
+    const parsedCarNames = parseCarNames(carNames);
+    return validateCarNames(parsedCarNames);
+  }
+
+  async getValidTryCount() {
+    const tryCount = await RacingView.readTryCount();
+    const parsedTryCount = parseTryCount(tryCount);
+    return validateTryCount(parsedTryCount);
   }
 }
 
