@@ -67,7 +67,17 @@ class App {
     MissionUtils.Console.print(`최종 우승자 : ${winners.join(", ")}`);
   }
 
-  async run() {}
+  async run() {
+    const carNames = await this.inputName();
+
+    const racingRound = await this.inputRaceRound();
+
+    const racingCars = await this.makeRacingCar(carNames);
+
+    await this.runRace(racingCars, racingRound);
+
+    await this.getWinner(racingCars);
+  }
 }
 
 export default App;
