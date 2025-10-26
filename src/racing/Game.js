@@ -29,4 +29,12 @@ export class Game {
     }
     return this.cars.map((c) => `${c.name} : ${c.toBar()}`);
   }
+
+  play(turns) {
+    const snapshots = [];
+    for (let i = 0; i < turns; i += 1) {
+      snapshots.push(this.playOneTurn());
+    }
+    return snapshots;
+  }
 }
