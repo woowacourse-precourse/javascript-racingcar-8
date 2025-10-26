@@ -4,6 +4,7 @@ import InputParser from './utils/InputParser.js';
 import Validator from './utils/Validator.js';
 import MoveDecider from './utils/MoveDecider.js';
 import RacingGame from './service/RacingGame.js';
+import WinnerDecider from './utils/WinnerDecider.js';
 
 class App {
   async run() {
@@ -36,6 +37,9 @@ class App {
           MissionUtils.Console.print('');
         },
       });
+
+      const winners = WinnerDecider.getWinners(cars);
+      MissionUtils.Console.print(`최종 우승자 : ${winners.join(', ')}`);
     } catch (error) {
       MissionUtils.Console.print(error.message);
     }
