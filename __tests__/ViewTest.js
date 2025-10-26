@@ -138,7 +138,7 @@ describe("자동차 이름 입력", () => {
     // given
     const inputs = ["pobi,jun"];
     const prompt =
-      "경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n";
+      "경주할 자동차 이름을 입력하세요. (이름은 쉼표(,) 기준으로 구분)\n";
     mockQuestions(inputs);
 
     // when

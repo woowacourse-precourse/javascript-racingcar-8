@@ -5,6 +5,7 @@ import {
   getTryCount,
   extractUniqueCarNames,
 } from "./raceService.js";
+import { OUTPUT_MESSAGES } from "./constants.js";
 
 class App {
   async run() {
@@ -15,7 +16,7 @@ class App {
 
       const race = Race.ready(uniqueNames);
 
-      output("\n실행 결과");
+      output(OUTPUT_MESSAGES.RESULT);
       for (let i = 0; i < tryCount; i++) {
         race.playRound(getRandomValue);
         race.getRoundResultLines().forEach((line) => output(line));
@@ -24,9 +25,9 @@ class App {
 
       const winners = race.winners();
       const winnerNames = winners.map((w) => w.getName());
-      output(`\n최종 우승자 : ${winnerNames.join(", ")}`);
+      output(`${OUTPUT_MESSAGES.WINNER_ANNOUNCEMENT}${winnerNames.join(", ")}`);
     } catch (error) {
-      output(`${error.message}`);
+      output(error.message);
       throw error;
     }
   }

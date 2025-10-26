@@ -1,17 +1,21 @@
+import { ERROR_MESSAGES, ERROR_PREFIX } from "./constants.js";
+
 export const validateEmptyValue = (value) => {
   if (value.trim() === "")
-    throw new Error("[ERROR] 빈 문자열이 입력되었습니다.");
+    throw new Error(`${ERROR_PREFIX} ${ERROR_MESSAGES.EMPTY_VALUE}`);
 };
 
 export const validateMaxLength = (value, maxLength = 100) => {
   if (value.length > maxLength)
-    throw new Error("[ERROR] 지정된 길이를 초과했습니다.");
+    throw new Error(`${ERROR_PREFIX} ${ERROR_MESSAGES.EXCEED_MAX_LENGTH}`);
 };
 
 export const validatePositiveInteger = (number) => {
-  if (number < 1) throw new Error("[ERROR] 1 이상의 정수를 입력해주세요.");
+  if (number < 1)
+    throw new Error(`${ERROR_PREFIX} ${ERROR_MESSAGES.NOT_POSITIVE_INTEGER}`);
 };
 
 export const validateNumber = (number) => {
-  if (isNaN(number)) throw new Error("[ERROR] 숫자를 입력해주세요.");
+  if (isNaN(number))
+    throw new Error(`${ERROR_PREFIX} ${ERROR_MESSAGES.NOT_NUMBER}`);
 };
