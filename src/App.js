@@ -8,7 +8,7 @@ export class App {
       );
       const PARSED_INPUT = this.parseInput(PLAYER_INPUT);
       let vaildatedName = this.vaildateNamePattern(PLAYER_INPUT);
-
+      this.vaildateNameLength(PARSED_INPUT);
       const PLAY_COUNT_INPUT = await Console.readLineAsync(
         "시도할 횟수는 몇 회인가요?(최대 10회 가능)\n"
       );
@@ -29,6 +29,14 @@ export class App {
     } else {
       return PLAYER_INPUT;
     }
+  }
+  vaildateNameLength(PARSED_INPUT) {
+    for (let i = 0; i < PARSED_INPUT.length; i++) {
+      if (PARSED_INPUT[i].length > 5) {
+        throw new Error(`[ERROR] 이름은 5자 이내로 설정해주세요.`);
+      }
+    }
+    return PARSED_INPUT;
   }
 }
 export default App;
