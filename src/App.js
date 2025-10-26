@@ -1,6 +1,7 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
 import { racingCarInputParser, isValidRacingCount } from "./parser.js";
 import Car from "./Car.js";
+import { runRace } from "./race.js";
 
 class App {
   async run() {
@@ -22,16 +23,8 @@ class App {
         (racingCarName) => new Car(racingCarName)
       );
 
-      for (let i = 0; i < racingCount; i++) {
-        racingCars.forEach((racingCar) => {
-          racingCar.move();
-          const positionMark = "-".repeat(racingCar.getPosition());
-          MissionUtils.Console.print(
-            `${racingCar.getName()} : ${positionMark}`
-          );
-        });
-        MissionUtils.Console.print("");
-      }
+      MissionUtils.Console.print("실행 결과");
+      runRace(racingCars, racingCount);
 
       const maxPosition = Math.max(
         ...racingCars.map((racingCar) => racingCar.getPosition())
