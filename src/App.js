@@ -44,6 +44,7 @@ class App {
       MissionUtils.Console.print(`최종 우승자 : ${winners.join(", ")}`);
     } catch (error) {
       MissionUtils.Console.print(`[ERROR] : ${error.message}`);
+      throw new Error(`[ERROR] : ${error.message}`);
     }
   }
 }
