@@ -34,7 +34,7 @@ class App {
   }
 
   moveCars(calculatedCars) {
-    calculatedCars.map(({ name, canMove }) => {
+    calculatedCars.forEach(({ name, canMove }) => {
       if (canMove) this.cars[name] += '-';
     });
   }
