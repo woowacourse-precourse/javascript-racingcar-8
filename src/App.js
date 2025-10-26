@@ -2,6 +2,7 @@ import { MissionUtils } from "@woowacourse/mission-utils";
 import { racingCarInputParser, isValidRacingCount } from "./parser.js";
 import Car from "./Car.js";
 import { runRace } from "./race.js";
+import { getWinners } from "./winner.js";
 
 class App {
   async run() {
@@ -23,17 +24,10 @@ class App {
         (racingCarName) => new Car(racingCarName)
       );
 
-      MissionUtils.Console.print("실행 결과");
+      MissionUtils.Console.print("\n실행 결과");
       runRace(racingCars, racingCount);
 
-      const maxPosition = Math.max(
-        ...racingCars.map((racingCar) => racingCar.getPosition())
-      );
-
-      const winners = racingCars
-        .filter((racingCar) => racingCar.getPosition() === maxPosition)
-        .map((racingCar) => racingCar.getName());
-
+      const winners = getWinners(racingCars);
       MissionUtils.Console.print(`최종 우승자 : ${winners.join(", ")}`);
     } catch (error) {
       MissionUtils.Console.print(`[ERROR] : ${error.message}`);
