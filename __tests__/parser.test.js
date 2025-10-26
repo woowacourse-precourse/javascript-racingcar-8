@@ -13,10 +13,17 @@ describe("racingCarInputParser()", () => {
     expect(result).toEqual(["pobi", "woni", "jun"]);
   });
 
-  test("이름이 없으면 예외처리 하는가", () => {
+  test("이름이 없으면 예외처리", () => {
     const input = "pobi,,jun";
     expect(() => racingCarInputParser(input)).toThrow(
       "자동차 이름을 작성해주세요"
+    );
+  });
+
+  test("자동차 이름 5자 초과 시 오류", () => {
+    const input = "pobi,javaji";
+    expect(() => racingCarInputParser(input)).toThrow(
+      "자동차 이름의 길이는 5자 이하여야 합니다."
     );
   });
 });
