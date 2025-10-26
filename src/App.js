@@ -8,12 +8,12 @@ class App {
   async run() {
     try {
       const input = await readInput();
-      const { namesLine, countLine } = parseRacingInput(input);
-      const names = validationCarNames(namesLine);
-      const tryCount = validationTryCount(countLine);
+      const { names, tryCount } = parseRacingInput(input);
+      const validNames = validationCarNames(names);
+      const validTryCount = validationTryCount(tryCount);
 
-      const game = new Game(names);
-      const snapshots = game.play(tryCount);
+      const game = new Game(validNames);
+      const snapshots = game.play(validTryCount);
 
       printResult(snapshots);
       printWinner(game.winner());
