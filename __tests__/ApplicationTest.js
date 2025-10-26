@@ -29,12 +29,22 @@ test("구분자 테스트", async () => {
   //given
   const DEFAULT_STRING = "dog,cat,tutle";
   const EXPECTED = ["dog", "cat", "tutle"];
-
   //when
   const RESULT = app.parseInput(DEFAULT_STRING);
-
   //then
   expect(RESULT).toEqual(EXPECTED);
+});
+
+test("입력값 정규식 테스트", () => {
+  const app = new App();
+  //given
+  const NAME_REGEX = /^[0-9a-zA-Z,]+$/;
+  const INPUT = "cat1,cat2,dog";
+  const ERROR_INPUT = "cat@고양이/dog";
+  // when
+  expect(app.vaildateNamePattern(INPUT)).toMatch(NAME_REGEX);
+  // then
+  expect(() => app.vaildateNamePattern(ERROR_INPUT)).toThrow("[ERROR]");
 });
 
 describe("자동차 경주", () => {

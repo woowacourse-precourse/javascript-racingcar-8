@@ -7,6 +7,8 @@ export class App {
         "경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n"
       );
       const PARSED_INPUT = this.parseInput(PLAYER_INPUT);
+      let vaildatedName = this.vaildateNamePattern(PLAYER_INPUT);
+
       const PLAY_COUNT_INPUT = await Console.readLineAsync(
         "시도할 횟수는 몇 회인가요?(최대 10회 가능)\n"
       );
@@ -19,6 +21,14 @@ export class App {
   parseInput(PLAYER_INPUT) {
     const INPUT_SPLIT = PLAYER_INPUT.split(",");
     return INPUT_SPLIT;
+  }
+  vaildateNamePattern(PLAYER_INPUT) {
+    const REGEX_INPUT = /^[0-9a-zA-Z,]+$/;
+    if (!REGEX_INPUT.test(PLAYER_INPUT)) {
+      throw new Error(`[ERROR] 이름은 구분자를 사용한 영어,숫자만 가능합니다.`);
+    } else {
+      return PLAYER_INPUT;
+    }
   }
 }
 export default App;
