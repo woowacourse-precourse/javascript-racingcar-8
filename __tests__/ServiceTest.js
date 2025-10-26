@@ -1,20 +1,5 @@
-import App, { extractUniqueCarNames, getRandomValue } from "../src/App.js";
-import { MissionUtils } from "@woowacourse/mission-utils";
-
-const mockQuestions = (inputs) => {
-  MissionUtils.Console.readLineAsync = jest.fn();
-
-  MissionUtils.Console.readLineAsync.mockImplementation(() => {
-    const input = inputs.shift();
-    return Promise.resolve(input);
-  });
-};
-
-const getLogSpy = () => {
-  const logSpy = jest.spyOn(MissionUtils.Console, "print");
-  logSpy.mockClear();
-  return logSpy;
-};
+import { extractUniqueCarNames } from "../src/raceService.js";
+import { getRandomValue } from "../src/utils.js";
 
 /**
  * 자동차 이름 문자열 파싱 테스트

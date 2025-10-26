@@ -1,15 +1,12 @@
-import App, {
-  input,
-  output,
+import { MissionUtils } from "@woowacourse/mission-utils";
+import { input, output } from "../src/utils.js";
+import {
   validateEmptyValue,
   validateMaxLength,
-  validateEmptyArray,
   validatePositiveInteger,
-  getCarNames,
-  getTryCount,
   validateNumber,
-} from "../src/App.js";
-import { MissionUtils } from "@woowacourse/mission-utils";
+} from "../src/validation.js";
+import { getCarNames, getTryCount } from "../src/raceService.js";
 
 const mockQuestions = (inputs) => {
   MissionUtils.Console.readLineAsync = jest.fn();
@@ -98,22 +95,6 @@ describe("유효성 검사", () => {
 
     // when & then
     expect(() => validateMaxLength(raw, maxLength)).not.toThrow();
-  });
-
-  test("빈 배열인지 검사", async () => {
-    // given
-    const raw = [];
-
-    // when & then
-    expect(() => validateEmptyArray(raw)).toThrow("[ERROR]");
-  });
-
-  test("빈 배열이 아닐 경우 에러가 발생하지 않는다.", () => {
-    // given
-    const raw = ["car", "bus"];
-
-    // when & then
-    expect(() => validateEmptyArray(raw)).not.toThrow();
   });
 
   test("1 이상의 정수인지 검사", async () => {
