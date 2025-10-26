@@ -14,8 +14,8 @@ class App {
       const tryCount = Validation.validateTryCount(tryCountInput);
 
       // 3. 자동차 객체 배열 생성
-      const cars = RacingCar.createCars(carNames);
-      console.log(cars);
+      let cars = RacingCar.createCars(carNames);
+      cars = RacingCar.raceOnce(cars);
     } catch (err) {
       console.error(err);
       throw err;
