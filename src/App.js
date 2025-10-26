@@ -1,5 +1,5 @@
-import InputView from './inputView.js';
-import Validation from './validation.js';
+import InputView from './InputView.js';
+import Validation from './Validation.js';
 
 class App {
   async run() {

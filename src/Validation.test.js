@@ -1,4 +1,4 @@
-import Validation from './validation.js';
+import Validation from './Validation.js';
 
 describe('자동차 이름 유효성 검사', () => {
   // TC01. 성공 케이스
