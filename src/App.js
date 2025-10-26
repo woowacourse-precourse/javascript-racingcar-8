@@ -1,6 +1,7 @@
 import { Console } from "@woowacourse/mission-utils";
 import InputParser from "./InputParser.js";
 import InputView from "./InputView.js";
+import RacingGame from "./RacingGame.js";
 
 class App {
   #inputView;
@@ -13,6 +14,8 @@ class App {
     const rounds = await this.#getRounds();
     const parsedCarNameList = InputParser.parseCarNames(carNames);
     Console.print(parsedCarNameList);
+    const game = new RacingGame(parsedCarNameList, rounds);
+    game.playGame();
   }
   async #getCarNames() {
     const input = await this.#inputView.readCarNames();
