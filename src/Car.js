@@ -1,4 +1,4 @@
-import {MissionUtils} from '@woowacourse/mission-utils';
+import { MissionUtils } from '@woowacourse/mission-utils';
 
 const RANDOM_MIN = 0;
 const RANDOM_MAX = 9;
