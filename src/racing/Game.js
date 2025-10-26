@@ -1,4 +1,22 @@
+import { Random } from "@woowacourse/mission-utils";
 import { Car } from "./Car.js";
+
+const MOVE_THRESHOLD = 4;
+
+function shouldMove(moveCount) {
+  return moveCount >= MOVE_THRESHOLD;
+}
+
+function roll() {
+  return Random.pickNumberInRange(0, 9);
+}
+
+function applyTurn(car) {
+  const count = roll();
+  if (shouldMove(count)) {
+    car.move();
+  }
+}
 
 export class Game {
   constructor(names) {
