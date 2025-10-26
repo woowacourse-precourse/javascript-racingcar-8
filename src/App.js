@@ -37,7 +37,11 @@ class App {
         ...racingCars.map((racingCar) => racingCar.getPosition())
       );
 
-      MissionUtils.Console.print(racingCars);
+      const winners = racingCars
+        .filter((racingCar) => racingCar.getPosition() === maxPosition)
+        .map((racingCar) => racingCar.getName());
+
+      MissionUtils.Console.print(`최종 우승자 : ${winners.join(", ")}`);
     } catch (error) {
       MissionUtils.Console.print(`[ERROR] : ${error.message}`);
     }
