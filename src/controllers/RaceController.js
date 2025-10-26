@@ -31,7 +31,9 @@ class RaceController {
     return Number(inputTryCount);
   }
 
-  startRace(carArray, tryCount) {}
+  startRace(carArray, tryCount) {
+    OutputView.printRaceResultTitle();
+  }
 }
 
 export default RaceController;

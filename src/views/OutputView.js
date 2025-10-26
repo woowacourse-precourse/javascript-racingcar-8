@@ -11,7 +11,7 @@ const OutputView = {
   },
 
   printRaceResultTitle() {
-    MissionUtils.Console.print("");
+    MissionUtils.Console.print(INTRO_MESSAGES.RACE_RESULT_TITLE);
   },
 
   printRaceResult() {
