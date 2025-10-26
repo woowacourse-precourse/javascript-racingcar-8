@@ -16,7 +16,7 @@ describe('OutputView', () => {
   describe('printError', () => {
     test(`[ERROR]로 시작하는 에러 메시지를 출력한다.`, () => {
       // given
-      const errorMessage = '에러 발생';
+      const errorMessage = '[ERROR] 에러 발생';
       // when
       OutputView.printError(errorMessage);
 

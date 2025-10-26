@@ -1,5 +1,5 @@
 import { MissionUtils } from '@woowacourse/mission-utils';
-import { ERROR, SYMBOL, TITLE } from '../constants';
+import { SYMBOL, TITLE } from '../constants/index.js';
 
 class OutputView {
   static printExecutionHeader() {
@@ -23,7 +23,7 @@ class OutputView {
   }
 
   static printError(message) {
-    MissionUtils.Console.print(`[ERROR] ${message}`);
+    MissionUtils.Console.print(`${message}`);
   }
 
   static print(message) {
