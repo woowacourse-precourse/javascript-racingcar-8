@@ -47,6 +47,7 @@ describe('자동차 경주', () => {
   });
 
   test('라운드별 결과 출력 테스트', async () => {
+    // given
     const inputs = ['pobi,woni', '3'];
     const logs = ['pobi : -', 'woni : ', 'pobi : -', 'woni : -'];
     const logSpy = getLogSpy();
@@ -54,9 +55,11 @@ describe('자동차 경주', () => {
     mockQuestions(inputs);
     mockRandoms([4, 3, 3, 4]);
 
+    // when
     const app = new App();
     await app.run();
 
+    // then
     logs.forEach((log) => {
       expect(logSpy).toHaveBeenCalledWith(log);
     });
