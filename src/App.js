@@ -17,7 +17,6 @@ class App {
       // 3. 자동차 객체 배열 생성
       let cars = RacingCar.createCars(carNames);
 
-      OutputView.printRaceResultHeader();
       // 4. 레이스 반복 실행
       for (let i = 0; i < tryCount; i += 1) {
         cars = RacingCar.raceOnce(cars);
