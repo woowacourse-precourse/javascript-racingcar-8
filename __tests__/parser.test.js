@@ -1,4 +1,4 @@
-import { racingCarInputParser } from "../src/parser.js";
+import { racingCarInputParser, isValidRacingCount } from "../src/parser.js";
 
 describe("racingCarInputParser()", () => {
   test("쉼표 기준 이름 분리 성공", () => {
@@ -31,5 +31,11 @@ describe("racingCarInputParser()", () => {
     const input = "pobi";
     const result = racingCarInputParser(input);
     expect(result).toEqual(["pobi"]);
+  });
+});
+
+describe("isValidRacingCount()", () => {
+  test("정수 값 정상 통과", () => {
+    expect(isValidRacingCount(5)).toBe(5);
   });
 });
