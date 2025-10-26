@@ -1,4 +1,7 @@
-import InputView from "./InputView";
+import { Console } from "@woowacourse/mission-utils";
+import InputParser from "./InputParser.js";
+import InputView from "./InputView.js";
+
 class App {
   #inputView;
 
@@ -8,6 +11,8 @@ class App {
   async run() {
     const carNames = await this.#getCarNames();
     const rounds = await this.#getRounds();
+    const parsedCarNameList = InputParser.parseCarNames(carNames);
+    Console.print(parsedCarNameList);
   }
   async #getCarNames() {
     const input = await this.#inputView.readCarNames();
