@@ -7,7 +7,7 @@ const OutputView = {
   },
 
   printInputTryCountPrompt() {
-    MissionUtils.Console.print("");
+    MissionUtils.Console.print(INTRO_MESSAGES.INPUT_TRY_COUNT);
   },
 
   printRaceResultTitle() {
