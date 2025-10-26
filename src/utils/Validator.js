@@ -1,17 +1,23 @@
+import ErrorMessages from '../constant/Error.js';
+
 export default class Validator {
   static validateCarNames(names) {
     if (!Array.isArray(names) || names.length === 0) {
-      throw new Error('[ERROR] 최소 한 개 이상의 자동차 이름이 필요합니다.');
+      throw new Error(ErrorMessages.MIN_ONE_CAR_NAME_REQUIRED);
+    }
+    const uniqueNames = new Set(names);
+    if (uniqueNames.size !== names.length) {
+      throw new Error(ErrorMessages.DUPLICATE_CAR_NAME);
     }
   }
 
   static validateAttemptCount(count) {
     if (!Number.isInteger(count)) {
-      throw new Error('[ERROR] 시도 횟수는 정수여야 합니다.');
+      throw new Error(ErrorMessages.NOT_AN_INTEGER);
     }
 
     if (count < 1) {
-      throw new Error('[ERROR] 시도 횟수는 1 이상이어야 합니다.');
+      throw new Error(ErrorMessages.INVALID_ATTEMPT_COUNT);
     }
   }
 }
