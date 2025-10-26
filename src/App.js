@@ -1,4 +1,5 @@
 import * as MissionUtils from "@woowacourse/mission-utils";
+import Car from "./Car.js";
 
 class App {
   async input() {
@@ -38,7 +39,7 @@ class App {
   }
 
   async runRace(racingCars, racingRound) {
-    MissionUtils.Console.print(MESSAGE.result);
+    MissionUtils.Console.print("실행 결과");
     for (let i = 0; i < racingRound; i++) {
       await this.runRound(racingCars);
       MissionUtils.Console.print("");
@@ -48,19 +49,19 @@ class App {
   async runRound(racingCars) {
     racingCars.map((car) => {
       car.move();
-      car.print();
+      MissionUtils.Console.print(car.display());
     });
   }
 
   async getWinner(racingCars) {
     const moves = [];
-    racingCars.map((car) => moves.push(car.getMoveCount()));
+    racingCars.map((car) => moves.push(car.getPosition()));
     const maxScore = Math.max(...moves);
     const winners = [];
 
     racingCars.map((car) => {
-      if (car.getMoveCount() === maxScore) {
-        winners.push(car.getName());
+      if (car.getPosition() === maxScore) {
+        winners.push(car.display());
       }
     });
 
