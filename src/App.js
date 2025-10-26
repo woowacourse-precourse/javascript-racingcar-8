@@ -11,8 +11,28 @@ class App {
 
     const cars = this.createCars(carNames);
 
-    // TODO: 레이싱 시작
+    MissionUtils.Console.print("\n실행 결과");
+    await this.racing(cars, attemptCount);
+
     // TODO: 결과 출력
+  }
+
+  async racing(cars, remain) {
+    while (remain > 0) {
+      await this.moveCars(cars);
+      remain--;
+    }
+  }
+
+  async moveCars(cars) {
+    let max_number = Math.pow(10, cars.length) - 1;
+    let randomRacingResult = MissionUtils.Random.pickNumberInRange(0, max_number).toString();
+
+    cars.forEach(car => {
+      if (Number(randomRacingResult[car.number]) >= 4) car.score++;
+    })
+
+    MissionUtils.Console.print(`${cars.map(car => car.name + ' : ' + '-'.repeat(car.score)).join('\n')}\n`);
   }
 
   createCars(carNames) {
