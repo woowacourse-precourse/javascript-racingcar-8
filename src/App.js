@@ -18,16 +18,7 @@ class App {
     Console.print('\n실행 결과');
 
     for(let i=0; i<inputTry; i++) {
-      carMap.forEach((count, name) => {
-        const randomNumber = RandomNumberPick();
-
-        if (isAdvance(randomNumber)) {  // 전진되면 전진 카운트 +1
-          carMap.set(name, count + 1);
-        }
-      });
-
-      printForm(carMap);
-      Console.print('');
+      AdvanceCalculate(carMap);
     }
 
     const winnerArr = WinnerJudgment(carMap);
@@ -42,6 +33,17 @@ function RandomNumberPick() {
 function isAdvance(n) {
   if (n >= 4) return true;
   else return false;
+}
+
+function AdvanceCalculate(carList) {
+  carList.forEach((count, name) => {
+    const randomNumber = RandomNumberPick();
+
+    if (isAdvance(randomNumber)) carList.set(name, count + 1);
+  });
+
+  printForm(carList);
+  Console.print('');
 }
 
 function printForm(carList) {
