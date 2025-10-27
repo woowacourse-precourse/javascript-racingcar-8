@@ -1,6 +1,6 @@
 import { Console } from "@woowacourse/mission-utils";
 import { EXPLAIN } from "./constants.js";
-import inputValidator from "./utils/inputValidator";
+import inputValidator from "./utils/inputValidator.js";
 import RacingGame from "./core/RacingGame.js";
 
 class App {
