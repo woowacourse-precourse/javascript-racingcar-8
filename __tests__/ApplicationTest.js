@@ -139,6 +139,17 @@ test("전진 횟수가 최댓값인 플레이어 반환 검증 테스트", () =>
   expect(RESULT).toHaveLength(2);
 });
 
+test(" 구분자를 사용한 최종 우승자 반환 테스트", () => {
+  const app = new App();
+  const WINNERS = [
+    { user: "dog", randomNum: "---", score: 3 },
+    { user: "bear", randomNum: "-", score: 3 },
+  ];
+
+  const RESULT = app.winnerList(WINNERS);
+  expect(RESULT).toEqual("dog, bear");
+});
+
 describe("자동차 경주", () => {
   test("기능 테스트", async () => {
     // given

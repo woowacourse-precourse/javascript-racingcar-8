@@ -116,5 +116,9 @@ export class App {
     );
     return GET_MAX_PLAYER;
   }
+  winnerList(MAX_PLAYER) {
+    const WINNER = MAX_PLAYER.map((player) => player.user).join(", ");
+    return WINNER;
+  }
 }
 export default App;
