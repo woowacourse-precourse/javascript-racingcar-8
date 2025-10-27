@@ -10,6 +10,8 @@ class App {
     const INPUT_ATTEMPTS = await Console.readLineAsync(
       "시도할 횟수는 몇 회인가요?\n"
     );
+
+    const ATTEMPTS = this.validateAttempts(INPUT_ATTEMPTS);
   }
   /**
    *
@@ -18,6 +20,40 @@ class App {
    */
   parseInput(input) {
     return input.split(",").map((name) => name.trim());
+  }
+  //validation functions
+  /**
+   *
+   * @param {Array} names
+   * @returns {void}
+   */
+  validateNames(names) {
+    const UNIQUE_NAMES = new Set();
+    names.forEach((name) => UNIQUE_NAMES.add(name));
+    names.forEach((name) => {
+      if (name.length === 0) {
+        throw new Error("[ERROR] 자동차 이름은 빈 칸일 수 없습니다.");
+      }
+    });
+    if (names.length !== UNIQUE_NAMES.size) {
+      throw new Error("[ERROR] 자동차 이름은 중복될 수 없습니다.");
+    }
+  }
+  /**
+   *
+   * @param {String} attempts
+   * @returns {Number} ATTEMPTS
+   */
+  validateAttempts(attempts) {
+    attempts = String(attempts ?? "").trim();
+    if (!/^\d+$/.test(attempts)) {
+      throw new Error("[ERROR] 시도 횟수는 숫자여야 합니다.");
+    }
+    const ATTEMPTS = Number(attempts);
+    if (ATTEMPTS <= 0) {
+      throw new Error("[ERROR] 시도 횟수는 1 이상이어야 합니다.");
+    }
+    return ATTEMPTS;
   }
 }
 export default App;
