@@ -15,6 +15,10 @@ class App {
             throw new Error("[ERROR] 자동차를 한 개 이상 입력해야 합니다.");
         }
 
+        if (cars.filter((car) => car.name.length > 5).length > 0) {
+            throw new Error("[ERROR] 자동차 이름은 5자 이하여야 합니다.");
+        }
+
         let attempts = await Console.readLineAsync(
             "시도할 횟수는 몇 회인가요?\n"
         );
