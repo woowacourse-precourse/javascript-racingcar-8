@@ -11,23 +11,34 @@ class Car {
      * @param {string} name - 자동차의 이름
      */
     constructor(name){
-        // 생성자에서 이름과 초기 위치를 설정.
         this.#name = name;
-        this.#position = 0; // 모든 차는 0에서 시작
+        this.#position = 0;
     }
 
     // 자동차의 "행동"을 정의함 (전진 또는 정지)
     move(){
-        // 5-1. 0에서 9 사이의 무작위 숫자를 뽑음.
         const randomNumber = Random.pickNumberInRange(0,9);
 
-        // 5-2. 전진 조건을 상수로 만듦.
         const MOVE_THRESHOLD = 4;
 
-        // 5-3. 무작위 값이 4 이상이면, 위치를 1 증가시킴.
         if (randomNumber >= MOVE_THRESHOLD){
             this.#position += 1;
         }
+    }
+    /**
+     * 현재 자동차의 위치(#position)를 반환.
+     * @returns {number} - 자동차의 현재 위치
+     */
+    getPosition(){
+        return this.#position;
+    }
+
+    /**
+     * 현재 자동차의 이름(#name)을 반환.
+     * @returns {string} - 자동차의 이름
+     */
+    getName(){
+        return this.#name;
     }
 }
 
