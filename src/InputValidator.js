@@ -1,6 +1,6 @@
 class InputValidator {
   static validateOriginalCarNamesInput(input) {
-    if (input.length === 0) {
+    if (!input || input.trim() === "") {
       throw new Error("[ERROR] 자동차 이름을 입력해주세요.");
     }
     return input;
