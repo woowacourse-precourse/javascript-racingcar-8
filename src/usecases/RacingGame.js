@@ -1,6 +1,8 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
 import MESSAGES from "../constants/messages.js";
 import Validation from "../utill/Validation.js";
+import Game from "../domain/Game.js";
+import Rules from "../domain/Rules.js";
 
 class RacingGame {
   async run() {
@@ -16,6 +18,16 @@ class RacingGame {
 
       const attempts = Validation.parseTryCount(attemptsLine);
       Validation.validateTryCount(attempts);
+
+      const raceCars = Game.createCars(carNames);
+
+      Game.runRounds(
+        raceCars,
+        attempts,
+        () => Rules.pickDigit(),
+        (digit) => Rules.shouldAdvance(digit),
+        (roundIndex, totalRounds, roundSnapshot) => {}
+      );
     } catch (error) {}
   }
 }
