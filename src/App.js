@@ -15,6 +15,8 @@ class App {
       OutputView.printWinners(winners);
     } catch (error) {
       Console.print(error.message);
+
+      //애플리케이션 종료 및 예외 처리 기능 테스트
       throw error; 
     }
   }
