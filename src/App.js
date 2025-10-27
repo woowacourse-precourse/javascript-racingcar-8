@@ -1,20 +1,19 @@
 import * as MissionUtils from '@woowacourse/mission-utils';
+import Car from './Car.js';
+
 
 class App {
   async run() {
-    //자동차 이름들이 5자 이하 인지 검증
-    // 자동차 이름 쉼표로 분리해서 배열로 만듬 
-    // 시도 횟수가 유효한 숫자인지 확인
 
     const carNamesInput = await this.getCarNames();
-
-    // 자동차 이름 유효성 검사 및 파싱
     const carNames = this.parseAndValidateCarNames(carNamesInput)    
 
     const tryCountInput = await this.getTryCount();
-
-    // 시도 횟수 유효성 검사 및 파싱
     const tryCount = this.parseAndValidateTryCount(tryCountInput);
+  
+    const cars = carNames.map((name) => new Car(name));  
+    this.#runRace(cars, tryCount);
+  
   }
 
   async getCarNames() {
@@ -65,6 +64,13 @@ class App {
   
   }
 
+  #runRace(cars, tryCount) {
+    MissionUtils.Console.print("\n실행 결과");
+
+    for (let i = 0; i < tryCount; i++) {
+      cars.move();
+    }
+  }
 }
 
 export default App;
