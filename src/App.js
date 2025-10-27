@@ -7,8 +7,7 @@ export class App {
         "경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n"
       );
       const PARSED_INPUT = this.parseInput(PLAYER_INPUT);
-      let vaildatedName = this.vaildateNamePattern(PLAYER_INPUT);
-      this.vaildateNameLength(PARSED_INPUT);
+      const VALIDATED_NAME = this.validateNameAll(PLAYER_INPUT, PARSED_INPUT);
       const PLAY_COUNT_INPUT = await Console.readLineAsync(
         "시도할 횟수는 몇 회인가요?(최대 10회 가능)\n"
       );
@@ -47,6 +46,18 @@ export class App {
       inputCheck.add(value);
     }
     return valiedInput;
+  }
+  validateNameAll(PLAYER_INPUT, PARSED_INPUT) {
+    this.vaildateNamePattern(PLAYER_INPUT);
+    let valiedInput = this.vaildateNameLength(PARSED_INPUT);
+    valiedInput = this.validateNameDuplicate(valiedInput);
+    return valiedInput;
+  }
+  validateIsNum(PLAY_COUNT_INPUT) {
+    let convertNum = Number(PLAY_COUNT_INPUT);
+    if (isNaN(convertNum) || !Number.isInteger(convertNum)) {
+      throw new Error(`[ERROR] 정수만 입력해주세요.`);
+    } else return convertNum;
   }
 }
 export default App;

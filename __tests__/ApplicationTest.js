@@ -24,7 +24,7 @@ const getLogSpy = () => {
   return logSpy;
 };
 
-test("구분자 테스트", async () => {
+test("구분자 테스트", () => {
   const app = new App();
   //given
   const DEFAULT_STRING = "dog,cat,tutle";
@@ -53,6 +53,18 @@ test("입력값 중복 테스트", () => {
   const DUPLICATE_NAME = ["cat", "dog", "cat"];
   //then
   expect(() => app.validateNameDuplicate(DUPLICATE_NAME)).toThrow("[ERROR]");
+});
+test("숫자 검증 테스트", () => {
+  const app = new App();
+  const VALID_NUMBERS = [3, 6];
+  const INVALID_NUMBERS = [0.1, "string"];
+
+  VALID_NUMBERS.forEach((VALID_NUMBERS) => {
+    expect(() => app.validateIsNum(VALID_NUMBERS)).not.toThrow();
+  });
+  INVALID_NUMBERS.forEach((INVALID_NUMBERS) => {
+    expect(() => app.validateIsNum(INVALID_NUMBERS)).toThrow("ERROR");
+  });
 });
 
 describe("자동차 경주", () => {
