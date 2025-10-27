@@ -1,4 +1,5 @@
 import { MissionUtils } from "@woowacourse/mission-utils"
+import ERROR from "../Constants/Error"
 
 class Racing { 
     #board
@@ -24,10 +25,16 @@ class Racing {
         let carNames = string.split(',')
         let cars = []
         for (let car of carNames) {
-            car = car.trim()
-            cars.push(car)
+            const carName = this.#trimCarName(car)
+            cars.push(carName)
         }
         return cars
+    }
+
+    #trimCarName(car) {
+        const carName = car.trim()
+        if (carName.length === 0) throw new Error(ERROR.UNDEFINED_CAR_NAME)
+        return carName
     }
 
     #appendScores(cars) {

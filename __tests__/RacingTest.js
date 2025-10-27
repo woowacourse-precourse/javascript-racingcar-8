@@ -1,5 +1,6 @@
 import Racing from '../src/Model/Racing.js'
 import { MissionUtils } from "@woowacourse/mission-utils"
+import ERROR from '../src/Constants/Error.js'
 
 jest.mock("@woowacourse/mission-utils")
 
@@ -9,6 +10,11 @@ describe('Racing 클래스 테스트', () => {
     })
 
     describe('생성자 테스트', () => {
+        test('빈 문자열일 경우 자동차 이름을 생성할 수 없다.', () => {
+            expect(() => new Racing(' ,pobi', 5))
+                .toThrow(ERROR.UNDEFINED_CAR_NAME)
+        })
+
         test('공백을 포함한 자동차 이름들과 횟수를 이용하여 보드를 생성한다.', () => {
             const racing = new Racing('  pobi,woni', 5)
             expect(racing.getBoard()).toEqual([
