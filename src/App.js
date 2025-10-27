@@ -6,7 +6,21 @@ class App {
     this.carsRaceProgress = [];
   }
   async run() {
+    const carNames = await Console.readLineAsync("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n");
+    this.cars = this.carNameSplitter(carNames);
+    this.carsRaceProgress = new Array(this.cars.length).fill().map(_ => []);
+    const round = Number(await Console.readLineAsync("시도할 횟수는 몇 회인가요?\n"));
+    
+    if (!Number.isInteger(round)) { 
+      throw new Error("[ERROR] 올바른 정수를 입력해주세요.");
+    }
 
+    for (let i = 0; i < round; i++) { 
+      this.doRace();
+    }
+
+    // 모든 라운드가 끝난 뒤, 최종 우승자를 출력한다.
+    this.printRaceWinner();
   }
   carNameSplitter(carNames) { 
     const cars = carNames.split(",");
