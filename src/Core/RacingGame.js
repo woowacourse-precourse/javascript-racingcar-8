@@ -8,7 +8,7 @@ class RacingGame {
         this.tryCount = tryCount;
     }
 
-    start() {
+    async start() {
         OutputView.printResultTitle();
         for(let i = 0; i < this.tryCount; i++) {
             this.moveAllCars();
