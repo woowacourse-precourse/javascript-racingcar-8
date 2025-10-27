@@ -22,6 +22,8 @@ class RacingGame {
 
       const raceCars = Game.createCars(carNames);
 
+      MissionUtils.Console.print(MESSAGES.TEXT.HEADER);
+
       Game.runRounds(
         raceCars,
         attempts,
