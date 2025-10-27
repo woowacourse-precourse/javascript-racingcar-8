@@ -10,6 +10,19 @@ class App {
 
     const tryCountInput =
       await Console.readLineAsync('시도할 횟수는 몇 회인가요? \n');
+
+    const carNames = this.splitCars(carNamesInput);
+
+    this.validateCarCount(carNames);
+    this.validateCarNameLengths(carNames);
+    this.validateTryCount(tryCountInput);
+    this.validateTryCountIsNumber(tryCountInput);
+
+    this.initCars(carNames);
+    this.gameStart(carNames, Number(tryCountInput));
+
+    const winners = this.calculateWinner();
+    this.printWinner(winners);
   }
 
   gameStart(carNames, tryCount) {
