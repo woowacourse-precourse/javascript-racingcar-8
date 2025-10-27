@@ -19,6 +19,12 @@ class App {
       game.playRound();
       this.printRoundResult(game.getRoundResult());
     }
+
+    const winners = game.getWinners();
+    const formattedWinners = winners.join(GAME_CONFIG.WINNER_SEPARATOR);
+    Console.print(
+      `${MESSAGES.WINNER_ANNOUNCEMENT_PREFIX}${formattedWinners}`
+    );
   }
 
   printRoundResult(cars) {
