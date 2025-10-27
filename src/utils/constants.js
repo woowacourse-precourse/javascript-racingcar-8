@@ -18,5 +18,7 @@ export const INPUT_MESSAGES = {
 
 export const OUTPUT_MESSAGES = {
     RESULT_HEADER: '\n실행 결과',
-    WINNER_PREFIX: '\n최종 우승자 : ',
+    WINNER_PREFIX: '최종 우승자 : ',
 };
+
+export const PROGRESS_SYMBOL = '-';

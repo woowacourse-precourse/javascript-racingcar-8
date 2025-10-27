@@ -1,10 +1,12 @@
 import InputView from './views/InputView.js';
+import OutputView from './views/OutputView.js';
 import Validator from './utils/Validator.js';
 import RacingGame from './models/RacingGame.js';
 
 class App {
     async run() {
         const inputView = new InputView();
+        const outputView = new OutputView();
         const validator = new Validator();
 
         const carNamesInput = await inputView.readCarNames();
@@ -15,10 +17,15 @@ class App {
 
         const game = new RacingGame(carNames);
 
-        // TODO: Step 6에서 OutputView 구현 예정
+        outputView.printResultHeader();
+
         for (let i = 0; i < round; i++) {
             game.playRound();
+            outputView.printRoundResult(game.getCars());
         }
+
+        const winners = game.getWinners();
+        outputView.printWinners(winners);
     }
 }
 
