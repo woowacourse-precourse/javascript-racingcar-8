@@ -1,3 +1,4 @@
+// @ts-nocheck
 import App from "../src/App.js";
 import { MissionUtils } from "@woowacourse/mission-utils";
 
@@ -31,7 +32,7 @@ describe("자동차 경주", () => {
     app = new App();
   })
 
-  test("기능 테스트 1: 최소 횟수 시도", async () => {
+  test("최소 횟수 시도", async () => {
     // given
     const MOVING_FORWARD = 4;
     const STOP = 3;
@@ -51,7 +52,7 @@ describe("자동차 경주", () => {
     });
   });
 
-  test("기능 테스트2: 최대 횟수 시도", async () => {
+  test("최대 횟수 시도", async () => {
     // given
     const MOVING_FORWARD = 4;
     const STOP = 3;
@@ -59,8 +60,23 @@ describe("자동차 경주", () => {
     const logs = ["pobi : -------------", "woni : -------------", "최종 우승자 : pobi, woni"];
     const logSpy = getLogSpy();
 
+    const pobiMoves = [
+      ...Array(15).fill(MOVING_FORWARD),
+      ...Array(5).fill(STOP)
+    ];
+    const woniMoves = [
+      ...Array(15).fill(MOVING_FORWARD),
+      ...Array(5).fill(STOP)
+    ];
+    const randoms = [];
+
+    for (let i = 0; i < 20; i++) {
+      randoms.push(pobiMoves[i]);
+      randoms.push(woniMoves[i]);
+    }
+    
     mockQuestions(inputs);
-    mockRandoms([MOVING_FORWARD, STOP]);
+    mockRandoms(randoms);
 
     // when
     await app.run();
