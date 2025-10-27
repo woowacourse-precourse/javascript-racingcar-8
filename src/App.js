@@ -10,11 +10,13 @@ class App {
     this.cars = this.carNameSplitter(carNames);
     this.carsRaceProgress = new Array(this.cars.length).fill().map(_ => []);
     const round = Number(await Console.readLineAsync("시도할 횟수는 몇 회인가요?\n"));
+    Console.print("");
     
     if (!Number.isInteger(round)) { 
       throw new Error("[ERROR] 올바른 정수를 입력해주세요.");
     }
 
+    Console.print("실행 결과");
     for (let i = 0; i < round; i++) { 
       this.doRace();
     }
@@ -39,11 +41,11 @@ class App {
       }
     }
     this.printRaceRound();
-    Console.print('\n');
+    Console.print("");
   }
   printRaceRound() { 
     for (let i = 0; i < this.cars.length; i++) { 
-      Console.print(`${this.cars[i]} : ${this.carsRaceProgress[i]}\n`);
+      Console.print(`${this.cars[i]} : ${this.carsRaceProgress[i].join("")}`);
     }
   }
   printRaceWinner() { 
