@@ -1,57 +1,43 @@
 import App from '../src/App.js';
+import { ERROR_MESSAGES } from '../src/constant/errorMessages.js';
 
 import { mockQuestions } from '../src/util/mock.js';
 
 describe('에러 예외처리 테스트', () => {
-  test('자동차 이름이 빈 문자열(입력 X)인 경우, 에러를 발생시킨다.', async () => {
-    const inputs = ['pobi,,woni'];
-    mockQuestions(inputs);
+  test.each([
+    [
+      '자동차 이름이 1자 미만인',
+      ['pobi,,woni'],
+      ERROR_MESSAGES.INVALID_CAR_NAME,
+    ],
+    [
+      '자동차 이름이 5자 초과인',
+      ['pobi,woni,javaji'],
+      ERROR_MESSAGES.INVALID_CAR_NAME,
+    ],
+    [
+      '자동차 이름이 중복인',
+      ['pobi,woni,pobi'],
+      ERROR_MESSAGES.DUPLICATED_CAR_NAME,
+    ],
+    [
+      '시도 횟수가 숫자가 아닌',
+      ['pobi,woni', 'a'],
+      ERROR_MESSAGES.INVALID_GAMECOUNT,
+    ],
+    [
+      '시도 횟수가 0 이하인',
+      ['pobi,woni', '0'],
+      ERROR_MESSAGES.COUNT_MUST_BE_POSITIVE,
+    ],
+  ])(
+    '에러 예외처리: %s 경우, 에러를 발생시킨다.',
+    async (testName, inputs, expectedError) => {
+      mockQuestions(inputs);
 
-    const app = new App();
+      const app = new App();
 
-    await expect(app.run()).rejects.toThrow(
-      '[ERROR] 자동차 이름은 1자 이상, 5자 이하여야 합니다.',
-    );
-  });
-  test('자동차 이름이 5자 초과인 경우, 에러를 발생시킨다.', async () => {
-    const inputs = ['pobi,woni,javaji'];
-    mockQuestions(inputs);
-
-    const app = new App();
-
-    await expect(app.run()).rejects.toThrow(
-      '[ERROR] 자동차 이름은 1자 이상, 5자 이하여야 합니다.',
-    );
-  });
-  test('자동차 이름이 중복되는 경우, 에러를 발생시킨다.', async () => {
-    const inputs = ['pobi,woni,pobi'];
-    mockQuestions(inputs);
-
-    const app = new App();
-
-    await expect(app.run()).rejects.toThrow(
-      '[ERROR] 자동차 이름은 중복될 수 없습니다.',
-    );
-  });
-
-  test('시도 횟수가 숫자가 아닌 경우, 에러를 발생시킨다.', async () => {
-    const inputs = ['pobi,woni', 'a'];
-    mockQuestions(inputs);
-
-    const app = new App();
-
-    await expect(app.run()).rejects.toThrow(
-      '[ERROR] 시도할 횟수는 숫자여야 합니다.',
-    );
-  });
-  test('시도 횟수가 0 이하인 경우, 에러를 발생시킨다.', async () => {
-    const inputs = ['pobi,woni', '0'];
-    mockQuestions(inputs);
-
-    const app = new App();
-
-    await expect(app.run()).rejects.toThrow(
-      '[ERROR] 시도할 횟수는 1 이상이여야 합니다.',
-    );
-  });
+      await expect(app.run()).rejects.toThrow(expectedError);
+    },
+  );
 });
