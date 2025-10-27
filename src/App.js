@@ -2,6 +2,8 @@ import { Console } from '@woowacourse/mission-utils';
 
 import CarRacing from './CarRacing.js';
 
+import { INPUT, OUTPUT } from './constants.js';
+
 class App {
   async run() {
     const { inputs, attemps } = await this.input();
@@ -15,9 +17,9 @@ class App {
   }
 
   async input() {
-    const inputs = await Console.readLineAsync('경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n');
+    const inputs = await Console.readLineAsync(`${INPUT.INPUT_CAR_NAME}\n`);
 
-    const attemps = await Console.readLineAsync('시도할 횟수는 몇 회인가요?\n');
+    const attemps = await Console.readLineAsync(`${INPUT.INPUT_ATTEMPS}\n`);
 
     if (!attemps) throw new Error('[ERROR]');
 
@@ -33,7 +35,7 @@ class App {
       });
     });
 
-    Console.print(`\n최종 우승자 : ${finalWinner.join(',')}`);
+    Console.print(`\n${OUTPUT.FINAL_RESULT} : ${finalWinner.join(',')}`);
   }
 }
 
