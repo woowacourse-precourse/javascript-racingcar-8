@@ -1,0 +1,5 @@
+﻿const MOVE_THRESHOLD = 4;
+const RANDOM_MIN = 0;
+const RANDOM_MAX = 9;
+
+export { MOVE_THRESHOLD, RANDOM_MIN, RANDOM_MAX };
