@@ -26,6 +26,13 @@ class Car {
       throw new Error("이름은 1자 이상이어야 해요.");
     }
   }
+
+  move(moving) {
+    if (moving <= 0) {
+      throw new Error("이동 거리는 0보다 커야 해요.");
+    }
+    this._location += moving;
+  }
 }
 
 export default Car;
