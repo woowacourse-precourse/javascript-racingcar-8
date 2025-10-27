@@ -1,5 +1,5 @@
 const Validator = {
-  validateCarNames(cars) {
+  CarNames(cars) {
     if (cars.trim() === "") {
       throw new Error("[ERROR] 자동차 이름은 빈 문자열일 수 없습니다.");
     }

@@ -4,7 +4,7 @@ import Validator from "./Validator.js";
 class App {
   async run() {
     const carNames = await InputView.readCarNames();
-    Validator.validateCarNames(carNames);
+    Validator.CarNames(carNames);
   }
 }
 
