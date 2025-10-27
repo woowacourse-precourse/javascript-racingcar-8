@@ -1,6 +1,6 @@
 import Racing from "./Model/Racing.js"
 import Prompt from "./Ui/prompt.js"
-import PromptValidator from "./Validator/PromptValidator.js"
+import PromptValidator from "./Ui/PromptValidator.js"
 
 class App {
   async run() {

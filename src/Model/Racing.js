@@ -2,6 +2,8 @@ import { MissionUtils } from "@woowacourse/mission-utils"
 
 class Racing { 
     #board
+    #nameIndex = 0
+    #locationIndex = 1
 
     constructor(carNames, time) {
         const carNameTokens = this.#splitString(carNames)
@@ -11,6 +13,11 @@ class Racing {
 
     getBoard() {
         return this.#board
+    }
+
+    /* 함수 테스트 위한 setter 함수 */
+    setBoard(board) {
+        this.#board = board
     }
 
     #splitString(string) {
@@ -36,20 +43,19 @@ class Racing {
 
     startRacing() {
         for (const car of this.#board) {
-            if (this.#determineMove() === true) car[1] += 1
+            if (this.#determineMove() === true) car[this.#locationIndex] += 1
         } 
     }
 
-    #getLeaderLocation() {
-        const idx = 1; 
-        return Math.max.apply(null, this.board.map((car) => car[idx]));
+    #getLeaderLocation() { 
+        return Math.max.apply(null, this.#board.map((car) => car[this.#locationIndex]));
     }
     
     checkWinner() {
         const leaderCurrent = this.#getLeaderLocation()
         let winner = []
         for (const car of this.#board) {
-            if (car[1] === leaderCurrent) winner.push(car[0])
+            if (car[this.#locationIndex] === leaderCurrent) winner.push(car[this.#nameIndex])
         }
         return winner
     }
