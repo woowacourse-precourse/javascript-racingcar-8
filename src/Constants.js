@@ -1,0 +1,5 @@
+export const GAME_RULES=Object.freeze({
+    MOVE_FORWARD_CONDITION:4,
+    MIN_RANDOM_NUMBER:0,
+    MAX_RANDOM_NUMBER:9,
+});
