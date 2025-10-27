@@ -26,13 +26,13 @@ describe('InputView 테스트', () => {
     expect(input).toBe('pobi,woni,jun');
   });
 
-  test('readGameTurns: 올바른 프롬프트 메시지를 출력하고 입력값을 반환한다.', async () => {
+  test('readGameRounds: 올바른 프롬프트 메시지를 출력하고 입력값을 반환한다.', async () => {
     // given
     const inputs = ['5'];
     mockQuestions(inputs);
 
     // when
-    const input = await InputView.readGameTurns();
+    const input = await InputView.readGameRounds();
 
     // then
     expect(MissionUtils.Console.readLineAsync).toHaveBeenCalledWith(
