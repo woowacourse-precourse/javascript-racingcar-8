@@ -10,6 +10,15 @@ const OutputView = {
             Console.print("");
         });
     },
+
+    printWinners(winners) {
+        Console.print(`최종 우승자 : ${winners.join(", ")}`);
+    },
+
+    printResult({rounds, winners}) {
+        this.printRoundResult(rounds);
+        this.printWinners(winners);
+    },
 };
 
 export default OutputView;

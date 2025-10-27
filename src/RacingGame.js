@@ -20,11 +20,9 @@ class RacingGame {
 
     validateTryCount(tryCount) {
         const count = Number(tryCount);
-
         if (!Number.isInteger(count) || count <= 0) {
             throw new Error("[ERROR] 시도 횟수는 1 이상의 정수여야 합니다.");
         }
-
         return count;
     }
 
@@ -42,7 +40,17 @@ class RacingGame {
             rounds.push(this.cars.map((car) => ({name: car.name, position: car.position})));
         }
 
-        return rounds;
+        const winners = this.getWinners();
+        return {rounds, winners};
+    }
+
+    getWinners() {
+        const maxPosition = Math.max(...this.cars.map((car) => car.position));
+        const winners = this.cars
+            .filter((car) => car.position === maxPosition)
+            .map((car) => car.name);
+
+        return winners;
     }
 }
 

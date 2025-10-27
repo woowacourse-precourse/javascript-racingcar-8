@@ -1,4 +1,4 @@
-import { Console } from "@woowacourse/mission-utils";
+import {Console} from "@woowacourse/mission-utils";
 import InputView from "./InputView.js";
 import RacingGame from "./RacingGame.js";
 import OutputView from "./OutputView.js";
@@ -10,9 +10,9 @@ class App {
             const tryCount = await InputView.readTryCount();
 
             const game = new RacingGame(carNames, tryCount);
-            const results = game.startRace();
+            const result = game.startRace();
 
-            OutputView.printRoundResult(results);
+            OutputView.printResult(result);
         } catch (error) {
             Console.print(error.message);
         }
