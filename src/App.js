@@ -3,8 +3,11 @@ import Validator from "./Validator.js";
 
 class App {
   async run() {
-    const carNames = await InputView.readCarNames();
-    Validator.CarNames(carNames);
+    const cars = await InputView.readCarNames();
+    Validator.CarNames(cars);
+
+    const rounds = await InputView.readRaceRounds();
+    Validator.RaceRounds(rounds);
   }
 }
 
