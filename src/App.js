@@ -109,5 +109,12 @@ export class App {
     });
     return PLAY_RESULT;
   }
+  calcRank(MAX_RANK) {
+    const GET_MAX_SCORE = Math.max(...MAX_RANK.map((player) => player.score));
+    const GET_MAX_PLAYER = MAX_RANK.filter(
+      (player) => player.score === GET_MAX_SCORE
+    );
+    return GET_MAX_PLAYER;
+  }
 }
 export default App;

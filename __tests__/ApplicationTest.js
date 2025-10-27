@@ -123,12 +123,22 @@ test("전진 구분자가 숫자로 변환하는지 검증 테스트", () => {
   expect(RESULT[1].score).toBe(1);
 });
 
-// 4이상 동작하는지
-// 난수가 -로 변환되는지 확인
-// 지정한 이동횟수만 큼 함수가 실행되는지
-// 구분자 - 길이가 가 다시 숫자로 변환되는지
-// 가장 큰 수를 반환하는지, 같은 수를 찾는지
-// 우승자가 2명이면 구분자로 구분하여 반환하는지
+test("전진 횟수가 최댓값인 플레이어 반환 검증 테스트", () => {
+  const app = new App();
+  const PLAY_RECORD = [
+    { user: "dog", randomNum: "---", score: 3 },
+    { user: "cat", randomNum: "-", score: 1 },
+    { user: "bear", randomNum: "-", score: 3 },
+  ];
+  const MAX_NUM = 3;
+  const RESULT = app.calcRank(PLAY_RECORD);
+
+  RESULT.forEach((player) => {
+    expect(player.score).toBe(MAX_NUM);
+  });
+  expect(RESULT).toHaveLength(2);
+});
+
 describe("자동차 경주", () => {
   test("기능 테스트", async () => {
     // given
