@@ -1,4 +1,4 @@
-import { createCar, moveCar } from "../src/domain/Car";
+import { checkCanMove, createCar, moveCar } from "../src/domain/Car";
 
 describe("carTest", () => {
   describe("createCar 함수", () => {
@@ -22,6 +22,20 @@ describe("carTest", () => {
         name: "donut",
         position: 1,
       });
+    });
+  });
+
+  describe("checkCanMove 함수", () => {
+    it("4 이상인 경우 true를 반환한다", () => {
+      expect(checkCanMove(4)).toBe(true);
+      expect(checkCanMove(7)).toBe(true);
+      expect(checkCanMove(9)).toBe(true);
+    });
+
+    it("4 미만인 경우 false를 반환한다", () => {
+      expect(checkCanMove(0)).toBe(false);
+      expect(checkCanMove(2)).toBe(false);
+      expect(checkCanMove(3)).toBe(false);
     });
   });
 });
