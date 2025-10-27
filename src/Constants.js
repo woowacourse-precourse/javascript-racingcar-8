@@ -8,6 +8,8 @@ export const ERROR_MESSAGES = {
   PREFIX: "[ERROR]",
   INVALID_CAR_NAME_LENGTH: "자동차 이름은 5자 이하만 가능합니다.",
   EMPTY_CAR_NAME: "자동차 이름은 공백이거나 비어있을 수 없습니다.",
+  INVALID_TRY_COUNT_NOT_A_NUMBER: "시도할 횟수는 숫자여야 합니다.",
+  INVALID_TRY_COUNT_MINIMUM: "시도할 횟수는 1 이상이어야 합니다.",
 };
 
 export const GAME_CONFIG = {

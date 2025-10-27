@@ -19,3 +19,21 @@ export const validateCarNames = (carNamesInput) => {
 
   return carNames.map((name) => name.trim());
 };
+
+export const validateTryCount = (tryCountInput) => {
+  const tryCount = Number(tryCountInput);
+
+  if (isNaN(tryCount) || !Number.isInteger(tryCount)) {
+    throw new Error(
+      `${ERROR_MESSAGES.PREFIX} ${ERROR_MESSAGES.INVALID_TRY_COUNT_NOT_A_NUMBER}`
+    );
+  }
+
+  if (tryCount < 1) {
+    throw new Error(
+      `${ERROR_MESSAGES.PREFIX} ${ERROR_MESSAGES.INVALID_TRY_COUNT_MINIMUM}`
+    );
+  }
+
+  return tryCount;
+};

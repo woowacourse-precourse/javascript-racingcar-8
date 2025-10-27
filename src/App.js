@@ -8,6 +8,7 @@ class App {
     const carNames = validateCarNames(carNamesInput);
 
     const tryCountInput = await Console.readLineAsync(MESSAGES.INPUT_TRY_COUNT);
+    const tryCount = validateTryCount(tryCountInput);
   }
 }
 
