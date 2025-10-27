@@ -70,6 +70,13 @@ class App {
     if (carNames.some((name) => name.length > 5))
       throw new Error('[ERROR] 자동차의 이름은 5글자를 초과할 수 없습니다.');
   }
+
+  validateCommaDelimiter(input) {
+    if (!input.includes(','))
+      throw new Error(
+        '[ERROR] 구분자가 잘못되었습니다. 이름은 쉼표(,)를 기준으로 구분해주세요.'
+      );
+  }
 }
 
 export default App;
