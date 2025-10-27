@@ -1,5 +1,7 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
 
+// 변수명이 안모여있는 것은 괜찮을까?
+// 경주 자동차 2개 이상 readme도 추가
 class App {
   async run() {
     const carNamesInput = (
@@ -15,6 +17,18 @@ class App {
     );
 
     const attempts = this.validateAttempts(attemptsInput);
+
+    MissionUtils.Console.print("실행 결과\n");
+
+    const distanceMap = new Map();
+
+    for (var i = 0; i < attempts; i++) {
+      carNames.forEach((carName) => {
+        this.updateDistance(distanceMap, carName);
+      });
+
+      this.printDistance(distanceMap);
+    }
   }
 
   validateCarNames(carNames) {
@@ -59,6 +73,26 @@ class App {
     } else {
       return false;
     }
+  }
+
+  updateDistance(distanceMap, carName) {
+    const canMove = this.canMove();
+
+    if (!distanceMap.has(carName)) {
+      distanceMap.set(carName, 0);
+    }
+
+    if (canMove) {
+      distanceMap.set(carName, distanceMap.get(carName) + 1);
+    }
+  }
+
+  printDistance(distanceMap) {
+    distanceMap.forEach((distance, carName) => {
+      MissionUtils.Console.print(`${carName} : ${"-".repeat(distance)}`);
+    });
+
+    MissionUtils.Console.print("\n");
   }
 }
 
