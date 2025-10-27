@@ -43,6 +43,27 @@ class Game {
       roundIndex += 1;
     }
   }
+
+  static getMaxPosition(cars) {
+    let maxPosition = 0;
+    for (const car of cars) {
+      if (car.pos > maxPosition) {
+        maxPosition = car.pos;
+      }
+    }
+    return maxPosition;
+  }
+
+  static determineWinners(cars) {
+    const maxPosition = Game.getMaxPosition(cars);
+    const winners = [];
+    for (const car of cars) {
+      if (car.pos === maxPosition) {
+        winners.push(car.name);
+      }
+    }
+    return winners;
+  }
 }
 
 export default Game;

@@ -38,6 +38,9 @@ class RacingGame {
           }
         }
       );
+
+      const winners = Game.determineWinners(raceCars);
+      MissionUtils.Console.print(Format.winnersLine(winners));
     } catch (error) {}
   }
 }
