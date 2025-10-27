@@ -18,6 +18,22 @@ class Validation {
     }
     return names;
   }
+
+  static validateNames(names) {
+    if (!Array.isArray(names) || names.length === 0) {
+      Validation.fail(MESSAGES.ERROR.MIN_ONE_CAR);
+    }
+    const seen = new Set();
+    for (const n of names) {
+      if (n.length < 1 || n.length > 5) {
+        Validation.fail(MESSAGES.ERROR.NAME_LENGTH(n));
+      }
+      if (seen.has(n)) {
+        Validation.fail(MESSAGES.ERROR.DUP_NAME(n));
+      }
+      seen.add(n);
+    }
+  }
 }
 
 export default Validation;
