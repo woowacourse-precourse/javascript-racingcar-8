@@ -3,6 +3,11 @@ export const INPUT_MESSAGES = {
   TRY_COUNT: "시도할 횟수는 몇 회인가요? ",
 };
 
+export const OUTPUT_MESSAGES = {
+  RESULT_TITLE: "실행 결과",
+  WINNER_PREFIX: "최종 우승자 : ",
+};
+
 export const ERROR_MESSAGES = {
   EMPTY_NAME: "[ERROR] 이름은 공백일 수 없습니다.",
   NAME_TOO_LONG: "[ERROR] 이름은 5자 이하만 가능합니다.",
