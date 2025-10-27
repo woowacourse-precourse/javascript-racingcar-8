@@ -14,6 +14,8 @@ class RacingGame {
             this.moveAllCars();
             OutputView.printRound(this.cars);
         }
+        const winners = this.findWinners();
+        OutputView.printWinners(winners);
     }
 
     moveAllCars() {
@@ -22,6 +24,12 @@ class RacingGame {
             if(randomValue >= 4)
                 car.moveForward();
         });
+    }
+
+    findWinners() {
+        const maxPosition = Math.max(...this.cars.map((car) => car.position));
+        return this.cars.filter((car) => car.position === maxPosition)
+        .map((car) => car.name);
     }
 }
 

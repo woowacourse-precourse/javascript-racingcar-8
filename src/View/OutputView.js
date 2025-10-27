@@ -12,6 +12,10 @@ const OutputView = {
         });
         Console.print("");
     },
+
+    printWinners(winners) {
+        Console.print(`${EXPLAIN.winner}${winners.join(", ")}`);
+    },
 };
 
 export default OutputView;
