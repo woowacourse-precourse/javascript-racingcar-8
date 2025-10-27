@@ -1,3 +1,5 @@
+import MESSAGES from "../constants/messages.js";
+
 class Format {
   static progressLine(name, position) {
     let progressBar = "";

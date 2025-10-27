@@ -1,4 +1,4 @@
-import MESSAGES from "../constants/message.js";
+import MESSAGES from "../constants/messages.js";
 
 class Validation {
   static fail(msg) {

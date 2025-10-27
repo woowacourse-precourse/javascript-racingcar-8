@@ -15,3 +15,5 @@ const MESSAGES = {
     WINNERS_PREFIX: "최종 우승자 : ",
   },
 };
+
+export default MESSAGES;
