@@ -26,6 +26,7 @@ class Racing {
         let cars = []
         for (let car of carNames) {
             const carName = this.#trimCarName(car)
+            this.#checkDuplicated(carName, cars)
             cars.push(carName)
         }
         return cars
@@ -35,6 +36,12 @@ class Racing {
         const carName = car.trim()
         if (carName.length === 0) throw new Error(ERROR.UNDEFINED_CAR_NAME)
         return carName
+    }
+
+    #checkDuplicated(name, arr) {
+        if (arr.includes(name)) {
+            throw new Error(ERROR.NOT_DUPLICATION_CAR_NAME)
+        }
     }
 
     #appendScores(cars) {

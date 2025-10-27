@@ -22,6 +22,11 @@ describe('Racing 클래스 테스트', () => {
                 ['woni', 0]
             ])
         })
+
+        test('중복된 이름의 자동차는 있을 수 없다.', () => {
+            expect(() => new Racing('pobi,pobi', 5))
+                .toThrow(ERROR.NOT_DUPLICATION_CAR_NAME)
+        })
     })
 
     describe('경주 시작 테스트', () => {
