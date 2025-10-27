@@ -3,7 +3,15 @@ import { Console } from '@woowacourse/mission-utils';
 class App {
   async run() {
     const { inputs, attemps } = await this.input();
-    this.output();
+
+    const races = [
+      [
+        { name: 'pobi', scope: 1 },
+        { name: 'woni', scope: 0 },
+      ],
+    ];
+    const finalWinner = ['pobi'];
+    this.output({ races, finalWinner });
   }
 
   async input() {
@@ -16,14 +24,16 @@ class App {
     return { inputs, attemps };
   }
 
-  async output() {
-    Console.print('\n실행결과');
+  async output({ races, finalWinner }) {
+    races.forEach((race) => {
+      const raceResult = race.map((v) => `${v.name} : ${'-'.repeat(v.score)}`);
 
-    ['pobi : -', 'woni : '].forEach((v) => {
-      Console.print(v);
+      raceResult.forEach((v) => {
+        Console.print(`${v}\n`);
+      });
     });
 
-    Console.print('\n최종 우승자 : pobi');
+    Console.print(`\n최종 우승자 : ${finalWinner.join(',')}`);
   }
 }
 
