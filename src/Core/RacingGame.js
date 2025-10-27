@@ -1,5 +1,6 @@
 import Car from "../domain/Car.js";
 import RandomUtil from "../utils/RandomUtil.js";
+import OutputView from "../View/OutputView.js";
 
 class RacingGame {
     constructor(carNames, tryCount) {
@@ -7,7 +8,15 @@ class RacingGame {
         this.tryCount = tryCount;
     }
 
-    moveAllCar() {
+    start() {
+        OutputView.printResultTitle();
+        for(let i = 0; i < this.tryCount; i++) {
+            this.moveAllCars();
+            OutputView.printRound(this.cars);
+        }
+    }
+
+    moveAllCars() {
         this.cars.forEach((car) => {
             const randomValue = RandomUtil.getRamdomNumber();
             if(randomValue >= 4)
