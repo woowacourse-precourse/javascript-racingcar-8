@@ -1,15 +1,6 @@
-import { Console } from '@woowacourse/mission-utils';
-
 import App from '../src/App.js';
 
-const mockQuestions = (inputs) => {
-  Console.readLineAsync = jest.fn();
-
-  Console.readLineAsync.mockImplementation(() => {
-    const input = inputs.shift();
-    return Promise.resolve(input);
-  });
-};
+import { mockQuestions } from '../src/util/mock.js';
 
 describe('에러 예외처리 테스트', () => {
   test('자동차 이름이 빈 문자열(입력 X)인 경우, 에러를 발생시킨다.', async () => {
