@@ -9,10 +9,15 @@ class App {
             const tryCount = await InputView.readTryCount();
 
             const game = new RacingGame(carNames, tryCount);
+            const results = game.startRace();
 
-            Console.print(`자동차 객체 생성 완료!`);
-            game.cars.forEach((car) => {
-                Console.print(`${car.name} : ${car.position}`);
+            Console.print("실행 결과\n");
+            results.forEach((round, index) => {
+                Console.print(`🏁 ${index + 1}번째 시도`);
+                round.forEach((car) => {
+                    Console.print(`${car.name} : ${"-".repeat(car.position)}`);
+                });
+                Console.print("");
             });
         } catch (error) {
             Console.print(error.message);

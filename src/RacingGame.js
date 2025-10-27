@@ -1,3 +1,4 @@
+import {Random} from "@woowacourse/mission-utils";
 import Car from "./Car.js";
 
 class RacingGame {
@@ -25,6 +26,23 @@ class RacingGame {
         }
 
         return count;
+    }
+
+    startRace() {
+        const rounds = [];
+
+        for (let i = 0; i < this.tryCount; i += 1) {
+            this.cars.forEach((car) => {
+                const randomNumber = Random.pickNumberInRange(0, 9);
+                if (randomNumber >= 4) {
+                    car.move(true);
+                }
+            });
+
+            rounds.push(this.cars.map((car) => ({name: car.name, position: car.position})));
+        }
+
+        return rounds;
     }
 }
 
