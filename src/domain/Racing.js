@@ -35,6 +35,13 @@ class Racing {
       }
     });
   }
+
+  getWinner() {
+    const maxLocation = Math.max(...this._players.map((car) => car.location));
+    return this._players
+      .filter((car) => car.location === maxLocation)
+      .map((car) => car.name);
+  }
 }
 
 export default Racing;
