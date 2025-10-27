@@ -27,6 +27,14 @@ class Racing {
       ) >= RACING_VALIDATION.THRESHOLD
     );
   }
+
+  race() {
+    this._players.forEach((car) => {
+      if (this.isMove()) {
+        car.move(1);
+      }
+    });
+  }
 }
 
 export default Racing;
