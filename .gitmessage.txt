@@ -1,0 +1,7 @@
+#<type>(<scope>): <제목 50자 이내, 마침표X>
+
+# 왜 + 무엇을 
+
+# type 가이드 : feat | fix | docs | style | refactor | perf | test | chore | build | ci | revert
+# scope 예시 : input, rule, round, result, output, app, validation 등
+# 규칙 : 제목/본문 사이 빈 줄 1개, 제목 끝에 마침표 금지, 이슈/PR 번호 금지
