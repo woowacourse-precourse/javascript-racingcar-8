@@ -1,6 +1,7 @@
-import {Console} from "@woowacourse/mission-utils";
+import { Console } from "@woowacourse/mission-utils";
 import InputView from "./InputView.js";
 import RacingGame from "./RacingGame.js";
+import OutputView from "./OutputView.js";
 
 class App {
     async run() {
@@ -11,14 +12,7 @@ class App {
             const game = new RacingGame(carNames, tryCount);
             const results = game.startRace();
 
-            Console.print("실행 결과\n");
-            results.forEach((round, index) => {
-                Console.print(`🏁 ${index + 1}번째 시도`);
-                round.forEach((car) => {
-                    Console.print(`${car.name} : ${"-".repeat(car.position)}`);
-                });
-                Console.print("");
-            });
+            OutputView.printRoundResult(results);
         } catch (error) {
             Console.print(error.message);
         }
