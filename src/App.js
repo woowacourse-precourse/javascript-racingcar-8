@@ -18,15 +18,15 @@ class App {
     Console.print('\n실행 결과');
 
     for(let i=0; i<inputTry; i++) {
-      AdvanceCalculate(carMap);
+      advanceCalculate(carMap);
     }
 
-    const winnerArr = WinnerJudgment(carMap);
-    WinnerPrint(winnerArr);
+    const winnerArr = findWinners(carMap);
+    printWinners(winnerArr);
   }
 }
 
-function RandomNumberPick() {
+function pickRandomNumber() {
   return Random.pickNumberInRange(0, 9);
 }
 
@@ -35,50 +35,37 @@ function isAdvance(n) {
   else return false;
 }
 
-function AdvanceCalculate(carList) {
+function advanceCalculate(carList) {
   carList.forEach((count, name) => {
-    const randomNumber = RandomNumberPick();
+    const randomNumber = pickRandomNumber();
 
     if (isAdvance(randomNumber)) carList.set(name, count + 1);
   });
 
-  printForm(carList);
+  printRoundResult(carList);
   Console.print('');
 }
 
-function printForm(carList) {
+function printRoundResult(carList) {
   carList.forEach((count, name) => {
     Console.print(`${name} : ${'-'.repeat(count)}`);
   });
 }
 
-function WinnerJudgment(carList) {
-  // 우승자는 한 명 이상이라고 했으니, 아무도 전진을 하지 못했다면 모두가 우승자
-  // 우승자가 여러 명일 때의 출력은 입력순
-  let maxCount = 0;
-  const winner = [];
+function findWinners(carList) {
+  const maxCount = Math.max(...carList.values());
+  const winners = [];
+
   carList.forEach((count, name) => {
     if (count === maxCount) {
-      winner.push(name);
-      maxCount = count;
-    } else if (count > maxCount) {
-      winner.length = 0;
-      winner.push(name);
-      maxCount = count;
+      winners.push(name);
     }
   })
 
-  if (maxCount === 0) {  // 모두가 우승자
-    carList.forEach((_, name) => {
-      winner.push(name);
-    });
-    return winner
-  } else {  // winner에 저장된 사람들이 우승자
-    return winner
-  }
+  return winners;
 }
 
-function WinnerPrint(winnerList) {
+function printWinners(winnerList) {
   Console.print(`최종 우승자 : ${winnerList.join(', ')}`);
 }
 
