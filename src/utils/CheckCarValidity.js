@@ -1,0 +1,27 @@
+export function checkCarValidity(input) {
+	const carNames = input.split(',');
+
+	_validateCarNameLength(carNames);
+	_validateCarNameSeparator(input);
+	_validateCarCount(carNames);
+
+	return carNames;
+}
+
+function _validateCarNameLength(carNames) {
+	if (carNames.some((carName) => carName.length > 5)) {
+		throw new Error('자동차 이름은 5자리 이하로 입력해주세요.');
+	}
+}
+
+function _validateCarNameSeparator(input) {
+	if (!input.includes(',')) {
+		throw new Error('자동차 이름은 쉼표(,)로 구분해주세요.');
+	}
+}
+
+function _validateCarCount(carNames) {
+	if (carNames.length < 2) {
+		throw new Error('자동차는 최소 2대 이상이어야 합니다.');
+	}
+}
