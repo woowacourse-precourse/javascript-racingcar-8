@@ -16,9 +16,10 @@ class App {
 
     const game = new RacingGame(carNames, tryCount);
     await game.start();
-    
+
     } catch(error) {
       Console.print(error.message);
+      throw error;
     }
   }
 }
