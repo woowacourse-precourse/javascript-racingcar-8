@@ -14,7 +14,12 @@ class App {
 
             OutputView.printResult(result);
         } catch (error) {
-            Console.print(error.message);
+            if (!error.message.startsWith("[ERROR]")) {
+                Console.print(`[ERROR] ${error.message}`);
+            } else {
+                Console.print(error.message);
+            }
+
         }
     }
 }
