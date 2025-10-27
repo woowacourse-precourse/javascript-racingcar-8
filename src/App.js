@@ -12,7 +12,11 @@ class App {
     const tryCount = this.parseAndValidateTryCount(tryCountInput);
   
     const cars = carNames.map((name) => new Car(name));  
+    
     this.#runRace(cars, tryCount);
+
+    const winnerNames = this.#findWinners(cars);
+    this.#printWinners(winnerNames);
   
   }
 
@@ -31,20 +35,20 @@ class App {
   }
 
   parseAndValidateCarNames(input) {
-    //공백 처리를 포함한 분리
+    
     const names = input.split(",").map((name) => name.trim());
 
-    //5자 이상 이름
+
     if (names.some((name) => name.length > 5)) {
       throw new Error("[ERROR] 자동차 이름은 5자 이하만 가능합니다.");
     }
 
-    //이름이 공백인 경우
+
     if (names.some((name) => name.length === 0)) {
       throw new Error("[ERROR] 자동차 이름은 공백일 수 없습니다.");
     }
 
-    //이름 중복
+
     const uniqueNames = new Set(names);
     if (uniqueNames.size !== names.length) {
       throw new Error("[ERROR] 자동차 이름은 중복될 수 없습니다.");
@@ -68,8 +72,42 @@ class App {
     MissionUtils.Console.print("\n실행 결과");
 
     for (let i = 0; i < tryCount; i++) {
-      cars.move();
+      
+      for (const car of cars) {
+        car.move();
+      }
+      
+
+      this.#printRoundResult(cars);
+
+      MissionUtils.Console.print("");
     }
+  }
+
+  #printRoundResult(cars) {
+    cars.forEach((car) => {
+      const positionsString = '-'.repeat(car.getPosition());
+
+      MissionUtils.Console.print(
+        `${car.getName()} : ${positionsString}`
+      );
+    });
+  };
+
+  #findWinners(cars) {
+    const positions = cars.map((car) => car.getPosition());
+    const maxPosition = Math.max(...positions);
+    const winners = cars.filter(
+      (car) => car.getPosition() === maxPosition
+    );
+    return winners.map((winner) => winner.getName());
+  }
+
+  #printWinners(winnerNames) {
+    const nameString = winnerNames.join(', ');
+    MissionUtils.Console.print(
+      `최종 우승자 : ${nameString}`
+    );
   }
 }
 
