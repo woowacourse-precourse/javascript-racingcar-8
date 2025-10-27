@@ -1,13 +1,19 @@
 import { MissionUtils } from "@woowacourse/mission-utils"
 
 class Racing { 
+    #board
+
     constructor(carNames, time) {
-        const carNameTokens = this.splitString(carNames)
+        const carNameTokens = this.#splitString(carNames)
         this.time = time
-        this.board = this.appendScores(carNameTokens)
+        this.#board = this.#appendScores(carNameTokens)
     }
 
-    splitString(string) {
+    getBoard() {
+        return this.#board
+    }
+
+    #splitString(string) {
         let carNames = string.split(',')
         let cars = []
         for (let car of carNames) {
@@ -17,32 +23,32 @@ class Racing {
         return cars
     }
 
-    appendScores(cars) {
+    #appendScores(cars) {
         let board = []
         for (let car of cars) board.push([car, 0])
         return board
     }
 
-    determineMove() {
+    #determineMove() {
         const number = MissionUtils.Random.pickNumberInRange(0, 9)
         return number >= 4
     }
 
     startRacing() {
-        for (const car of this.board) {
-            if (this.determineMove() === true) car[1] += 1
+        for (const car of this.#board) {
+            if (this.#determineMove() === true) car[1] += 1
         } 
     }
 
-    getLeaderLocation() {
+    #getLeaderLocation() {
         const idx = 1; 
         return Math.max.apply(null, this.board.map((car) => car[idx]));
     }
     
     checkWinner() {
-        const leaderCurrent = this.getLeaderLocation()
+        const leaderCurrent = this.#getLeaderLocation()
         let winner = []
-        for (const car of this.board) {
+        for (const car of this.#board) {
             if (car[1] === leaderCurrent) winner.push(car[0])
         }
         return winner

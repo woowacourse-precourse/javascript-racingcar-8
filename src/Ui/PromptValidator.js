@@ -10,8 +10,8 @@ class PromptValidator {
         if (car.length > 5) throw new Error(ERROR.OVER_FIFTH_LENGTH)
     }
 
-    checkName(carArray) {
-        const carArr = carArray.split(",")
+    checkName() {
+        const carArr = this.names.split(",")
         for (const car of carArr) this.overLength(car)
     }
 
@@ -20,7 +20,7 @@ class PromptValidator {
     }
 
     run() {
-        this.checkName(this.names)
+        this.checkName()
         this.checkTime()
     }
 }

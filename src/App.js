@@ -19,7 +19,7 @@ class App {
     // 레이싱 횟수만큼 시도
     for (let i = 0; i < times; i++) {
       racing.startRacing()
-      prompt.printBoard(racing.board)
+      prompt.printBoard(racing.getBoard())
     }
 
     const winners = racing.checkWinner()
