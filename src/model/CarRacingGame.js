@@ -5,19 +5,19 @@ class CarRacingGame {
   #gameCount;
 
   constructor(carList, gameCount) {
-    this.carList = carList;
-    this.gameCount = gameCount;
+    this.#carList = carList;
+    this.#gameCount = gameCount;
   }
 
   playOneTurn() {
-    this.carList.forEach((car) => {
+    this.#carList.forEach((car) => {
       car.playOneGame(car.extractRandomNumber());
     });
   }
 
   getWinners() {
-    const maxSteps = Math.max(...this.carList.map((car) => car.getSteps()));
-    const winners = this.carList
+    const maxSteps = Math.max(...this.#carList.map((car) => car.getSteps()));
+    const winners = this.#carList
       .filter((car) => car.getSteps() === maxSteps)
       .map((car) => car.getCarName());
 
@@ -25,10 +25,10 @@ class CarRacingGame {
   }
 
   getCarList() {
-    return this.carList;
+    return this.#carList;
   }
   getGameCount() {
-    return this.gameCount;
+    return this.#gameCount;
   }
 }
 
