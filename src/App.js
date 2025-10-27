@@ -9,7 +9,11 @@ class App {
             const tryCount = await InputView.readTryCount();
 
             const game = new RacingGame(carNames, tryCount);
-            Console.print(`자동차 ${game.cars.length}대, 시도 횟수 ${game.tryCount}회로 설정되었습니다.`);
+
+            Console.print(`자동차 객체 생성 완료!`);
+            game.cars.forEach((car) => {
+                Console.print(`${car.name} : ${car.position}`);
+            });
         } catch (error) {
             Console.print(error.message);
         }

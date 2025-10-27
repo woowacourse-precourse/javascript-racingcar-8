@@ -5,6 +5,10 @@ class Car {
         this.position = 0;
     }
 
+    move(forward) {
+        if (forward) this.position += 1;
+    }
+
     validateName(name) {
         if (!name || name.trim() === "") {
             throw new Error("[ERROR] 자동차 이름은 빈 문자열일 수 없습니다.");
