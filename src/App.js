@@ -1,14 +1,13 @@
 import { Console } from "@woowacourse/mission-utils";
 import { RacingGame } from "./RacingGame.js";
+import { ERROR, PROMPT } from "./constants/messages.js";
 
 class App {
   async run() {
-    Console.print(
-      "경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)"
-    );
+    Console.print(PROMPT.ASK_NAMES);
     try {
       const nameLine = await Console.readLineAsync("");
-      Console.print("시도할 횟수는 몇 회인가요?");
+      Console.print(PROMPT.ASK_ATTEMPTS);
       const attemptLine = await Console.readLineAsync("");
 
       const game = new RacingGame(nameLine, attemptLine);
@@ -18,8 +17,7 @@ class App {
       this.#printBoards(result.boards);
       this.#printWinners(result.winners);
     } catch (error) {
-      const message =
-        error?.message ?? "[ERROR] 알 수 없는 오류가 발생했습니다.";
+      const message = error?.message ?? ERROR.UNKNOWN;
       Console.print(message);
       throw error;
     }
@@ -27,7 +25,7 @@ class App {
 
   #printExecutionHeader() {
     Console.print("");
-    Console.print("실행 결과");
+    Console.print(PROMPT.EXEC_HEADER);
   }
 
   #printBoards(boards) {
