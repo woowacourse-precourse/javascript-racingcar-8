@@ -3,13 +3,14 @@ import { MAX_CAR_NAME_LENGTH, MIN_NUMBER_OF_ROUNDS } from "./constants.js";
 
 export class Validator {
   static validateInputString(inputStr) {
-    if (inputStr === "") {
+    if (inputStr === undefined || inputStr === null || inputStr.trim() === "") {
       throw new Error(`[ERROR] 입력이 되지 않았습니다.`);
     }
   }
 
   static validateInputNumber(inputStr) {
-    if (isNaN(Number(inputStr))) {
+    this.validateInputString(inputStr);
+    if (isNaN(Number(inputStr.trim()))) {
       throw new Error(`[ERROR] 유효한 숫자를 입력해주세요.`);
     }
   }

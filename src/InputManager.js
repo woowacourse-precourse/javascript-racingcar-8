@@ -4,13 +4,13 @@ import { Validator } from "./Validator.js";
 export class InputManager {
   static async readInputString(msg) {
     const inputLine = await Console.readLineAsync(msg);
-    Validator.validateInputString(inputLine.trim());
+    Validator.validateInputString(inputLine);
     return inputLine.trim();
   }
 
   static async readInputNumber(msg) {
     const inputLine = await Console.readLineAsync(msg);
-    Validator.validateInputNumber(inputLine.trim());
+    Validator.validateInputNumber(inputLine);
     return +inputLine.trim();
   }
 
