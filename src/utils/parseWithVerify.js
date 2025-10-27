@@ -62,3 +62,39 @@ export function parseNameWithVerify(input) {
     
   return names;
 }
+
+/**
+ * parseNumberWithVerify() 는
+ * 자동차 경주를 시도할 횟수를 입력하는 순서에 입력된 숫자로 이루어진 문자열을 입력으로 받아,
+ * 형식에 맞는 입력이 들어왔는지 검증하고, 파싱하는 함수입니다.
+ * 형식에 맞다면, 입력된 숫자를 Number 형태로 반환하고,
+ * 형식에 맞지 않다면, 맞지 않은 이유가 적힌 에러 메세지와 함께 에러 발생 후 중단됩니다.
+ * 
+ * @param {String} inputNum 
+ * @returns {Number} resNum 
+ */
+export function parseNumberWithVerify(inputNum) {
+  let originNum = '';
+  let charArr = inputNum.split('');
+  
+  for (let i = 0; i<charArr.length; i++) {
+    if (charArr[i] >= '0' && charArr[i] <= '9') {
+      originNum += charArr[i];
+    } else {
+        throw new Error(
+          `[ERROR] 문자가 아닌, 1 이상, 20 이하 범위의 올바른 자연수를 입력해주세요.`
+        );
+    }
+  }
+  
+  let resNum = parseInt(originNum);
+  
+  if (resNum > 20 || resNum < 1) {
+    throw new Error(
+      '[ERROR] 1 이상, 20 이하 범위에 존재하는 올바른 자연수를 입력해주세요.'
+    );
+  }
+  
+  return resNum;    
+}
+  
