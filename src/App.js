@@ -12,6 +12,9 @@ class App {
     );
 
     const ATTEMPTS = this.validateAttempts(INPUT_ATTEMPTS);
+
+    Console.print("\n실행 결과\n");
+    const WINNERS = this.racing(CAR_OBJECTS, ATTEMPTS);
   }
   /**
    *
@@ -21,6 +24,34 @@ class App {
   parseInput(input) {
     return input.split(",").map((name) => name.trim());
   }
+  /**
+   * @param {Array} cars
+   * @param {Number} attempts
+   * @returns {Array} WINNERS_NAMES
+   */
+  racing(cars, attempts) {
+    for (let i = 0; i < attempts; i++) {
+      this.generateRandomNumbers(cars);
+      this.printRacingProgress(cars);
+    }
+    const WINNERS_NAMES = this.chooseWinners(cars);
+    return WINNERS_NAMES;
+  }
+  /**
+   *
+   * @param {Array} cars
+   * @returns {Array} cars
+   */
+  generateRandomNumbers(cars) {
+    cars.forEach((car) => {
+      const randomNumber = Random.pickNumberInRange(0, 9);
+      if (randomNumber >= 4) {
+        car.steps += 1;
+      }
+    });
+    return cars;
+  }
+
   //validation functions
   /**
    *
