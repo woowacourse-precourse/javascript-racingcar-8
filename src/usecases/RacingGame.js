@@ -3,6 +3,7 @@ import MESSAGES from "../constants/messages.js";
 import Validation from "../utill/Validation.js";
 import Game from "../domain/Game.js";
 import Rules from "../domain/Rules.js";
+import Format from "../util/Format.js";
 
 class RacingGame {
   async run() {
@@ -26,7 +27,14 @@ class RacingGame {
         attempts,
         () => Rules.pickDigit(),
         (digit) => Rules.shouldAdvance(digit),
-        (roundIndex, totalRounds, roundSnapshot) => {}
+        (roundIndex, totalRounds, roundSnapshot) => {
+          for (const car of roundSnapshot) {
+            MissionUtils.Console.print(Format.progressLine(car.name, car.pos));
+          }
+          if (roundIndex < totalRounds - 1) {
+            MissionUtils.Console.print("");
+          }
+        }
       );
     } catch (error) {}
   }
