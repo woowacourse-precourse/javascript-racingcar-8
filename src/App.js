@@ -14,6 +14,8 @@ class App {
     const count = parseNumberWithVerify(countInput);
 
     Console.print('\n실행 결과');
+
+    const finalResult = racing(names, count);
   }
 }
 
