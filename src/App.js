@@ -24,6 +24,12 @@ class App {
         );
         attempts = +attempts;
 
+        if (attempts <= 0 || attempts % 1 !== 0) {
+            throw new Error(
+                "[ERROR] 시도 횟수에는 양의 정수를 입력해야 합니다."
+            );
+        }
+
         Console.print("\n실행 결과");
         for (let i = 0; i < attempts; i++) {
             this.race(cars);
