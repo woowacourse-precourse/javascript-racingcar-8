@@ -1,7 +1,7 @@
 import { Console } from "@woowacourse/mission-utils";
 
-import { MESSAGES } from "./Constants.js";
-import { validateCarNames } from "./Validation.js";
+import { GAME_CONFIG, MESSAGES } from "./Constants.js";
+import { validateCarNames, validateTryCount } from "./Validation.js";
 import Game from "./Game.js";
 
 class App {
