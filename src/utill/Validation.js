@@ -34,6 +34,27 @@ class Validation {
       seen.add(n);
     }
   }
+
+  static parseTryCount(inputText) {
+    if (inputText == null || inputText.trim() === "") {
+      Validation.fail(MESSAGES.ERROR.TRY_REQUIRED);
+    }
+    const s = inputText.trim();
+    if (!/^-?\d+$/.test(s)) {
+      Validation.fail(MESSAGES.ERROR.TRY_POS_INT);
+    }
+    const n = parseInt(s, 10);
+    if (!Number.isSafeInteger(n) || n < 1) {
+      Validation.fail(MESSAGES.ERROR.TRY_POS_INT);
+    }
+    return n;
+  }
+
+  static validateTryCount(n) {
+    if (!Number.isSafeInteger(n) || n < 1) {
+      Validation.fail(MESSAGES.ERROR.TRY_POS_INT);
+    }
+  }
 }
 
 export default Validation;
