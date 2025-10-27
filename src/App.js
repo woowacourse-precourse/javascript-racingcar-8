@@ -11,8 +11,14 @@ class App {
     Console.print(EXPLAIN.tryCount);
     const tryInput = await Console.readLineAsync();
     const tryCount = inputValidator.validateTryCount(tryInput);
+
+    const game = new RacingGame(carNames, tryCount);
+    await game.start();
+
+    Console.close();
     } catch(error) {
       Console.print(error.message);
+      Console.close();
     }
   }
 }
