@@ -36,6 +36,12 @@ class App {
     for (const carName of carNames) {
       const trimmedCarName = carName.trim();
 
+      if (result.includes(trimmedCarName)) {
+        throw new Error(
+          `[ERROR] 중복된 자동차 이름이 있습니다: ${trimmedCarName}`,
+        );
+      }
+
       if (trimmedCarName.length === 0) {
         throw new Error(
           "[ERROR] 각 자동차 이름은 1자 이상 5자 이하여야 합니다.",
