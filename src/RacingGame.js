@@ -4,8 +4,9 @@ export class RacingGame {
 
   constructor(nameLine, attemptLine) {
     const names = this.#pareNames(nameLine);
+    const attempts = this.#parseAttempts(attemptLine);
     this.#cars = names.map((name) => ({ name, post: 0 }));
-    this.#attempts = 0;
+    this.#attempts = attempts;
   }
 
   #pareNames(nameLine) {
@@ -29,5 +30,17 @@ export class RacingGame {
     }
 
     return parts;
+  }
+
+  #parseAttempts(attemptLine) {
+    const raw = (attemptLine ?? "").trim();
+    if (!/^\d+$/.test(raw)) {
+      throw new Error("[ERROR] 시도 횟수는 숫자여야 합니다.");
+    }
+    const n = Number(raw);
+    if (n <= 0) {
+      throw new Error("[ERROR] 시도 횟수는 1 이상이어야 합니다.");
+    }
+    return n;
   }
 }
