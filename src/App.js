@@ -9,9 +9,7 @@ class App {
     const carNames = validateCarNames(inputCarName);
 
     const carMap = new Map();  // 전진 횟수를 카운트 하기 위한 Map
-    carNames.map((v) => (
-      carMap.set(v, 0)
-    ))
+    carNames.forEach((v) => carMap.set(v, 0))
 
     let inputTry = await Console.readLineAsync('시도할 횟수는 몇 회인가요?\n');
 
@@ -20,11 +18,11 @@ class App {
     Console.print('\n실행 결과');
 
     for(let i=0; i<inputTry; i++) {
-      carMap.forEach((conut, name) => {
+      carMap.forEach((count, name) => {
         const randomNumber = RandomNumberPick();
 
         if (isAdvance(randomNumber)) {  // 전진되면 전진 카운트 +1
-          carMap.set(name, conut + 1);
+          carMap.set(name, count + 1);
         }
       });
 
