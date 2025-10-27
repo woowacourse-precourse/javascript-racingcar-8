@@ -44,4 +44,29 @@ describe("InputValidator", () => {
       expect(result).toEqual(names);
     });
   });
+
+  describe("validateRounds", () => {
+    test("NaN 입력 시 에러 발생", () => {
+      expect(() => {
+        InputValidator.validateRounds("숫자가 아닌 것");
+      }).toThrow("[ERROR] 시도 횟수는 숫자여야 합니다.");
+    });
+
+    test.each([
+      [0, "[ERROR] 시도 횟수는 양수여야 합니다."],
+      [-1, "[ERROR] 시도 횟수는 양수여야 합니다."],
+      [-5, "[ERROR] 시도 횟수는 양수여야 합니다."],
+      [3.5, "[ERROR] 시도 횟수는 양수여야 합니다."],
+      [2.7, "[ERROR] 시도 횟수는 양수여야 합니다."],
+    ])("양의 정수가 아닌 값(%s) 시 에러 발생", (rounds, expectedError) => {
+      expect(() => {
+        InputValidator.validateRounds(rounds);
+      }).toThrow(expectedError);
+    });
+
+    test.each([[1], [5], [10], [100]])("양의 정수(%s) 입력 시 통과", (rounds) => {
+      const result = InputValidator.validateRounds(rounds);
+      expect(result).toBe(rounds);
+    });
+  });
 });

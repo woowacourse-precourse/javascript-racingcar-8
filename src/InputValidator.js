@@ -15,9 +15,18 @@ class InputValidator {
   }
 
   static validateRounds(round) {
-    if (!round) throw new Error("[ERROR] 자동차 경주를 시행할 라운드를 입력해주세요.");
-    if (Number.isNaN(round)) throw new Error("[ERROR] 시도 횟수는 숫자여야 합니다.");
-    if (round < 1 || !Number.isInteger(round)) throw new Error("[ERROR] 시도 횟수는 양수여야 합니다.");
+    if (typeof round !== "number") {
+      throw new Error("[ERROR] 시도 횟수는 숫자여야 합니다.");
+    }
+
+    if (Number.isNaN(round)) {
+      throw new Error("[ERROR] 시도 횟수는 숫자여야 합니다.");
+    }
+
+    if (round < 1 || !Number.isInteger(round)) {
+      throw new Error("[ERROR] 시도 횟수는 양수여야 합니다.");
+    }
+
     return round;
   }
 }
