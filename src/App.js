@@ -77,6 +77,14 @@ class App {
         '[ERROR] 구분자가 잘못되었습니다. 이름은 쉼표(,)를 기준으로 구분해주세요.'
       );
   }
+
+  validateTryCount(tryCount) {
+    if (Number(tryCount) > 200) {
+      throw new Error(
+        '[ERROR] 자동차 연료가 부족합니다! 200회 이하로만 시도해주세요.'
+      );
+    }
+  }
 }
 
 export default App;
