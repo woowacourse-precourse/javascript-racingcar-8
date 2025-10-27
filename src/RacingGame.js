@@ -19,8 +19,9 @@ export class RacingGame {
     const boards = [];
     for (let round = 0; round < this.#attempts; round += 1) {
       this.#playOneRound();
+      boards.push(this.#formatBoard());
     }
-    const winners = [];
+    const winners = this.#determineWinners();
     return { boards, winners };
   }
 
@@ -31,6 +32,26 @@ export class RacingGame {
         car.pos += 1;
       }
     }
+  }
+
+  #formatBoard() {
+    const lines = [];
+    for (const car of this.#cars) {
+      const hyphens = "-".repeat(car.pos);
+      lines.push(` ${car.name} : ${hyphens}`);
+    }
+    return lines;
+  }
+
+  #determineWinners() {
+    const max = this.#cars.reduce((acc, c) => (c.pos > acc ? c.pos : acc), 0);
+    const names = [];
+    for (const car of this.#cars) {
+      if (car.pos === max) {
+        names.push(car.name);
+      }
+    }
+    return names;
   }
 
   #pareNames(nameLine) {

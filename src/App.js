@@ -1,4 +1,5 @@
 import { Console } from "@woowacourse/mission-utils";
+import { RacingGame } from "./RacingGame";
 
 class App {
   async run() {
@@ -8,6 +9,32 @@ class App {
     const nameLine = await Console.readLineAsync("");
     Console.print("시도할 횟수는 몇 회인가요?");
     const attemptLine = await Console.readLineAsync("");
+
+    const game = new RacingGame(nameLine, attemptLine);
+    const result = game.playAllRounds();
+
+    this.#printExecutionHeader();
+    this.#printBoards(result.boards);
+    this.#printWinners(result.winners);
+  }
+
+  #printExecutionHeader() {
+    Console.print("");
+    Console.print("실행 결과");
+  }
+
+  #printBoards(boards) {
+    for (const board of boards) {
+      for (const line of board) {
+        Console.print(line);
+      }
+      Console.print("");
+    }
+  }
+
+  #printWinners(winners) {
+    const line = `최종 우승자 : ${winners.join(", ")}`;
+    Console.print(line);
   }
 }
 
