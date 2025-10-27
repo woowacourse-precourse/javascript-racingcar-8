@@ -1,7 +1,13 @@
 import { ERROR_MEESAGE } from "../constants.js";
-class InputValidator {
+class inputValidator {
     static validateCarName(input) {
         const names = this.#parseNames(input);
+
+        this.#validateEmptyNames(names);
+        this.#validateNameLength(names);
+        this.#validateDuplicateNames(names);
+
+        return names;
     }
 
     static #parseNames(input) {
@@ -35,4 +41,4 @@ class InputValidator {
     }
 }
 
-export default InputValidator;
+export default inputValidator;
