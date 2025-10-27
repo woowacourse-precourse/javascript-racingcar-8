@@ -1,8 +1,15 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
 
-// 변수명이 안모여있는 것은 괜찮을까?
 class App {
   async run() {
+    const { carNames, attempts, distanceMap } = await this.setUpGame();
+
+    this.playRounds(carNames, attempts, distanceMap);
+
+    this.announceWinners(distanceMap);
+  }
+
+  async setUpGame() {
     const carNamesInput = (
       await MissionUtils.Console.readLineAsync(
         "경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n",
@@ -17,21 +24,10 @@ class App {
 
     const attempts = this.validateAttempts(attemptsInput);
 
-    MissionUtils.Console.print("\n실행 결과");
-
     const distanceMap = new Map();
+    carNames.forEach((name) => distanceMap.set(name, 0));
 
-    for (var i = 0; i < attempts; i++) {
-      carNames.forEach((carName) => {
-        this.updateDistance(distanceMap, carName);
-      });
-
-      this.printDistance(distanceMap);
-    }
-
-    const winners = this.getWinners(distanceMap);
-
-    MissionUtils.Console.print(`최종 우승자 : ${winners.join(", ")}`);
+    return { carNames, attempts, distanceMap };
   }
 
   validateCarNames(carNames) {
@@ -74,29 +70,27 @@ class App {
     return validatedAttempts;
   }
 
-  canMove() {
-    const randomNumber = MissionUtils.Random.pickNumberInRange(0, 9);
+  playRounds(carNames, attempts, distanceMap) {
+    MissionUtils.Console.print("\n실행 결과");
 
-    if (randomNumber >= 4) {
-      return true;
-    } else {
-      return false;
+    for (let i = 0; i < attempts; i++) {
+      carNames.forEach((carName) => {
+        this.updateDistance(distanceMap, carName);
+      });
+
+      this.printRoundResult(distanceMap);
     }
   }
 
   updateDistance(distanceMap, carName) {
-    const canMove = this.canMove();
-
-    if (!distanceMap.has(carName)) {
-      distanceMap.set(carName, 0);
-    }
+    const canMove = MissionUtils.Random.pickNumberInRange(0, 9) >= 4;
 
     if (canMove) {
       distanceMap.set(carName, distanceMap.get(carName) + 1);
     }
   }
 
-  printDistance(distanceMap) {
+  printRoundResult(distanceMap) {
     distanceMap.forEach((distance, carName) => {
       MissionUtils.Console.print(`${carName} : ${"-".repeat(distance)}`);
     });
@@ -104,19 +98,27 @@ class App {
     MissionUtils.Console.print("\n");
   }
 
+  announceWinners(distanceMap) {
+    const winners = this.getWinners(distanceMap);
+
+    MissionUtils.Console.print(`최종 우승자 : ${winners.join(", ")}`);
+  }
+
   getWinners(distanceMap) {
-    const winnerInfo = { distance: 0, winners: [] };
+    let maxDistance = 0;
+    const winners = [];
 
     distanceMap.forEach((distance, carName) => {
-      if (distance > winnerInfo.distance) {
-        winnerInfo.distance = distance;
-        winnerInfo.winners = [carName];
-      } else if (distance === winnerInfo.distance) {
-        winnerInfo.winners.push(carName);
+      if (distance > maxDistance) {
+        maxDistance = distance;
+        winners.length = 0;
+        winners.push(carName);
+      } else if (distance === maxDistance) {
+        winners.push(carName);
       }
     });
 
-    return winnerInfo.winners;
+    return winners;
   }
 }
 
