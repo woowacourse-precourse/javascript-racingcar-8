@@ -89,7 +89,7 @@ class App {
 
   validateCarCount(carNames) {
     if (carNames.length < 2)
-      throw new Error('[ERROR] 자동차가 1대일 경우 경주가 불가능합니다.');
+      throw new Error('[ERROR] 자동차가 1대 이하라면 경주가 불가능합니다.');
   }
 
   validateCarNameLengths(carNames) {
