@@ -1,9 +1,18 @@
-import { Console } from "@woowacourse/mission-utils";
+import { Console, MissionUtils } from "@woowacourse/mission-utils";
 
 class Car {
     constructor(name) {
         this.name = name;
         this.count = 0;
+    }
+
+    try() {
+        if (MissionUtils.Random.pickNumberInRange(0, 9) >= 4) {
+            this.count++;
+        }
+    }
+    print() {
+        Console.print(`${this.name} : ${"-".repeat(this.count)}`);
     }
 }
 
@@ -19,6 +28,15 @@ class App {
             "시도할 횟수는 몇 회인가요?\n"
         );
         attempts = +attempts;
+
+        Console.print("\n실행 결과");
+        for (let i = 0; i < attempts; i++) {
+            for (let j = 0; j < cars.length; j++) {
+                cars[j].try();
+                cars[j].print();
+            }
+            Console.print("");
+        }
     }
 }
 
