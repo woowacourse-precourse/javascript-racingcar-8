@@ -1,6 +1,6 @@
 import { Random } from '@woowacourse/mission-utils';
 
-import { GAME_CONSTANTS } from '../constant/gameConstants';
+import { GAME_CONSTANTS } from '../constant/gameConstants.js';
 
 class Car {
   #carName;
@@ -14,7 +14,7 @@ class Car {
   extractRandomNumber() {
     return Random.pickNumberInRange(
       GAME_CONSTANTS.MIN_RANDOM_NUMBER,
-      GAME_CONSTANTS.MIN_RANDOM_NUMBER,
+      GAME_CONSTANTS.MAX_RANDOM_NUMBER,
     );
   }
   playOneGame(num) {
