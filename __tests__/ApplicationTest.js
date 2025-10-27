@@ -82,8 +82,10 @@ test("경주 횟수 검증 테스트", () => {
 
 test("경주 횟수 빈문자열 입력 검증 테스트", () => {
   const app = new App();
-  const BLANK_STRING = "";
-  expect(() => app.validateNumBlank(BLANK_STRING)).toThrow("ERROR");
+  const BLANK_INPUTS = ["", " ", "      ", "\n", "\t"];
+  BLANK_INPUTS.forEach((input) => {
+    expect(() => app.validateNumBlank(input)).toThrow("[ERROR]");
+  });
 });
 
 test("플레이어 등록 객체 생성 검증 테스트", () => {

@@ -73,13 +73,13 @@ export class App {
     } else return num;
   }
   validateNumBlank(PLAY_COUNT_INPUT) {
-    if (PLAY_COUNT_INPUT === "") {
+    if (!PLAY_COUNT_INPUT || PLAY_COUNT_INPUT.trim() === "") {
       throw new Error(`[ERROR] 경주 횟수를 입력해주세요.`);
-    }
+    } else return PLAY_COUNT_INPUT;
   }
   validateCountAll(PLAY_COUNT_INPUT) {
-    this.validateNumBlank(PLAY_COUNT_INPUT);
-    let num = this.validateIsNum(PLAY_COUNT_INPUT);
+    let num = this.validateNumBlank(PLAY_COUNT_INPUT);
+    num = this.validateIsNum(num);
     num = this.validateNumRange(num);
     return num;
   }
