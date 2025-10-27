@@ -57,4 +57,31 @@ describe("자동차 경주", () => {
     // then
     await expect(app.run()).rejects.toThrow("[ERROR]");
   });
+
+  test("예외테스트 : 이름 입력칸이 비어있을 경우", async () => {
+    // given
+    const inputs = [",pobi,woni"];
+    mockQuestions(inputs);
+
+    // when
+    const app = new App();
+
+    // then
+    await expect(app.run()).rejects.toThrow("[ERROR]");
+  });
+
+  test.each([["0"], ["-1"], ["a"], ["1.5"]])(
+    "예외테스트 : 시도횟수가 0이거나 양수가 아닐 경우들",
+    async (tryNum) => {
+      // given
+      const inputs = ["pobi,woni", tryNum];
+      mockQuestions(inputs);
+
+      //when
+      const app = new App();
+
+      //then
+      await expect(app.run()).rejects.toThrow("[ERROR]");
+    }
+  );
 });
