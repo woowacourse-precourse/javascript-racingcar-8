@@ -1,4 +1,10 @@
+import { Random, Console } from "@woowacourse/mission-utils";
+
 class App {
+  constructor() { 
+    this.cars = [];
+    this.carsRaceProgress = [];
+  }
   async run() {
 
   }
@@ -10,6 +16,14 @@ class App {
       }
     }
     return cars;
+  }
+  doRace() { 
+    for (let i = 0; i < this.carsRaceProgress.length; i++) { 
+      if (Random.pickNumberInRange(0, 9) >= 4) { 
+        // 0에서 9 사이에서 무작위 값을 구한 후 무작위 값이 4 이상일 경우 자동차는 전진
+        this.carsRaceProgress[i].push('-');
+      }
+    }
   }
 }
 
