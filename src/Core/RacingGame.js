@@ -20,7 +20,7 @@ class RacingGame {
 
     moveAllCars() {
         this.cars.forEach((car) => {
-            const randomValue = RandomUtil.getRamdomNumber();
+            const randomValue = RandomUtil.getRandomNumber();
             if(randomValue >= 4)
                 car.moveForward();
         });
