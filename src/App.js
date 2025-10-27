@@ -85,6 +85,12 @@ class App {
       );
     }
   }
+
+  validateTryCountIsNumber(tryCount) {
+    const num = Number(tryCount);
+    if (isNaN(num) || num <= 0)
+      throw new Error('[ERROR] 시도 횟수는 1 이상의 숫자로 입력해주세요.');
+  }
 }
 
 export default App;
