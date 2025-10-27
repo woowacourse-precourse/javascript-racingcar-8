@@ -19,6 +19,20 @@ class Validator {
 
         return carNames;
     }
+
+    validateRound(input) {
+        const round = Number(input.trim());
+
+        if (Number.isNaN(round)) {
+            throw new Error(ERROR_MESSAGES.NOT_A_NUMBER);
+        }
+
+        if (!Number.isInteger(round) || round < 1) {
+            throw new Error(ERROR_MESSAGES.INVALID_ROUND);
+        }
+
+        return round;
+    }
 }
 
 export default Validator;

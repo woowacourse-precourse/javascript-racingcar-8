@@ -8,6 +8,9 @@ class App {
 
         const carNamesInput = await inputView.readCarNames();
         const carNames = validator.validateCarNames(carNamesInput);
+
+        const roundInput = await inputView.readRound();
+        const round = validator.validateRound(roundInput);
     }
 }
 
