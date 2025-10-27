@@ -1,3 +1,8 @@
+export const INPUT_MESSAGES = {
+  CAR_NAMES: "경주할 자동차 이름을 입력하세요(이름은 쉼표(,)로 구분): ",
+  TRY_COUNT: "시도할 횟수는 몇 회인가요? ",
+};
+
 export const ERROR_MESSAGES = {
   EMPTY_NAME: "[ERROR] 이름은 공백일 수 없습니다.",
   NAME_TOO_LONG: "[ERROR] 이름은 5자 이하만 가능합니다.",
