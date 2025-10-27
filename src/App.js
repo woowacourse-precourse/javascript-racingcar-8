@@ -24,6 +24,10 @@ class App {
         );
         attempts = +attempts;
 
+        if (isNaN(attempts)) {
+            throw new Error("[ERROR] 시도 횟수에는 숫자만 입력해야 합니다.");
+        }
+
         if (attempts <= 0 || attempts % 1 !== 0) {
             throw new Error(
                 "[ERROR] 시도 횟수에는 양의 정수를 입력해야 합니다."
