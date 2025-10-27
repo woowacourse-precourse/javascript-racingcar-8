@@ -1,5 +1,7 @@
 import { Random } from '@woowacourse/mission-utils';
 
+import { GAME_CONSTANTS } from '../constant/gameConstants';
+
 class Car {
   #carName;
   #steps;
@@ -10,10 +12,13 @@ class Car {
   }
 
   extractRandomNumber() {
-    return Random.pickNumberInRange(0, 9);
+    return Random.pickNumberInRange(
+      GAME_CONSTANTS.MIN_RANDOM_NUMBER,
+      GAME_CONSTANTS.MIN_RANDOM_NUMBER,
+    );
   }
   playOneGame(num) {
-    if (num >= 4) this.#steps++;
+    if (num >= GAME_CONSTANTS.MOVE_THRESHOLD) this.#steps++;
   }
 
   getCarName() {
