@@ -12,7 +12,7 @@ class App {
 
     let inputTry = await Console.readLineAsync('시도할 횟수는 몇 회인가요?\n');
 
-    Console.print('실행 결과');
+    Console.print('\n실행 결과');
 
     for(let i=0; i<inputTry; i++) {
       carMap.forEach((conut, name) => {
@@ -22,9 +22,10 @@ class App {
           carMap.set(name, conut + 1);
         }
       });
-    }
 
-    printForm(carMap);
+      printForm(carMap);
+      Console.print('');
+    }
 
     const winnerArr = WinnerJudgment(carMap);
     WinnerPrint(winnerArr);
