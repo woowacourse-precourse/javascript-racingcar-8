@@ -1,8 +1,9 @@
 import Car from "./Car.js";
 
 class RacingGame {
-    constructor(carNames) {
+    constructor(carNames, tryCount) {
         this.cars = this.createCars(carNames);
+        this.tryCount = this.validateTryCount(tryCount);
     }
 
     createCars(carNames) {
@@ -14,6 +15,16 @@ class RacingGame {
         }
 
         return splitNames.map((name) => new Car(name));
+    }
+
+    validateTryCount(tryCount) {
+        const count = Number(tryCount);
+
+        if (!Number.isInteger(count) || count <= 0) {
+            throw new Error("[ERROR] 시도 횟수는 1 이상의 정수여야 합니다.");
+        }
+
+        return count;
     }
 }
 
