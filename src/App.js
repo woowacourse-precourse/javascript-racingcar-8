@@ -27,6 +27,8 @@ class App {
   }
 
   async output({ races, finalWinner }) {
+    Console.print(`\n${OUTPUT.EXECUTION_RESULT}`);
+
     races.forEach((race) => {
       const raceResult = race.map((v) => `${v.name} : ${'-'.repeat(v.score)}`);
 
