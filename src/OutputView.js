@@ -31,7 +31,7 @@ const OutputView = {
     printWinners(winners){
         const winnerString = winners.join(', ');
 
-        Console.print(`최종 우승자: ${winnerString}`);
+        Console.print(`최종 우승자 : ${winnerString}`);
     },
 };
 

@@ -1,23 +1,31 @@
-import InputView from "./InputView.js";
-import { Console } from "@woowacourse/mission-utils";
+import InputView from './InputView.js';
+import OutputView from './OutputView.js';
+import RacingGame from './RacingGame.js';
 
 class App {
   async run() {
-    try {
-      Console.print('--- 2단계 유효성 검사 테스트 ---');
-  
-      const carNamesString = await InputView.readCarNames();
-      Console.print(`[확인] 자동차 이름: ${carNamesString}`);
-  
-      const tryCountString = await InputView.readTryCount();
-      Console.print(`[확인] 시도 횟수: ${tryCountString}`);
-  
-      Console.print('--- 2단계 테스트 완료 ---');
-    } catch (error) {
-      // 에러 발생 시 이쪽으로 옴. -> [ERROR] 메시지 출력 후 종료
-      Console.print(error.message);
-      // error.message에 Validator에서 설정한 에러메시지들이 담겨있음.
+
+    const carNamesString = await InputView.readCarNames();
+    const tryCountString = await InputView.readTryCount();
+
+    const tryCount = Number(tryCountString);
+    const game = new RacingGame(carNamesString);
+
+    OutputView.printStartMessage();
+
+    for (let i = 0; i < tryCount; i++) {
+      // 게임을 1라운드 진행. (모든 Car가 move() 실행)
+      game.playRound();
+      
+      // 1라운드 결과를 출력.
+      OutputView.printRoundResult(game.getCars());
     }
+
+    // 반복문이 끝나면(게임 종료), 우승자를 계산.
+    const winners = game.getWinners();
+
+    // 8. 최종 우승자를 출력.
+    OutputView.printWinners(winners);
   }
 }
 
