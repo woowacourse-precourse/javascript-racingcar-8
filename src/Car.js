@@ -1,5 +1,5 @@
 ﻿import { MissionUtils } from "@woowacourse/mission-utils";
-import { MOVE_THRESHOLD, RANDOM_MIN, RANDOM_MAX } from "./Constants";
+import { MOVE_THRESHOLD, RANDOM_MIN, RANDOM_MAX } from "./Constants.js";
 
 class Car {
   constructor(name) {
