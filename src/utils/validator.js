@@ -1,6 +1,6 @@
 import { ERROR_MESSAGES } from "../constants/messages.js";
 
-export function validateCarName(name) {
+export const validateCarName = (name) => {
   if (name.length === 0) {
     throw new Error(ERROR_MESSAGES.EMPTY_NAME);
   }
@@ -10,9 +10,13 @@ export function validateCarName(name) {
   if (!/^[A-Za-z]+$/.test(name)) {
     throw new Error(ERROR_MESSAGES.INVALID_NAME_FORMAT);
   }
-}
+};
 
-export function validateTryCount(input) {
+export const validateCarNames = (carNames) => {
+  carNames.forEach((name) => validateCarName(name));
+};
+
+export const validateTryCount = (input) => {
   const count = Number(input);
   if (Number.isNaN(count)) {
     throw new Error(ERROR_MESSAGES.INVALID_TRY_COUNT);
@@ -23,4 +27,4 @@ export function validateTryCount(input) {
   if (/\s/.test(input)) {
     throw new Error(ERROR_MESSAGES.INVALID_TRY_COUNT);
   }
-}
+};

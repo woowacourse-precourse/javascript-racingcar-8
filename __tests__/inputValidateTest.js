@@ -1,4 +1,4 @@
-import { validateCarName, validateTryCount } from "../src/utils/validator";
+import { validateCarName, validateTryCount } from "../src/utils/validator.js";
 
 describe("입력 유효성 검증 테스트", () => {
   describe("validateCarName", () => {
