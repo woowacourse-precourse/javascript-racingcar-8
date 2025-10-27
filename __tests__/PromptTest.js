@@ -1,7 +1,6 @@
 import { Console } from "@woowacourse/mission-utils"
 import Prompt from "../src/Ui/prompt.js"
 import MESSAGES from "../src/Constants/Messages.js"
-import ERROR from "../src/Constants/Error.js"
 
 /* 사용해야 되는 라이브러리 mock형태로 만듬 */
 jest.mock("@woowacourse/mission-utils")
