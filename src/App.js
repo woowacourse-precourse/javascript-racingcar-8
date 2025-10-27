@@ -7,16 +7,34 @@ class App {
 
     Console.print(carNames);
 
+    const carMap = new Map();  // 전진 횟수를 카운트 하기 위한 Map
+    carNames.map((v) => (
+      carMap.set(v, 0)
+    ))
+
+    Console.print(carMap);
+
     let inputTry = await Console.readLineAsync('시도할 횟수는 몇 회인가요?\n');
 
-    const randomNumber = RandomNumberPick();
-    Console.print(randomNumber);
-    
+    carMap.forEach((conut, name) => {
+      const randomNumber = RandomNumberPick();
+      Console.print(`${name}에 대한 랜덤 숫자: ${randomNumber}`);
+
+      if (isAdvance(randomNumber)) {  // 전진되면 전진 카운트 +1
+        carMap.set(name, conut + 1);
+      }
+    });
+    Console.print(carMap);
   }
 }
 
 function RandomNumberPick() {
   return Random.pickNumberInRange(0, 9);
+}
+
+function isAdvance(n) {
+  if (n >= 4) return true;
+  else return false;
 }
 
 export default App;
