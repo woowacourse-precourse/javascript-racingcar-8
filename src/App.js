@@ -1,4 +1,4 @@
-import RacingStore from "./Model/RacingStore.js"
+import Racing from "./Model/Racing.js"
 import Prompt from "./Ui/prompt.js"
 import PromptValidator from "./Validator/PromptValidator.js"
 
@@ -10,12 +10,10 @@ class App {
     const times = await prompt.inputTime()
 
     const promptValidator = new PromptValidator(carNames, times)
-    const racing = new RacingStore(carNames, times)
-    
     // 검증
     promptValidator.run()
 
-    racing.makeDashboard()
+    const racing = new Racing(carNames, times)
 
     prompt.printBoardNotification()
     // 레이싱 횟수만큼 시도
