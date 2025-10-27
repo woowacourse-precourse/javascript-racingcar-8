@@ -31,3 +31,5 @@ class RacingGame {
         return car.getPosition() === this.#maxPosition;
     }
 }
+
+export default RacingGame;
