@@ -2,14 +2,19 @@ import { MissionUtils } from "@woowacourse/mission-utils";
 
 class App {
   async run() {
-    const input = await MissionUtils.Console.readLineAsync(
-      "경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n",
+    const carNamesInput = (
+      await MissionUtils.Console.readLineAsync(
+        "경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n",
+      )
+    ).split(",");
+
+    const carNames = this.validateCarNames(carNamesInput);
+
+    const attemptsInput = await MissionUtils.Console.readLineAsync(
+      "시도할 횟수는 몇 회인가요?\n",
     );
 
-    const carNames = input.split(",");
-    const validatedCarNames = this.validateCarNames(carNames);
-
-    console.log("validatedCarNames", validatedCarNames);
+    const attempts = this.validateAttempts(attemptsInput);
   }
 
   validateCarNames(carNames) {
@@ -34,6 +39,16 @@ class App {
     }
 
     return result;
+  }
+
+  validateAttempts(attempts) {
+    const validatedAttempts = Number(attempts);
+
+    if (isNaN(validatedAttempts) || validatedAttempts < 1) {
+      throw new Error("[ERROR] 시도할 횟수는 1 이상의 정수여야 합니다.");
+    }
+
+    return validatedAttempts;
   }
 }
 
