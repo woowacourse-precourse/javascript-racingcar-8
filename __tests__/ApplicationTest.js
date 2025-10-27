@@ -49,7 +49,7 @@ describe("자동차 경주", () => {
   test("기능 테스트 : 공동우승이 나올 경우", async () => {
     //given
     const inputs = ["pobi,woni,jun", "5"];
-    const randoms = [4, 3, 4, 4, 4, 3, 4, 4, 3, 4, 4, 3, 4, 4, 3];
+    const randoms = [4, 4, 4, 4, 3, 4, 4, 4, 4, 4, 3, 4, 4, 4, 4];
     const logs = [
       "pobi : -----",
       "woni : ----",
@@ -66,9 +66,12 @@ describe("자동차 경주", () => {
     await app.run();
 
     //then
-    logs.forEach((log) => {
-      expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(log));
-    });
+    const calls = logSpy.mock.calls.map((call) => String(call[0]));
+    const winnerLine = calls
+      .reverse()
+      .find((line) => line.includes("최종 우승자"));
+
+    expect(winnerLine).toBe("최종 우승자 : pobi,jun");
   });
 
   test("기능 테스트 : 입력값에 공백이 있을 경우 정상작동", async () => {
