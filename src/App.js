@@ -11,6 +11,7 @@ export class App {
       const PLAY_COUNT_INPUT = await Console.readLineAsync(
         "시도할 횟수는 몇 회인가요?(최대 10회 가능)\n"
       );
+      const VALIDATED_COUNT = this.validateCountAll(PLAY_COUNT_INPUT);
       // Console.print(`최종 우승자 : ${RESULT}`);
     } catch (err) {
       Console.print(err.message);
@@ -70,6 +71,12 @@ export class App {
     if (PLAY_COUNT_INPUT === "") {
       throw new Error(`[ERROR] 경주 횟수를 입력해주세요.`);
     }
+  }
+  validateCountAll(PLAY_COUNT_INPUT) {
+    this.validateNumBlank(PLAY_COUNT_INPUT);
+    let num = this.validateIsNum(PLAY_COUNT_INPUT);
+    num = this.validateNumRange(num);
+    return num;
   }
 }
 export default App;
