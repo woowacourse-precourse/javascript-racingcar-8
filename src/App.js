@@ -1,4 +1,4 @@
-import { Console } from "@woowacourse/mission-utils";
+import { Console, Random } from "@woowacourse/mission-utils";
 
 class App {
   async run() {
@@ -9,7 +9,14 @@ class App {
 
     let inputTry = await Console.readLineAsync('시도할 횟수는 몇 회인가요?\n');
 
+    const randomNumber = RandomNumberPick();
+    Console.print(randomNumber);
+    
   }
+}
+
+function RandomNumberPick() {
+  return Random.pickNumberInRange(0, 9);
 }
 
 export default App;
