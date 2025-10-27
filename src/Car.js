@@ -11,12 +11,17 @@ class Car {
     this.name = name;
     this.position = 0;
   }
-  // 이어서 전진 로직(2.3)이 들어갈 메서드
+  // 이어서 전진 로직(9)이 들어갈 메서드
   move() {
-    // ...
+    // MissionUtils.Random.pickNumberInRange(0, 9)를 사용한다고 가정
+    const randomNumber = MissionUtils.Random.pickNumberInRange(0, 9);
+    
+    if (randomNumber >= 4) {
+      this.position += 1; // 9번: 4 이상일 경우 전진
+    }
   }
   
-  // 이어서 출력 로직(2.4)이 들어갈 메서드
+  // 이어서 출력 로직(10)이 들어갈 메서드
   getDisplay() {
     return `${this.name} : ${'-'.repeat(this.position)}`;
   }

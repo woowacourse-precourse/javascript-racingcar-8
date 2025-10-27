@@ -38,7 +38,23 @@ class RacingGame {
 
     // 5번 기능이 들어갈 메서드
     startRace() {
-        // ...
+        for (let i = 0; i < this.attempts; i++) {
+            this.playRound();
+            this.printRoundResult();
+        }
+    }
+    // 라운드 처리 로직 분리 (인덴트 깊이 2를 넘지 않도록)
+    playRound() {
+        this.cars.forEach(car => car.move());
+    }
+
+    // 10, 11번 기능 구현: 라운드별 결과 출력
+    printRoundResult() {
+        this.cars.forEach(car => {
+            // car.getDisplay()는 Car.js에 구현되어 있습니다.
+            Console.print(car.getDisplay());
+        });
+        Console.print(""); // 11번: 차수별 실행 사이에 빈 줄 출력
     }
     
     // 6번 기능이 들어갈 메서드
