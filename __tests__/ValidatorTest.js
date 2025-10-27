@@ -28,21 +28,21 @@ describe('Validator 테스트', () => {
     });
   });
 
-  describe("validateAttempts: 시도 횟수 유효성 검사", () => {
+  describe("validateRounds: 시도 횟수 유효성 검사", () => {
     test("음수가 포함된 경우 오류를 발생시킨다", () => {
-      expect(() => Validator.validateAttempts("-1")).toThrow(
+      expect(() => Validator.validateRounds("-1")).toThrow(
         "[ERROR] 음수는 허용되지 않습니다."
       );
     });
 
     test("숫자가 아닌 문자가 포함된 경우 오류를 발생시킨다", () => {
-      expect(() => Validator.validateAttempts("a")).toThrow(
+      expect(() => Validator.validateRounds("a")).toThrow(
         "[ERROR] 숫자로 입력해야 합니다."
       );
     });
 
     test("정상적인 입력값에 대해서는 오류를 발생시키지 않는다", () => {
-      expect(() => Validator.validateAttempts("5")).not.toThrow();
+      expect(() => Validator.validateRounds("5")).not.toThrow();
     });
   });
 });

@@ -17,23 +17,24 @@ class Validator {
     });
   }
 
-  static validateAttempts(attempts) {
+  static validateRounds(rounds) {
     if (
-      attempts === null ||
-      attempts === undefined ||
-      attempts.trim() === '' ||
-      isNaN(Number(attempts))
+      rounds === null ||
+      rounds === undefined ||
+      rounds.trim() === '' ||
+      isNaN(Number(rounds))
     ) {
       throw new Error('[ERROR] 숫자로 입력해야 합니다.');
     }
 
-    if (Number(attempts) < 0) {
+    if (Number(rounds) < 0) {
       throw new Error('[ERROR] 음수는 허용되지 않습니다.');
     }
 
-    if (/[^0-9]/.test(attempts)) {
+    if (/[^0-9]/.test(rounds)) {
       throw new Error('[ERROR] 숫자로 입력해야 합니다.');
     }
+    return rounds;
   }
 }
 
