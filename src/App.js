@@ -6,14 +6,18 @@ import { INPUT, OUTPUT } from './constants.js';
 
 class App {
   async run() {
-    const { inputs, attemps } = await this.input();
+    try {
+      const { inputs, attemps } = await this.input();
 
-    const carRacing = new CarRacing({ inputs, attemps });
+      const carRacing = new CarRacing({ inputs, attemps });
 
-    const races = carRacing.getRaces();
-    const finalWinner = carRacing.getFinalWinner();
+      const races = carRacing.getRaces();
+      const finalWinner = carRacing.getFinalWinner();
 
-    this.output({ races, finalWinner });
+      this.output({ races, finalWinner });
+    } catch (err) {
+      throw Error(`[ERROR] ${err}`);
+    }
   }
 
   async input() {
