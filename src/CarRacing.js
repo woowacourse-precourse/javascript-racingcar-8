@@ -6,6 +6,13 @@ class CarRacing {
     this.attemps = attemps;
   }
 
+  getCars() {
+    const DELIMETER = ',';
+    const result = this.inputs.split(DELIMETER);
+
+    return result;
+  }
+
   getRandom() {
     return Random.pickNumberInRange(0, 9);
   }
@@ -18,7 +25,7 @@ class CarRacing {
   }
 
   getRace() {
-    const cars = ['pobi', 'woni'];
+    const cars = this.getCars();
 
     return cars.map((car) => {
       const randomNumber = this.getRandom();
