@@ -7,7 +7,15 @@ class App {
 
     //2.자동차 이름의 구분자 설정 메소드 호출
     const carList = this.parseCarNames(carNames);
+    
+    //3.전진 조건 로직처리
+    const cars = carList.map((carName) => new Car(carName));
 
+    Array.from({length:tryCount}).forEach(() => {
+      cars.forEach(car => car.move());
+      cars.forEach(car => Console.print(car.result()));
+    })
+    
   }
 
   async getCarNames(){
@@ -30,7 +38,6 @@ class App {
     //2.1 쉼표(,)를 이용한 문자열 분리
     return carNames.split(",").map(name => name.trim());
   }
-
 
 }
 
