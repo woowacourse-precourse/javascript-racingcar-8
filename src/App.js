@@ -15,6 +15,7 @@ class App {
       OutputView.printWinners(winners);
     } catch (error) {
       Console.print(error.message);
+      throw error; 
     }
   }
 }
