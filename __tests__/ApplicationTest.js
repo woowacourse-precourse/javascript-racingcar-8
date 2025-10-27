@@ -54,19 +54,31 @@ test("입력값 중복 테스트", () => {
   //then
   expect(() => app.validateNameDuplicate(DUPLICATE_NAME)).toThrow("[ERROR]");
 });
-test("숫자 검증 테스트", () => {
+test("유효한 숫자(정수) 검증 테스트", () => {
   const app = new App();
   const VALID_NUMBERS = [3, 6];
   const INVALID_NUMBERS = [0.1, "string"];
 
-  VALID_NUMBERS.forEach((VALID_NUMBERS) => {
-    expect(() => app.validateIsNum(VALID_NUMBERS)).not.toThrow();
+  VALID_NUMBERS.forEach((num) => {
+    expect(() => app.validateIsNum(num)).not.toThrow();
   });
-  INVALID_NUMBERS.forEach((INVALID_NUMBERS) => {
-    expect(() => app.validateIsNum(INVALID_NUMBERS)).toThrow("ERROR");
+  INVALID_NUMBERS.forEach((value) => {
+    expect(() => app.validateIsNum(value)).toThrow("ERROR");
   });
 });
+test("경주 횟수 검증 테스트", () => {
+  const app = new App();
+  const VALID_RANGE = [1, 5, 10];
+  const INVALID_RANGE = [-1, 0, 11];
 
+  VALID_RANGE.forEach((runNums) => {
+    expect(() => app.validateNumRange(runNums)).not.toThrow();
+  });
+
+  INVALID_RANGE.forEach((runNums) => {
+    expect(() => app.validateNumRange(runNums)).toThrow("ERROR");
+  });
+});
 describe("자동차 경주", () => {
   test("기능 테스트", async () => {
     // given

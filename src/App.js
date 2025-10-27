@@ -11,7 +11,7 @@ export class App {
       const PLAY_COUNT_INPUT = await Console.readLineAsync(
         "시도할 횟수는 몇 회인가요?(최대 10회 가능)\n"
       );
-      Console.print(`최종 우승자 : ${RESULT}`);
+      // Console.print(`최종 우승자 : ${RESULT}`);
     } catch (err) {
       Console.print(err.message);
       throw err;
@@ -58,6 +58,13 @@ export class App {
     if (isNaN(convertNum) || !Number.isInteger(convertNum)) {
       throw new Error(`[ERROR] 정수만 입력해주세요.`);
     } else return convertNum;
+  }
+  validateNumRange(num) {
+    if (num >= 11 || num < 1) {
+      throw new Error(
+        `[ERROR] 경주 횟수는 최소 1회부터 최대 10회 까지 가능합니다.`
+      );
+    } else return num;
   }
 }
 export default App;
