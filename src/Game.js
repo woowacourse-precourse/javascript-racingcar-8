@@ -17,6 +17,16 @@ class Game {
       position: car.position,
     }));
   }
+
+  getWinners() {
+    const maxPosition = Math.max(...this.cars.map((car) => car.position));
+
+    const winners = this.cars
+      .filter((car) => car.position === maxPosition)
+      .map((car) => car.name);
+
+    return winners;
+  }
 }
 
 export default Game;
