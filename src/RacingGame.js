@@ -9,9 +9,9 @@ export class RacingGame {
   #attempts;
 
   constructor(nameLine, attemptLine) {
-    const names = this.#pareNames(nameLine);
+    const names = this.#parseNames(nameLine);
     const attempts = this.#parseAttempts(attemptLine);
-    this.#cars = names.map((name) => ({ name, post: 0 }));
+    this.#cars = names.map((name) => ({ name, pos: 0 }));
     this.#attempts = attempts;
   }
 
@@ -38,13 +38,16 @@ export class RacingGame {
     const lines = [];
     for (const car of this.#cars) {
       const hyphens = "-".repeat(car.pos);
-      lines.push(` ${car.name} : ${hyphens}`);
+      lines.push(`${car.name} : ${hyphens}`);
     }
     return lines;
   }
 
   #determineWinners() {
-    const max = this.#cars.reduce((acc, c) => (c.pos > acc ? c.pos : acc), 0);
+    const max = this.#cars.reduce((acc, c) => {
+      if (c.pos > acc) return c.pos;
+      return acc;
+    }, 0);
     const names = [];
     for (const car of this.#cars) {
       if (car.pos === max) {
@@ -54,7 +57,7 @@ export class RacingGame {
     return names;
   }
 
-  #pareNames(nameLine) {
+  #parseNames(nameLine) {
     const raw = (nameLine ?? "").trim();
     if (raw === "") {
       throw new Error("[ERROR] 자동차 이름이 비어 있습니다.");
@@ -79,7 +82,10 @@ export class RacingGame {
 
   #parseAttempts(attemptLine) {
     const raw = (attemptLine ?? "").trim();
-    if (!/^\d+$/.test(raw)) {
+    if (!/^/.test(raw)) {
+      throw new Error("[ERROR] 시도 횟수는 숫자여야 합니다.");
+    }
+    if (!/^-?\d+$/.test(raw)) {
       throw new Error("[ERROR] 시도 횟수는 숫자여야 합니다.");
     }
     const n = Number(raw);
