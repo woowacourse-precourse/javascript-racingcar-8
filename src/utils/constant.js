@@ -1,0 +1,11 @@
+export const CAR_VALIDATION = {
+  MAX_NAME_LENGTH: 5,
+  MIN_NAME_LENGTH: 1,
+};
+
+export const RACING_VALIDATION = {
+  MIN_ATTEMPT_COUNT: 1,
+  THRESHOLD: 4,
+  RANDOM_MIN: 0,
+  RANDOM_MAX: 9,
+};
