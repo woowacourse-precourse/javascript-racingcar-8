@@ -1,16 +1,16 @@
 import { Console } from '@woowacourse/mission-utils';
 
+import CarRacing from './CarRacing.js';
+
 class App {
   async run() {
     const { inputs, attemps } = await this.input();
 
-    const races = [
-      [
-        { name: 'pobi', scope: 1 },
-        { name: 'woni', scope: 0 },
-      ],
-    ];
-    const finalWinner = ['pobi'];
+    const carRacing = new CarRacing({ inputs, attemps });
+
+    const races = carRacing.getRaces();
+    const finalWinner = carRacing.getFinalWinner();
+
     this.output({ races, finalWinner });
   }
 
