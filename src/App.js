@@ -1,6 +1,8 @@
 import { Console } from "@woowacourse/mission-utils";
+
 import { MESSAGES } from "./Constants.js";
 import { validateCarNames } from "./Validation.js";
+import Game from "./Game.js";
 
 class App {
   async run() {
@@ -9,6 +11,22 @@ class App {
 
     const tryCountInput = await Console.readLineAsync(MESSAGES.INPUT_TRY_COUNT);
     const tryCount = validateTryCount(tryCountInput);
+
+    Console.print(MESSAGES.RACE_RESULT_HEADER);
+    const game = new Game(carNames);
+
+    for (let i = 0; i < tryCount; i++) {
+      game.playRound();
+      this.printRoundResult(game.getRoundResult());
+    }
+  }
+
+  printRoundResult(cars) {
+    cars.forEach((car) => {
+      const positionMarker = GAME_CONFIG.POSITION_MARKER.repeat(car.position);
+      Console.print(`${car.name} : ${positionMarker}`);
+    });
+    Console.print("");
   }
 }
 
