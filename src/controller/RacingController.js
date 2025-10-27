@@ -9,8 +9,8 @@ class RacingController {
     const carNames = await this.getValidCarNames();
     const tryCount = await this.getValidTryCount();
 
-    const cars = carNames.map((name) => new Car(name));
-    const game = new RacingGame(cars, tryCount);
+    const cars = this.initCars(carNames);
+    const game = this.initGame(cars, tryCount);
 
     RacingView.printRunStartMessage();
 
@@ -32,6 +32,14 @@ class RacingController {
     const tryCount = await RacingView.readTryCount();
     const parsedTryCount = parseTryCount(tryCount);
     return validateTryCount(parsedTryCount);
+  }
+
+  initCars(carNames) {
+    return carNames.map((name) => new Car(name));
+  }
+
+  initGame(cars, tryCount) {
+    return new RacingGame(cars, tryCount);
   }
 }
 
