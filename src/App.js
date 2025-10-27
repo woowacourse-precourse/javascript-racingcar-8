@@ -7,15 +7,13 @@ class App {
     try {
       // 자동차 이름과 시도 횟수를 입력받습니다.
       const CAR_NAMES = await InputView.readCarNames();
-      console.log(CAR_NAMES);
-
       const TRY_COUNT = await InputView.readTryCount();
-      console.log(TRY_COUNT);
 
       // 게임을 시작합니다.
-      MissionUtils.Console.print("실행 결과\n");
+      const GAME = new RacingGame(CAR_NAMES, TRY_COUNT);
       
-      RacingGame.start(CAR_NAMES, TRY_COUNT);
+      MissionUtils.Console.print("\n실행 결과");
+      
     }
     catch (error) {
       MissionUtils.Console.print(`[ERROR] ${error.message}`);
