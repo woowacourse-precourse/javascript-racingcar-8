@@ -1,9 +1,10 @@
 export function checkCarValidity(input) {
+	_validateCarNameSeparator(input);
+
 	const carNames = input.split(',').filter((name) => name.trim() !== '');
 
-	_validateCarNameLength(carNames);
-	_validateCarNameSeparator(input);
 	_validateCarCount(carNames);
+	_validateCarNameLength(carNames);
 
 	return carNames;
 }

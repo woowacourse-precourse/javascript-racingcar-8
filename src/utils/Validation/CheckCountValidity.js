@@ -1,10 +1,21 @@
 export function checkCountValidity(input) {
-	const tryCount = parseInt(input);
+	_validateInput(input);
 
+	const tryCount = parseInt(input);
 	_validateType(tryCount);
 	_validateRange(tryCount);
 
 	return tryCount;
+}
+
+function _validateInput(input) {
+	if (input.trim() !== input) {
+		throw new Error('숫자를 입력해주세요.');
+	}
+
+	if (input.includes('.')) {
+		throw new Error('숫자를 입력해주세요.');
+	}
 }
 
 function _validateType(tryCount) {
