@@ -1,4 +1,5 @@
 import { ERROR_MESSAGES } from '../constants/error.js';
+import { MAX_TRY_COUNT } from '../constants/limit.js';
 
 export function isEmpty(string) {
   return !string || string.trim() === '';
@@ -22,6 +23,9 @@ export function validateCarNames(carNames) {
 export function validateTryCount(tryCount) {
   if (!Number.isInteger(tryCount) || tryCount <= 0) {
     throw Error(ERROR_MESSAGES.INVALID_NUMBER);
+  }
+  if (tryCount > MAX_TRY_COUNT) {
+    throw Error(ERROR_MESSAGES.OVERFLOW_TRY_COUNT);
   }
   return tryCount;
 }
