@@ -37,6 +37,15 @@ class App {
             }
             Console.print("");
         }
+
+        const max = Math.max(...cars.map((car) => car.count));
+        const winners = cars.reduce((winners, car) => {
+            if (car.count === max) {
+                winners.push(car.name);
+            }
+
+            return winners;
+        }, []);
     }
 }
 
