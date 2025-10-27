@@ -1,3 +1,9 @@
+import { Random } from "@woowacourse/mission-utils";
+
+const MOVE_THRESHOLD = 4;
+const RANDOM_MIN = 0;
+const RANDOM_MAX = 9;
+
 export class RacingGame {
   #cars;
   #attempts;
@@ -7,6 +13,24 @@ export class RacingGame {
     const attempts = this.#parseAttempts(attemptLine);
     this.#cars = names.map((name) => ({ name, post: 0 }));
     this.#attempts = attempts;
+  }
+
+  playAllRounds() {
+    const boards = [];
+    for (let round = 0; round < this.#attempts; round += 1) {
+      this.#playOneRound();
+    }
+    const winners = [];
+    return { boards, winners };
+  }
+
+  #playOneRound() {
+    for (const car of this.#cars) {
+      const n = Random.pickNumberInRange(RANDOM_MIN, RANDOM_MAX);
+      if (n >= MOVE_THRESHOLD) {
+        car.pos += 1;
+      }
+    }
   }
 
   #pareNames(nameLine) {
