@@ -32,6 +32,25 @@ class App {
       Console.print(`${this.cars[i]} : ${this.carsRaceProgress[i]}\n`);
     }
   }
+  printRaceWinner() { 
+    // 최종 우승 자동차의 위치 farthestProgress
+    let farthestProgress = 0;
+    // 최종 우승 자동차(들)의 index 저장할 배열 winnerList
+    const winnerList = [];
+    
+    for (let i = 0; i < this.carsRaceProgress.length; i++) { 
+      const pos = this.carsRaceProgress[i].length;
+      if (pos > farthestProgress) {
+        farthestProgress = pos;
+        winnerList.length = 0;
+        winnerList.push(i);
+      } else if (pos === farthestProgress) { 
+        winnerList.push(i);
+      }
+    }
+
+    Console.print(`최종 우승자 : ${winnerList.map((_, i) => this.cars[i]).join(", ")}\n`);
+  }
 }
 
 export default App;
