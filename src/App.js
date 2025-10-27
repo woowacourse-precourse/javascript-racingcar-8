@@ -30,6 +30,8 @@ class App {
       Console.print(carMap);
       Console.print('\n');
     }
+
+    printForm(carMap);
   }
 }
 
@@ -40,6 +42,12 @@ function RandomNumberPick() {
 function isAdvance(n) {
   if (n >= 4) return true;
   else return false;
+}
+
+function printForm(carList) {
+  carList.forEach((count, name) => {
+    Console.print(`${name} : ${'-'.repeat(count)}`);
+  });
 }
 
 export default App;
