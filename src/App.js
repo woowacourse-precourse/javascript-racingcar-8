@@ -24,6 +24,13 @@ class App {
         this.carsRaceProgress[i].push('-');
       }
     }
+    this.printRaceRound();
+    Console.print('\n');
+  }
+  printRaceRound() { 
+    for (let i = 0; i < this.cars.length; i++) { 
+      Console.print(`${this.cars[i]} : ${this.carsRaceProgress[i]}\n`);
+    }
   }
 }
 
