@@ -16,15 +16,20 @@ class App {
 
     let inputTry = await Console.readLineAsync('시도할 횟수는 몇 회인가요?\n');
 
-    carMap.forEach((conut, name) => {
-      const randomNumber = RandomNumberPick();
-      Console.print(`${name}에 대한 랜덤 숫자: ${randomNumber}`);
+    for(let i=0; i<inputTry; i++) {
+      carMap.forEach((conut, name) => {
+        const randomNumber = RandomNumberPick();
+        Console.print(`${name}에 대한 랜덤 숫자: ${randomNumber}`);
 
-      if (isAdvance(randomNumber)) {  // 전진되면 전진 카운트 +1
-        carMap.set(name, conut + 1);
-      }
-    });
-    Console.print(carMap);
+        if (isAdvance(randomNumber)) {  // 전진되면 전진 카운트 +1
+          carMap.set(name, conut + 1);
+        }
+      });
+      
+      Console.print(`${i+1}회차 시도`);
+      Console.print(carMap);
+      Console.print('\n');
+    }
   }
 }
 
