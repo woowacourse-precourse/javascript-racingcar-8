@@ -101,16 +101,30 @@ test("플레이어 등록 객체 생성 검증 테스트", () => {
 test("경주 횟수에 따른 함수 실행 테스트", () => {
   const app = new App();
   const RUN_COUNT = 5;
-  const runCountSpy = jest.spyOn(app, "playRandom");
-  app.playRace(RUN_COUNT, [
+  const PLAYERS_LIST = [
     { user: "dog", randomNum: "", score: 0 },
     { user: "cat", randomNum: "", score: 0 },
-  ]);
+  ];
+  const runCountSpy = jest.spyOn(app, "playRandom");
+  app.playRace(RUN_COUNT, PLAYERS_LIST);
   expect(runCountSpy).toHaveBeenCalledTimes(RUN_COUNT);
 });
 
+test("전진 구분자가 숫자로 변환하는지 검증 테스트", () => {
+  const app = new App();
+  const FORWARD_RECORD = "---";
+  const CONVER_NUMBER = 3;
+  const PLAYER_FORWARD_LIST = [
+    { user: "dog", randomNum: "---", score: 0 },
+    { user: "cat", randomNum: "-", score: 0 },
+  ];
+  const RESULT = app.convertToScore(PLAYER_FORWARD_LIST);
+  expect(RESULT[0].score).toBe(3);
+  expect(RESULT[1].score).toBe(1);
+});
+
 // 4이상 동작하는지
-// 난수가 -로 변환되는지 - > 얜 반환값(REGISTERED_PLAYER)으로 확인
+// 난수가 -로 변환되는지 확인
 // 지정한 이동횟수만 큼 함수가 실행되는지
 // 구분자 - 길이가 가 다시 숫자로 변환되는지
 // 가장 큰 수를 반환하는지, 같은 수를 찾는지

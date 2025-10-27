@@ -103,5 +103,11 @@ export class App {
     }
     return playResult;
   }
+  convertToScore(PLAY_RESULT) {
+    PLAY_RESULT.forEach((player) => {
+      player.score = player.randomNum.length;
+    });
+    return PLAY_RESULT;
+  }
 }
 export default App;
