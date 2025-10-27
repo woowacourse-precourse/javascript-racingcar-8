@@ -8,6 +8,10 @@ class App {
     try {
       const players = await this._getPlayers();
       const attemptCount = await this._getAttemptCount();
+      const racing = new Racing(players);
+
+      this._runRace(racing, attemptCount);
+      this._showWinner(racing);
     } catch (error) {
       Helper.handleError(error);
     }
@@ -32,6 +36,28 @@ class App {
     }
 
     return count;
+  }
+
+  _runRace(racing, attemptCount) {
+    Helper.handleOutput("실행 결과");
+
+    for (let i = 0; i < attemptCount; i++) {
+      racing.race();
+      this._showRaceResult(racing);
+      Helper.handleOutput("\n");
+    }
+  }
+
+  _showRaceResult(racing) {
+    const result = racing.players
+      .map((car) => `${car.name} : ${"-".repeat(car.location)}`)
+      .join("\n");
+    Helper.handleOutput(result);
+  }
+
+  _showWinner(racing) {
+    const winners = racing.getWinner();
+    Helper.handleOutput(`\n최종 우승자 : ${winners.join(", ")}`);
   }
 }
 
