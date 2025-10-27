@@ -86,6 +86,17 @@ test("경주 횟수 빈문자열 입력 검증 테스트", () => {
   expect(() => app.validateNumBlank(BLANK_STRING)).toThrow("ERROR");
 });
 
+test("플레이어 등록 객체 생성 검증 테스트", () => {
+  const app = new App();
+  const PLAYERS = ["dog", "cat"];
+  const RESULT = app.registerPlayer(PLAYERS);
+  expect(Array.isArray(RESULT)).toBe(true);
+  expect(RESULT.length).toBe(PLAYERS.length);
+  expect(RESULT).toEqual([
+    { user: "dog", randomNum: "", score: 0 },
+    { user: "cat", randomNum: "", score: 0 },
+  ]);
+});
 describe("자동차 경주", () => {
   test("기능 테스트", async () => {
     // given

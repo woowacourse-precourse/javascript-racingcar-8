@@ -78,5 +78,12 @@ export class App {
     num = this.validateNumRange(num);
     return num;
   }
+  registerPlayer(VALIDATED_NAME) {
+    let runnerList = [];
+    for (let i = 0; i < VALIDATED_NAME.length; i++) {
+      runnerList.push({ user: VALIDATED_NAME[i], randomNum: "", score: 0 });
+    }
+    return runnerList;
+  }
 }
 export default App;
