@@ -2,7 +2,7 @@ import play from "./racingcarGame.js";
 
 class App {
   async run() {
-    play();
+    await play();
   }
 }
 
