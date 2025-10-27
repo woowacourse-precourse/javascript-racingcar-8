@@ -13,7 +13,10 @@ class App {
   }
 
   splitCars(carNamesInput) {
-    return carNamesInput.split(',');
+    return carNamesInput
+      .split(',')
+      .map((name) => name.trim())
+      .filter((name) => name !== '');
   }
 
   initCars(carNames) {
