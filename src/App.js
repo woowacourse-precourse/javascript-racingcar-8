@@ -66,5 +66,10 @@ export class App {
       );
     } else return num;
   }
+  validateNumBlank(PLAY_COUNT_INPUT) {
+    if (PLAY_COUNT_INPUT === "") {
+      throw new Error(`[ERROR] 경주 횟수를 입력해주세요.`);
+    }
+  }
 }
 export default App;

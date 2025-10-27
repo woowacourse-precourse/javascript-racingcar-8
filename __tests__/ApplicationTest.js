@@ -79,6 +79,13 @@ test("경주 횟수 검증 테스트", () => {
     expect(() => app.validateNumRange(runNums)).toThrow("ERROR");
   });
 });
+
+test("경주 횟수 빈문자열 입력 검증 테스트", () => {
+  const app = new App();
+  const BLANK_STRING = "";
+  expect(() => app.validateNumBlank(BLANK_STRING)).toThrow("ERROR");
+});
+
 describe("자동차 경주", () => {
   test("기능 테스트", async () => {
     // given
