@@ -5,14 +5,12 @@ class CarRacing {
   }
 
   getRaces() {
-    const result = [
-      [
-        { name: 'pobi', score: 1 },
-        { name: 'woni', score: 0 },
-      ],
-    ];
+    const { attemps } = this;
 
-    return result;
+    return Array.from({ length: attemps }).map(() => [
+      { name: 'pobi', score: 1 },
+      { name: 'woni', score: 0 },
+    ]);
   }
 
   getFinalWinner() {
