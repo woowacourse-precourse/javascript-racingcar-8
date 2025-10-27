@@ -1,4 +1,4 @@
-import {Random} from "@woowacourse/mission-utils"
+import {MissionUtils,Random} from "@woowacourse/mission-utils"
 class Car{
     constructor(carName){
         this.carName = carName;
@@ -15,3 +15,4 @@ class Car{
         return `${this.carName} : ${"-".repeat(this.position)}`;
     }
 }
+export default Car;
