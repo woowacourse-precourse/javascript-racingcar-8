@@ -17,7 +17,7 @@ class App {
 
     const attempts = this.validateAttempts(attemptsInput);
 
-    MissionUtils.Console.print("실행 결과\n");
+    MissionUtils.Console.print("\n실행 결과");
 
     const distanceMap = new Map();
 
@@ -28,6 +28,10 @@ class App {
 
       this.printDistance(distanceMap);
     }
+
+    const winners = this.getWinners(distanceMap);
+
+    MissionUtils.Console.print(`최종 우승자 : ${winners.join(", ")}`);
   }
 
   validateCarNames(carNames) {
@@ -98,6 +102,21 @@ class App {
     });
 
     MissionUtils.Console.print("\n");
+  }
+
+  getWinners(distanceMap) {
+    const winnerInfo = { distance: 0, winners: [] };
+
+    distanceMap.forEach((distance, carName) => {
+      if (distance > winnerInfo.distance) {
+        winnerInfo.distance = distance;
+        winnerInfo.winners = [carName];
+      } else if (distance === winnerInfo.distance) {
+        winnerInfo.winners.push(carName);
+      }
+    });
+
+    return winnerInfo.winners;
   }
 }
 
