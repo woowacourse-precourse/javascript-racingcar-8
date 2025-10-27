@@ -50,6 +50,16 @@ class App {
 
     return validatedAttempts;
   }
+
+  canMove() {
+    const randomNumber = MissionUtils.Random.pickNumberInRange(0, 9);
+
+    if (randomNumber >= 4) {
+      return true;
+    } else {
+      return false;
+    }
+  }
 }
 
 export default App;
