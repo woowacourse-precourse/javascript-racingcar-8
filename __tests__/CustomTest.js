@@ -159,4 +159,18 @@ describe('자동차 경주', () => {
       });
     });
   });
+
+  describe('예외', () => {
+    test("자동차 이름이 5자 이하인 경우", async () => {
+      // given
+      const inputs = ["pobi,javaji", 1];
+      mockQuestions(inputs);
+  
+      // when
+      const app = new App();
+  
+      // then
+      await expect(app.run()).rejects.toThrow("[ERROR]");
+    });
+  });
 });
