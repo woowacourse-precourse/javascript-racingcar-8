@@ -33,7 +33,7 @@ export function parseNameWithVerify(input) {
     let errorChars = Array.from(errorCharSet)
 
     throw new Error(
-      '[ERROR] 허용하지 않는 문자가 존재합니다.' +
+      '[ERROR] 허용하지 않는 문자가 존재합니다. ' +
       `(허용하지 않는 문자: "${errorChars.join('", "')}")`
     );
   }
@@ -56,9 +56,14 @@ export function parseNameWithVerify(input) {
     const overlapNames = Array.from(overlapNameSet);
 
     throw new Error(
-      '[ERROR] 중복되지 않는 이름을 입력해주세요.' +
+      '[ERROR] 중복되지 않는 이름을 입력해주세요. ' +
       `(중복된 이름: "${overlapNames.join('", "')}")`)
   }
+
+  if (nameSet.size > 10)
+    throw new Error(
+      `[ERROR] 1개 이상, 10개 이하의 이름을 입력해주세요. (현재 개수: ${nameSet.size})`
+    );
     
   return names;
 }
