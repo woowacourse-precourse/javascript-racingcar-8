@@ -46,6 +46,7 @@ class App {
 
             return winners;
         }, []);
+        Console.print(`최종 우승자 : ${winners.join(", ")}`);
     }
 }
 
