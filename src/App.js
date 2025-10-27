@@ -12,6 +12,16 @@ class App {
       await Console.readLineAsync('시도할 횟수는 몇 회인가요? \n');
   }
 
+  gameStart(carNames, tryCount) {
+    for (let i = 0; i < Number(tryCount); i++) {
+      const randomNumbers = this.generateRandomNumbersForCars(carNames);
+      const calculatedCars = this.calculateMoveFlags(randomNumbers);
+      this.moveCars(calculatedCars);
+      this.printCars();
+      Console.print('');
+    }
+  }
+
   splitCars(carNamesInput) {
     return carNamesInput
       .split(',')
