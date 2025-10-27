@@ -45,16 +45,20 @@ class CarRacing {
     return result;
   }
 
-  getWinner(race) {
+  calculateWinner(race) {
     const highScore = race.reduce((acc, r) => (r.score > acc ? r.score : acc), 0);
 
     return race.filter((r) => r.score === highScore).map((r) => r.name);
   }
 
-  getWinCount(raceWinners) {
+  calculateRaceWinners(races) {
+    return races.map((race) => this.calculateWinner(race));
+  }
+
+  calculateWinCount(raceWinners) {
     const cars = this.getCars();
 
-    const winCar = cars.reduce((acc, car) => {
+    const carCount = cars.reduce((acc, car) => {
       acc[car] = 0;
       return acc;
     }, {});
@@ -65,19 +69,28 @@ class CarRacing {
       });
 
       return acc;
-    }, winCar);
+    }, carCount);
   }
 
-  getFinalWinner() {
-    const raceWinners = this.races.map((race) => this.getWinner(race));
-
-    const winCount = this.getWinCount(raceWinners);
+  calculateFinalWinner(raceWinners) {
+    // { pobi: 2, woni: 1 }
+    const winCount = this.calculateWinCount(raceWinners);
 
     const highTimes = Object.values(winCount).reduce((acc, v) => (v > acc ? v : acc), 0);
 
     return Object.entries(winCount)
       .filter(([_, times]) => times === highTimes)
       .map((([name]) => name));
+  }
+
+  getFinalWinner() {
+    // [['pobi', 'woni'], ['pobi']]
+    const raceWinners = this.calculateRaceWinners(this.races);
+
+    // ['pobi'] || ['pobi', 'woni']
+    const finalWinner = this.calculateFinalWinner(raceWinners);
+
+    return finalWinner;
   }
 }
 
