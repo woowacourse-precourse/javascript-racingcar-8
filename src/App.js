@@ -14,13 +14,14 @@ class App {
       const cars = names.map((name) => ({ name, distance: 0 }));
 
       Console.print('\n실행 결과');
-
       for (let i = 0; i < attempts; i++) {
         this.#raceOnce(cars);
         this.#printCars(cars);
-        Console.print(''); 
+        Console.print('');
       }
 
+      const winners = this.#getWinners(cars);
+      Console.print(`최종 우승자 : ${winners.join(', ')}`);
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err ?? '');
       const out = msg.startsWith('[ERROR]') ? msg : `[ERROR] ${msg}`;
@@ -42,6 +43,12 @@ class App {
     cars.forEach((car) => {
       Console.print(`${car.name} : ${'-'.repeat(car.distance)}`);
     });
+  }
+
+  #getWinners(cars) {
+    const maxDistance = Math.max(...cars.map((car) => car.distance));
+    const winners = cars.filter((car) => car.distance === maxDistance).map((car) => car.name);
+    return winners;
   }
 
   #parseNames(raw) {
