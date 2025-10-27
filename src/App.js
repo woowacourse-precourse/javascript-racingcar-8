@@ -2,6 +2,7 @@ import { Console } from "@woowacourse/mission-utils";
 
 import { getCarName, getRounds } from "./utils/input.js";
 import { validateCarName, validateRounds } from "./utils/validate.js";
+import Car from "./model/Car.js";
 
 import { ERROR_MESSAGES } from "./utils/constants.js";
 
@@ -13,6 +14,9 @@ class App {
 
       const inputRounds = await getRounds();
       const rounds = validateRounds(inputRounds);
+
+      const cars = carNames.map((name) => new Car(name));
+      Console.print("\n실행 결과");
     } catch (error) {
       Console.print(`${ERROR_MESSAGES.PREFIX} ${error.message}`);
       throw new Error(`${ERROR_MESSAGES.PREFIX} ${error.message}`);
