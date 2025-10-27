@@ -1,7 +1,6 @@
 import { MissionUtils } from "@woowacourse/mission-utils";
 
 // 변수명이 안모여있는 것은 괜찮을까?
-// 경주 자동차 2개 이상 readme도 추가
 class App {
   async run() {
     const carNamesInput = (
@@ -50,6 +49,12 @@ class App {
       }
 
       result.push(trimmedCarName);
+    }
+
+    if (result.length < 2) {
+      throw new Error(
+        "[Error] 게임을 위해서 2대 이상의 자동차 이름을 입력해주세요.",
+      );
     }
 
     return result;
