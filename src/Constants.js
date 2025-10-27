@@ -14,4 +14,7 @@ export const ERROR_MESSAGES = {
 
 export const GAME_CONFIG = {
   MAX_CAR_NAME_LENGTH: 5,
+  MOVE_THRESHOLD: 4,
+  MIN_RANDOM: 0,
+  MAX_RANDOM: 9,
 };
