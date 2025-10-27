@@ -86,5 +86,17 @@ class App {
     }
     return ATTEMPTS;
   }
+  //print functions
+  /**
+   *
+   * @param {Array} cars
+   * @return {void}
+   */
+  printRacingProgress(cars) {
+    const progress = cars
+      .map((car) => `${car.name} : ${"-".repeat(car.steps)}`)
+      .join("\n");
+    Console.print(progress + "\n\n");
+  }
 }
 export default App;
