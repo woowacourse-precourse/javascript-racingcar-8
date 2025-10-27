@@ -72,3 +72,7 @@
 2. validateMaxLength : 최대 글자수 이내인지 검사
 3. validatePositiveInteger : 1 이상의 정수인지 검사
 4. validateNumber : 숫자인지 검사
+
+### 플로우 차트
+
+![Flowchart 설명](./Flowchart.png)
