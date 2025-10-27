@@ -6,9 +6,21 @@ class CarRacing {
     this.attemps = attemps;
   }
 
+  checkValidationCars(cars) {
+    cars.forEach((car) => {
+      if (car.length > 5) {
+        throw '자동차 이름을 5자이하만 가능하다';
+      }
+    });
+
+    return true;
+  }
+
   getCars() {
     const DELIMETER = ',';
     const result = this.inputs.split(DELIMETER);
+
+    if (!this.checkValidationCars(result)) return;
 
     return result;
   }
