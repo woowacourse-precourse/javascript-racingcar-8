@@ -15,6 +15,7 @@ class App {
 
     Console.print("\n실행 결과\n");
     const WINNERS = this.racing(CAR_OBJECTS, ATTEMPTS);
+    Console.print(`최종 우승자 : ${WINNERS.join(", ")}`);
   }
   /**
    *
@@ -51,8 +52,17 @@ class App {
     });
     return cars;
   }
-
-  //validation functions
+  /**
+   *
+   * @param {Array} cars
+   * @returns {Array} winners
+   */
+  chooseWinners(cars) {
+    const maxSteps = Math.max(...cars.map((car) => car.steps));
+    return cars.filter((car) => car.steps === maxSteps).map((car) => car.name);
+  }
+  // helpers
+  // validation functions
   /**
    *
    * @param {Array} names
