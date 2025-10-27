@@ -1,9 +1,8 @@
-import { Console } from '@woowacourse/mission-utils';
+import { Console, Random } from '@woowacourse/mission-utils';
 
 class App {
   async run() {
     try {
-      // 1) 입력
       const namesLine = await Console.readLineAsync(
         '경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n'
       );
@@ -12,19 +11,37 @@ class App {
       const attemptsLine = await Console.readLineAsync('시도할 횟수는 몇 회인가요?\n');
       const attempts = this.#parseAttempts(attemptsLine);
 
-      // 2) 자동차 생성 및 초기화 (단순 객체)
       const cars = names.map((name) => ({ name, distance: 0 }));
 
       Console.print('\n실행 결과');
-      cars.forEach((car) => Console.print(`${car.name} : ${'-'.repeat(car.distance)}`));
 
-      // 이후 단계에서 이동 로직 추가할 예정
+      for (let i = 0; i < attempts; i++) {
+        this.#raceOnce(cars);
+        this.#printCars(cars);
+        Console.print(''); 
+      }
+
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err ?? '');
       const out = msg.startsWith('[ERROR]') ? msg : `[ERROR] ${msg}`;
       Console.print(out);
       throw new Error(out);
     }
+  }
+
+  #raceOnce(cars) {
+    cars.forEach((car) => {
+      const randomNum = Random.pickNumberInRange(0, 9);
+      if (randomNum >= 4) {
+        car.distance += 1;
+      }
+    });
+  }
+
+  #printCars(cars) {
+    cars.forEach((car) => {
+      Console.print(`${car.name} : ${'-'.repeat(car.distance)}`);
+    });
   }
 
   #parseNames(raw) {
