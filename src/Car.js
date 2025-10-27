@@ -17,6 +17,11 @@ class Car {
       this.position += 1;
     }
   }
+
+  getStateString() {
+    const dashes = "-".repeat(this.position);
+    return `${this.name} : ${dashes}`;
+  }
 }
 
 export default Car;

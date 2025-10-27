@@ -74,4 +74,28 @@ describe('Car 클래스 테스트', () => {
     // then
     expect(car.position).toBe(2);
   });
+
+  test("getStateString : position이 0일 때 올바른 문자열을 반환한다.", () => {
+    // given
+    const car = new Car("woni");
+    car.position = 0;
+
+    // when
+    const stateString = car.getStateString();
+
+    // then
+    expect(stateString).toBe("woni : ");
+  });
+
+  test("getStateString : position이 0보다 클 때 올바른 문자열을 반환한다.", () => {
+    // given
+    const car = new Car("pobi");
+    car.position = 3;
+
+    // when
+    const stateString = car.getStateString();
+
+    // then
+    expect(stateString).toBe("pobi : ---");
+  });
 });
