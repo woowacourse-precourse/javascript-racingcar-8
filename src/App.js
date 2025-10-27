@@ -53,11 +53,11 @@ class App {
     const maxDistance = Math.max(
       ...Object.values(this.cars).map((position) => position.length)
     );
-    const winner = Object.entries(this.cars).filter(
+    const winners = Object.entries(this.cars).filter(
       ([_, position]) => position.length === maxDistance
     );
 
-    return winner.map(([name]) => name);
+    return winners.map(([name]) => name);
   }
 
   printWinner(winners) {
