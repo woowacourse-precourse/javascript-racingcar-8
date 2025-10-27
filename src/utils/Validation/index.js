@@ -1,7 +1,7 @@
 import { checkCarValidity } from './CheckCarValidity.js';
 import { checkCountValidity } from './CheckCountValidity.js';
 
-export const RacingCarUtils = {
+export const ValidationUtils = {
 	checkCarValidity,
 	checkCountValidity,
 };

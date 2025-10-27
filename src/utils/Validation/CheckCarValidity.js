@@ -1,5 +1,5 @@
 export function checkCarValidity(input) {
-	const carNames = input.split(',');
+	const carNames = input.split(',').filter((name) => name.trim() !== '');
 
 	_validateCarNameLength(carNames);
 	_validateCarNameSeparator(input);
@@ -21,7 +21,8 @@ function _validateCarNameSeparator(input) {
 }
 
 function _validateCarCount(carNames) {
-	if (carNames.length < 2) {
+	const carCount = carNames.length;
+	if (carCount < 2) {
 		throw new Error('자동차는 최소 2대 이상이어야 합니다.');
 	}
 }
