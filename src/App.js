@@ -1,15 +1,15 @@
 import { Console } from "@woowacourse/mission-utils";
+import { MESSAGES } from "./Constants.js";
+import { validateCarNames } from "./Validation.js";
 
 class App {
   async run() {
-    const carNamesInput = await Console.readLineAsync(
-      "경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분)\n"
-    );
-    
-    const tryCountInput = await Console.readLineAsync(
-      "시도할 횟수는 몇 회인가요?\n"
-    );
+    const carNamesInput = await Console.readLineAsync(MESSAGES.INPUT_CAR_NAMES);
+    const carNames = validateCarNames(carNamesInput);
+
+    const tryCountInput = await Console.readLineAsync(MESSAGES.INPUT_TRY_COUNT);
   }
 }
+
 
 export default App;
