@@ -25,6 +25,14 @@ class InputValidator {
             throw new Error(ERROR_MEESAGE.existSameName);
         }
     }
+
+    static validateTryCount(input) {
+        const num = Number(input);
+        if(isNaN(num) || num < 1) {
+            throw new Error(ERROR_MEESAGE.tryCount);
+        }
+        return num;
+    }
 }
 
 export default InputValidator;

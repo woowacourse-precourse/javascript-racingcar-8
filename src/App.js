@@ -3,13 +3,17 @@ import { EXPLAIN } from "./constants.js";
 import inputValidator from "./utils/inputValidator";
 class App {
   async run() {
+    try {
     Console.print(EXPLAIN.carName);
     const input = await Console.readLineAsync();
     const carNames = inputValidator.validateCarName(input);
     
     Console.print(EXPLAIN.tryCount);
     const tryInput = await Console.readLineAsync();
-    
+    const tryCount = inputValidator.validateTryCount(tryInput);
+    } catch(error) {
+      Console.print(error.message);
+    }
   }
 }
 
