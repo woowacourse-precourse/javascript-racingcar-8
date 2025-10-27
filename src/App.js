@@ -12,7 +12,12 @@ export class App {
         "시도할 횟수는 몇 회인가요?(최대 10회 가능)\n"
       );
       const VALIDATED_COUNT = this.validateCountAll(PLAY_COUNT_INPUT);
-      // Console.print(`최종 우승자 : ${RESULT}`);
+      const REGISTERED_PLAYER = this.registerPlayer(VALIDATED_NAME);
+      const PLAY_RESULT = this.playRace(VALIDATED_COUNT, REGISTERED_PLAYER);
+      const MAX_RANK = this.convertToScore(PLAY_RESULT);
+      const MAX_PLAYER = this.calcRank(MAX_RANK);
+      const RESULT = this.winnerList(MAX_PLAYER);
+      Console.print(`최종 우승자 : ${RESULT}`);
     } catch (err) {
       Console.print(err.message);
       throw err;
@@ -91,7 +96,7 @@ export class App {
       if (rolledNumber >= 4) {
         player.randomNum += "-";
       }
-      Console.print(`${player.user} : ${player.randomNum} ${rolledNumber}`);
+      Console.print(`${player.user} : ${player.randomNum}`);
     });
     Console.print("\n");
     return REGISTERED_PLAYER;
