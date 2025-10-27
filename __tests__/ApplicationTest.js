@@ -97,6 +97,24 @@ test("플레이어 등록 객체 생성 검증 테스트", () => {
     { user: "cat", randomNum: "", score: 0 },
   ]);
 });
+
+test("경주 횟수에 따른 함수 실행 테스트", () => {
+  const app = new App();
+  const RUN_COUNT = 5;
+  const runCountSpy = jest.spyOn(app, "playRandom");
+  app.playRace(RUN_COUNT, [
+    { user: "dog", randomNum: "", score: 0 },
+    { user: "cat", randomNum: "", score: 0 },
+  ]);
+  expect(runCountSpy).toHaveBeenCalledTimes(RUN_COUNT);
+});
+
+// 4이상 동작하는지
+// 난수가 -로 변환되는지 - > 얜 반환값(REGISTERED_PLAYER)으로 확인
+// 지정한 이동횟수만 큼 함수가 실행되는지
+// 구분자 - 길이가 가 다시 숫자로 변환되는지
+// 가장 큰 수를 반환하는지, 같은 수를 찾는지
+// 우승자가 2명이면 구분자로 구분하여 반환하는지
 describe("자동차 경주", () => {
   test("기능 테스트", async () => {
     // given

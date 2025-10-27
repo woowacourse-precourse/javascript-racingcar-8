@@ -85,5 +85,23 @@ export class App {
     }
     return runnerList;
   }
+  playRandom(REGISTERED_PLAYER) {
+    REGISTERED_PLAYER.map((player, i) => {
+      let rolledNumber = MissionUtils.Random.pickNumberInRange(0, 9);
+      if (rolledNumber >= 4) {
+        player.randomNum += "-";
+      }
+      Console.print(`${player.user} : ${player.randomNum} ${rolledNumber}`);
+    });
+    Console.print("\n");
+    return REGISTERED_PLAYER;
+  }
+  playRace(VALIDATED_COUNT, REGISTERED_PLAYER) {
+    let playResult;
+    for (let i = 0; i < VALIDATED_COUNT; i++) {
+      playResult = this.playRandom(REGISTERED_PLAYER);
+    }
+    return playResult;
+  }
 }
 export default App;
