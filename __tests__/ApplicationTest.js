@@ -46,6 +46,50 @@ describe("자동차 경주", () => {
     });
   });
 
+  test("기능 테스트 : 공동우승이 나올 경우", async () => {
+    //given
+    const inputs = ["pobi,woni,jun", "5"];
+    const randoms = [4, 3, 4, 4, 4, 3, 4, 4, 3, 4, 4, 3, 4, 4, 3];
+    const logs = [
+      "pobi : -----",
+      "woni : ----",
+      "jun : -----",
+      "최종 우승자 : pobi, jun",
+    ];
+    const logSpy = getLogSpy();
+
+    mockQuestions(inputs);
+    mockRandoms(randoms);
+
+    //when
+    const app = new App();
+    await app.run();
+
+    //then
+    logs.forEach((log) => {
+      expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(log));
+    });
+  });
+
+  test("기능 테스트 : 입력값에 공백이 있을 경우 정상작동", async () => {
+    //given
+    const inputs = [" pobi , woni", "1"];
+    const randoms = [4, 3];
+    const logs = ["pobi : -", "woni : ", "최종 우승자 : pobi"];
+    const logSpy = getLogSpy();
+    mockQuestions(inputs);
+    mockRandoms(randoms);
+
+    //when
+    const app = new App();
+    await app.run();
+
+    //then
+    logs.forEach((log) => {
+      expect(logSpy).toHaveBeenCalledWith(expect.stringContaining(log));
+    });
+  });
+
   test("예외 테스트", async () => {
     // given
     const inputs = ["pobi,javaji"];
