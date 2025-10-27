@@ -12,7 +12,7 @@ describe("경주 횟수 입력 검증 테스트", () => {
       });
     });
 
-    test("유효하지 않은 숫자(소수,음수)검증", () => {
+    test("유효하지 않은 숫자(소수, 문자)검증", () => {
       //given
       const app = new App();
       const INVALID_NUMBERS = [0.1, "string"];

@@ -24,10 +24,11 @@ describe("경주 실행 검증 테스트", () => {
       { user: "cat", randomNum: "", score: 0 },
     ];
     //when
-    const runCountSpy = jest.spyOn(app, "playRandom");
+    const RUN_COUNT_SPY = jest.spyOn(app, "playRandom");
+
     app.playRace(RUN_COUNT, PLAYERS_LIST);
     //then
-    expect(runCountSpy).toHaveBeenCalledTimes(RUN_COUNT);
+    expect(RUN_COUNT_SPY).toHaveBeenCalledTimes(RUN_COUNT);
   });
 
   test("전진 구분자가 숫자로 변환되는지 검증 테스트", () => {
