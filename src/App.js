@@ -1,5 +1,11 @@
+import RaceGameController from "./RaceGameController.js";
+
 class App {
-  async run() {}
+  run(){
+    const controller = new RaceGameController();
+    controller.start();
+  }
+
 }
 
 export default App;
